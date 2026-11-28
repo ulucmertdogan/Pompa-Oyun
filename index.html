@@ -317,7 +317,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 </div></div>
 
 <script>
-const VER='2026.11.28-2';
+const VER='2026.11.28-3';
 {
 const $=id=>document.getElementById(id);
 let LANG='en';try{LANG=localStorage.getItem('pompaLang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');}catch(e){}
@@ -549,7 +549,13 @@ const SFX={tap:()=>{const f=[523,587,659,784,880][Math.random()*5|0];tone.att=.0
   mumble:()=>{tone.att=.008;const n=4+(Math.random()*4|0),b=150+Math.random()*40;for(let i=0;i<n;i++){const f=b*(1+Math.random()*.6);tone(f,.07,'triangle',.05,i*.085,f*(Math.random()<.5?.8:1.25));}tone.att=.01;}};
 function sfx(k,vib){if(!S.snd)return;SFX[k]();if(vib)buzz(vib);}
 let musT=0,beat=0;const MEL=[4,null,7,null,9,null,7,4,2,null,null,null,0,null,2,4,7,null,9,null,12,null,9,7,4,null,null,null,2,null,null,null],CH=[0,-3,-7,-5];
-function music(on){clearInterval(musT);if(!on)return;musT=setInterval(()=>{if(!S.mus||document.hidden)return;tone.att=.12;
+let musBuf=null,musSrc=null,musG=null,musLoading=false,musFail=false;const MUS_LOOP=111.147,MUSV=.45;
+function musLoad(){if(musBuf||musLoading||musFail||!S.mus)return;const a=ac();if(!a)return;musLoading=true;
+  fetch('anavatan.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej))).then(buf=>{musBuf=buf;musLoading=false;if(S.mus)music(true);}).catch(()=>{musLoading=false;musFail=true;});}
+function bufStart(){const a=ac();if(!a||!musBuf||musSrc)return;musG=a.createGain();musG.gain.value=0;musG.connect(a.destination);const sr=a.createBufferSource();sr.buffer=musBuf;sr.loop=true;sr.loopStart=0;sr.loopEnd=Math.min(musBuf.duration,MUS_LOOP);sr.connect(musG);sr.start();musSrc=sr;musG.gain.setTargetAtTime(document.hidden?0:MUSV,a.currentTime,.8);}
+function bufStop(){if(!musSrc)return;const g=musG,sr=musSrc;musSrc=null;musG=null;try{g.gain.setTargetAtTime(0,AC.currentTime,.25);}catch(e){}setTimeout(()=>{try{sr.stop();}catch(e){}},1200);}
+function music(on){if(!on){bufStop();musicSynth(false);return;}if(musBuf){musicSynth(false);bufStart();}else{musicSynth(true);musLoad();}}
+function musicSynth(on){clearInterval(musT);musT=0;if(!on)return;musT=setInterval(()=>{if(!S.mus||document.hidden)return;tone.att=.12;
   const n=MEL[beat%32];if(n!==null&&Math.random()>.12)tone(262*2**(n/12),1.6,'sine',.028);
   const st=stageIdx(),r=CH[(beat/8|0)%4];
   if(beat%8===0){[0,7,16].forEach(k=>tone(131*2**((r+k)/12),4.2,'sine',.018));if(st>=4)[12,19,24].forEach(k=>{tone(131*2**((r+k)/12)*1.003,4.4,'sine',.007);tone(131*2**((r+k)/12)*.997,4.4,'sine',.007);});}
@@ -568,7 +574,7 @@ function amb(on){const a=AC;if(ambNodes){const t=a.currentTime;ambNodes.g.gain.s
     if(nb>=3&&Math.random()<.08)noise(.5,.012,0,'highpass',2500);
     if(st>=2&&Math.random()<.05){tone(420,.12,'sine',.008);}
   },700);}
-document.addEventListener('visibilitychange',()=>{if(ambNodes&&AC)ambNodes.g.gain.setTargetAtTime(document.hidden||!S.amb?0:.05,AC.currentTime,.3);});
+document.addEventListener('visibilitychange',()=>{if(musG&&AC)musG.gain.setTargetAtTime(document.hidden||!S.mus?0:MUSV,AC.currentTime,.3);if(ambNodes&&AC)ambNodes.g.gain.setTargetAtTime(document.hidden||!S.amb?0:.05,AC.currentTime,.3);});
 function optsUI(){$('sndB').textContent='Sound: '+(S.snd?'on':'off');$('sndB').classList.toggle('on',S.snd);$('musB').textContent='Music: '+(S.mus?'on':'off');$('musB').classList.toggle('on',S.mus);$('ambB').textContent='Ambience: '+(S.amb?'on':'off');$('ambB').classList.toggle('on',!!S.amb);}
 {const de=document.documentElement;let th=null;try{th=localStorage.getItem('pompaTheme');}catch(e){}
   const dark=()=>th?th==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
@@ -588,7 +594,7 @@ $('xGo').addEventListener('click',()=>{const ta=$('xTa');
       noSave=true;store.set('pompaFab',JSON.stringify(o));location.reload();}catch(e){$('xMsg').textContent='That code did not work. Check that you copied all of it.';}}});
 $('sndB').addEventListener('click',()=>{S.snd=!S.snd;optsUI();if(S.snd)sfx('pop');save();});
 $('musB').addEventListener('click',()=>{S.mus=!S.mus;optsUI();if(S.mus){ac();music(true);}else music(false);save();});
-document.addEventListener('pointerdown',()=>{if(S.mus&&!musT){ac();music(true);}if(S.amb&&!ambNodes){amb(true);}},{once:false});
+document.addEventListener('pointerdown',()=>{if(S.mus&&!musT&&!musSrc){ac();music(true);}if(S.amb&&!ambNodes){amb(true);}},{once:false});
 $('ambB').addEventListener('click',()=>{S.amb=!S.amb;optsUI();amb(S.amb);save();});
 function gain(m){S.money+=m;S.life+=m;S.earned+=m;}
 function produce(p,tap){S.pumps+=p;if(ordBusy()){S.order.done+=p;if(tap)S.order.tw=(S.order.tw||0)+p;}else gain(p*price()*divMul());}
