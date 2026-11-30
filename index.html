@@ -259,6 +259,8 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 .evTag{position:absolute;right:10px;top:10px;z-index:3;pointer-events:none;background:#ffffffd9;color:#3a2a20;font:800 11px Nunito,sans-serif;padding:3px 9px;border-radius:99px;box-shadow:0 2px 0 #0002}.evTag:empty{display:none}.evTag.ev{background:#e0342b;color:#fff}
 .mega{border:2px solid #d4a017}
 @media(prefers-reduced-motion:reduce){.seas{display:none}}
+.subt{display:flex;gap:6px;background:var(--line);border-radius:12px;padding:4px}.subt button{flex:1 1 0;position:relative;min-height:36px;font-size:13px;padding:0 6px;background:transparent;color:var(--mute);box-shadow:none}.subt button.on{background:var(--card);color:var(--ink)}.subt button i{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(max-width:899px){body:not([data-sec="i"]) #news{display:none!important}}@media(min-width:900px){body:not(.tabI) #news{display:none!important}}
 </style>
 </head>
 <body>
@@ -319,9 +321,11 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 
   <div class="tabs sec-t"><button class="on" data-tab="d">Depts</button><button data-tab="e">Staff</button><button data-tab="p">Pumps</button><button data-tab="s">Style</button><button data-tab="a">Badges</button><button data-tab="i">Stocks</button></div>
   <p class="note sec-l" id="tabNote" style="display:none"></p>
+  <div class="sec-l" id="subBar"></div>
   <div class="mult sec-l" id="multBox">Buy: <button class="on" data-m="1">×1</button><button data-m="10">×10</button><button data-m="max">Max</button></div><p class="note sec-l" id="resN" style="display:none;text-align:right"></p>
   <div class="list sec-l" id="list"></div>
   <p class="note sec-m">The factory keeps running while the app is closed (up to 8 hours, 24 with IT Metin).</p>
+  <div class="opts sec-m" style="justify-content:center"><button id="catB"></button><button id="gpB"></button></div>
   <div class="opts sec-m" style="justify-content:center"><button id="sndB">Sound: on</button><button id="musB">Music: off</button><button id="ambB">Ambience: off</button><button id="langB">Türkçe</button><button id="thB">Dark mode: off</button></div>
   <div class="opts sec-m" style="justify-content:center"><button id="expB">Export progress</button><button id="impB">Import progress</button></div>
   <div class="xfer sec-m" id="xfer"><textarea id="xTa" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><button id="xGo">Copy</button><p class="note" id="xMsg"></p></div>
@@ -345,7 +349,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 </div></div>
 
 <script>
-const VER='2026.11.30-10';
+const VER='2026.11.30-13';
 {
 const $=id=>document.getElementById(id);
 let LANG='en';try{LANG=localStorage.getItem('pompaLang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');}catch(e){}
@@ -506,14 +510,12 @@ const ACH=[
  ['Erol\'s buddy','Tap Mr. Erol 20 times',()=>S.nt>=20],['Millionaire','Earn ₺1M in total',()=>S.life>=1e6],['Full team','Hire all staff',()=>S.emp.every(x=>x)],
  ['Full catalog','Unlock every product',()=>S.prod.every(x=>x)],['Loyal employee','Play 7 days in a row',()=>S.dy.s>=7],['Global giant','Reach the final stage',()=>stageIdx()>=4],['Gone public','Complete your first IPO',()=>S.ipo>=1],['Fair star','Close 25 deals in one fair',()=>S.bestFair>=25],['Task master','Complete 10 daily tasks',()=>S.tdone>=10],['Happy team','Reach 100% morale',()=>S.mor>=100],['Trader','Sell a stock with profit',()=>(S.trades||0)>=1],['Survivor','Get out of a bank loan',()=>S.surv>=1],['Envelope opener','Win an open tender',()=>(S.tWon||0)>=1],['Merger','Take over a rival pump company',()=>(S.acqB||[]).length>=1],['Consolidator','Take over 5 rival pump companies',()=>(S.acqB||[]).length>=5],['Fire safety hero','Deliver a fire tender during Fire Safety Week',()=>!!S.fswD],['World record','Build the world\'s largest fire pump station',()=>(S.mega||0)>=5]];
 const STAGES=[[0,'Workshop'],[1e5,'Factory'],[1e8,'Regional Plant'],[1e11,'National Leader'],[1e13,'Global Giant']];
-const ORDERS=['Hotel project','Hospital','Shopping mall','Airport','Stadium','Data center','Logistics warehouse','University campus'];
 const QUOTES=["I'm not a boss, I'm a visionary.","Pumps push water, Erol pushes profits!","This meeting could have been an email. But it wasn't.","There's no 'I' in team. There's no 'I' in 'Erol' either. Coincidence? I think not.","I feel so productive today. Let's take a coffee break.","Like my tie? A gift for the world's best boss. From me.","Pressure? I shine under pressure. Just ask our pumps!","I told the client our pumps never sleep. Then I took a nap.","Our test bench has seen more pressure than me. Barely.","Efficiency is my middle name. My first name is Erol.","I asked Metin for faster Wi-Fi. He gave me a longer cable.","Begüm says I cannot call every meeting urgent. Urgently noted.","Selin tested my coffee. Flow: low. Pressure: high.","Rıza fixed the machine with one tap. I have been tapping all day. Nothing.","Jockey pump? I thought it was a pump that rides horses."];
 const STAFF_EV=[
  [6,'IT Metin: "Have you tried turning the factory off and on again?" It worked! Production ×2 for 30 seconds.','Thanks, Metin',()=>{boost(2,30)}],
  [6,'IT Metin fixed the sales website. Orders are pouring in!','Nice',()=>{const g=Math.max(300,income()*60);gain(g);return '+'+fmtM(g)}],
  [7,'Loveyar Begüm, our lawyer, found a late-payment clause. The client pays a penalty to us!','Collect',()=>{const g=Math.max(500,income()*90);gain(g);return '+'+fmtM(g)}],
  [7,'Loveyar Begüm: "Mr. Erol, you cannot sign contracts with a crayon." Fair point.','Noted',()=>{const g=Math.max(200,income()*30);gain(g);return '+'+fmtM(g)}]];
-const BAD=[()=>spyEv()];
 const EVENTS=[
  {t:'I played golf with a client and landed a big deal!',b:'Collect',f:()=>{const g=Math.max(200,income()*60);gain(g);return '+'+fmtM(g)}},
  {t:'I held a motivation meeting! Everyone works twice as fast for 30 seconds.',b:'Awesome!',f:()=>{boost(2,30)}},
@@ -549,7 +551,6 @@ const deptRate=i=>S.lv[i]*DEPTS[i].r*mile(S.lv[i])*(S.brk&&S.brk.i===i?.5:1);
 const baseRate=()=>DEPTS.reduce((s,_,i)=>s+deptRate(i),0)*effMul('prod')*achMul();
 const boosting=()=>S.bt>0;
 const morMul=()=>has('mor')&&S.mor>=80?1.25:1;
-const morName=()=>S.mor>=80?'Happy':'OK';
 const rate=()=>baseRate()*(boosting()?S.bx:1)*morMul();
 const income=()=>rate()*price();
 const cost=(i,n)=>DEPTS[i].c*1.17**S.lv[i]*(1.17**n-1)/.17;
@@ -781,7 +782,7 @@ function drawScene(){Object.assign(SC,PAL[(S.cn||0)%3]);const st=stageIdx(),T=to
   $('nec').addEventListener('click',e=>{e.stopPropagation();S.nt++;jump();sfx('mumble');if(!$('bubble').classList.contains('on'))say(QUOTES[Math.random()*QUOTES.length|0],'OK',null);});
 }
 function openDept(i){setSec('d',true);if(tab!=='d'){tab='d';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab==='d'));$('multBox').style.display='';$('tabNote').style.display='none';}
-  renderList();const it=$('list').children[i];if(!it)return;it.scrollIntoView({block:'center'});it.classList.remove('flash');void it.offsetWidth;it.classList.add('flash');sfx('pop');}
+  dSub='dep';renderList();const it=document.querySelector('[data-di="'+i+'"]');if(!it)return;it.scrollIntoView({block:'center'});it.classList.remove('flash');void it.offsetWidth;it.classList.add('flash');sfx('pop');}
 
 $('mNec').innerHTML=erol();
 $('sicoSvg').innerHTML=PUMP+`<g transform="translate(63 -24)"><g class="imp"><circle r="14" fill="#2f9e5b"/>${[0,1,2,3,4,5].map(k=>`<path d="M0 0 Q7 -5 5 -13" stroke="#7fd6a1" stroke-width="2.6" fill="none" stroke-linecap="round" transform="rotate(${k*60})"/>`).join('')}<circle r="5" fill="#1f6e40"/></g></g>`;{const sc=document.querySelector('.sico');for(let k=0;k<10;k++){const a=k/10*Math.PI*2+.3,d=95+(k%3)*25,e=document.createElement('i');e.className='drop';e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',Math.sin(a)*d*.8-20+'px');e.style.animationDelay=(.58+k%4*.03)+'s';sc.appendChild(e);}const sn=document.querySelector('.sname');sn.innerHTML='PUMPZ'.split('').map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');}if(LANG==='tr')$('scene').setAttribute('aria-label','Pompa üretmek için fabrikaya dokun');{const sp=$('splash'),hide=()=>sp.classList.add('out');setTimeout(hide,3000);let tp=0;sp.addEventListener('click',()=>{if(tp)return hide();tp=1;sfx('open',30);setTimeout(hide,900);});}
@@ -920,7 +921,7 @@ $('scene').addEventListener('click',e=>{if(panned)return;const bd=e.target.close
 $('tap').addEventListener('click',()=>tapAt(30+Math.random()*30,45));
 /* ---------- bottom nav + next job ---------- */
 let sec='o';
-function setSec(k,quiet){sec=k;document.body.dataset.sec=k;document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.sec===k));
+function setSec(k,quiet){sec=k;if(S.newDot&&S.newDot[k])S.newDot[k]=0;document.body.dataset.sec=k;document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.sec===k));
   if(quiet)return;
   const clickTab=t=>{const b=document.querySelector('.tabs button[data-tab="'+t+'"]');if(b&&tab!==t)b.click();};
   if(k==='d'||k==='e'||k==='i')clickTab(k);else if(k==='m'&&!['p','s','a'].includes(tab))clickTab(has('prod')?'p':'a');
@@ -929,7 +930,7 @@ document.querySelectorAll('.bnav button').forEach(b=>b.addEventListener('click',
 const mmss=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
 const testReady=()=>{const o=S.order;return o&&o.kind==='hotel'&&o.done>=o.need&&o.wait<=0&&o.stage!=='test';};
 function bestDept(){let b=null,nw=null;for(let i=0;i<DEPTS.length;i++){if(i>0&&S.lv[i-1]===0&&S.lv[i]===0)continue;const c=cost(i,1),x={i,c,open:S.lv[i]===0};if(x.open)nw=x;if(!b||c<b.c)b=x;}return nw&&S.money>=nw.c?nw:b;}
-function navUI(){const dot={o:(S.offers.length&&!S.order)||testReady()||$('fair').classList.contains('on'),d:!!(()=>{const b=bestDept();return b&&S.money>=b.c;})()};
+function navUI(){const dot={o:(S.offers.length&&!S.order)||testReady()||$('fair').classList.contains('on'),d:!!(()=>{const b=bestDept();return b&&S.money>=b.c;})()};Object.keys(S.newDot||{}).forEach(k=>{if(S.newDot[k])dot[k]=true;});
   document.querySelectorAll('.bnav button').forEach(b=>{const k=b.dataset.sec;b.classList.toggle('dot',!!dot[k]&&sec!==k);if(k==='e')b.style.display=has('staff')?'':'none';if(k==='i')b.style.display=has('ipo')?'':'none';});}
 let mapSig='';
 function mapUI(){const box=$('mapBox');if(!S.tenderShown){box.style.display='none';return;}box.style.display='';const m=S.map||[],o=S.order,act=new Set([...(o&&o.city!=null?[o.city]:[]),...S.offers.filter(f=>f.city!=null).map(f=>f.city)]);
@@ -945,7 +946,7 @@ function abroadUI(){const ok=abEl();$('abroad').style.display=ok?'':'none';if(!o
   $('abP').textContent=LL('Open a factory abroad. Departments, products and cash start over. Badges, staff, costumes, decorations, stocks and won regions come with you. Production ×3 forever.','Yurt dışında fabrika aç. Bölümler, ürünler ve para sıfırdan başlar. Rozetler, ekip, kostümler, süsler, hisseler ve kazanılan bölgeler seninle gelir. Üretim kalıcı ×3.');
   $('abB').textContent=S.order?LL('Finish the current order first','Önce mevcut siparişi bitir'):abArm?LL('Sure? Tap again to move','Emin misin? Taşınmak için tekrar dokun'):LL('Open a factory in ','Şu ülkede fabrika aç: ')+nx;}
 $('abB').addEventListener('click',()=>{if(!abOK())return;if(!abArm){gApprove(LL('New factory: ','Yeni fabrika: ')+ctryN((S.cn||0)+1),LL('A new country? Approved, if Erol can find his passport.','Yeni bir ülke mi? Erol pasaportunu bulursa onaylıyorum.'),()=>{abArm=true;$('abB').click();});return;}abArm=false;
-  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN','gpN','catN','qzOk','qzA','cert','certCur','chDone','mega','megaCur','evSeen','seaSeen','fswD'];
+  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN','gpN','catN','qzOk','qzA','cert','certCur','chDone','mega','megaCur','evSeen','seaSeen','fswD','intro','optCat','optGp'];
   const n=fresh();K.forEach(k=>{if(S[k]!==undefined)n[k]=S[k];});let chWon=null;if(S.ch&&!(S.chDone||[]).includes(S.ch)){n.chDone=(S.chDone||[]).concat(S.ch);chWon=S.ch;}n.ch=S.chNext||null;n.chNext=null;n.cn=(S.cn||0)+1;n.mapTot=(S.mapTot||0)+(S.map||[]).length;n.map=[];n.tenderShown=1;n.nextTender=120;n.money=1000;n.mor=S.mor||80;
   S=n;albMs('ab'+S.cn);if(chWon){albMs('ch_'+chWon);setTimeout(()=>modal(LL('Challenge complete!','Meydan okuma tamam!'),LL(CHL[chWon].n[0],CHL[chWon].n[1])+' · '+LL(CHL[chWon].r[0],CHL[chWon].r[1]),LL('Hooray','Yaşasın')),1200);}chSig='';dlSig='';fillBoard();bSig='';mapSig='';applyUnl();renderTasks();morUI();drawnStage=-1;lastStage=0;lastOpen='';drawScene();renderList();updateUI();save();sfx('fanfare');abroadUI();
   modal(LL('Welcome to '+ctryN(S.cn)+'!',ctryN(S.cn)+"'a hoş geldin!"),LL('Production ×'+3**S.cn+' forever. Your badges, team and stocks came along.','Üretim kalıcı ×'+3**S.cn+'. Rozetlerin, ekibin ve hisselerin de seninle geldi.')+' '+LL('Mr. Erol: "New country, same genius. Metin, does the Wi-Fi work here?"','Erol Bey: "Yeni ülke, aynı deha. Metin, burada Wi-Fi çekiyor mu?"'),'Hooray');});
@@ -978,13 +979,13 @@ function matReserve(){if(S.order)return 0;let r=0;(S.offers||[]).forEach(f=>{let
 function maxN(i){const b=S.money-matReserve(),c1=cost(i,1);if(b<c1)return 0;return Math.max(1,Math.floor(Math.log(1+b*.17/(DEPTS[i].c*1.17**S.lv[i]))/Math.log(1.17)));}
 function nOf(i){return mult==='max'?Math.max(1,maxN(i)):mult;}
 function buyLab(i){if(mult!=='max')return fmtM(cost(i,mult));const n=maxN(i);return n<1?fmtM(cost(i,1)):'×'+n+' · '+fmtM(cost(i,n));}
-function resUI(){const e=$('resN');if(!e)return;const on=mult==='max'&&tab==='d';e.style.display=on?'':'none';if(!on)return;const r=matReserve(),t=r>0?LL('Max keeps '+fmtM(r)+' aside for order materials','En fazla: sipariş malzemesi için '+fmtM(r)+' ayrıldı'):LL('Max spends what you have, nothing is needed for orders right now','En fazla: şu an siparişe para gerekmiyor, hepsi kullanılır');if(e.textContent!==t)e.textContent=t;}
-function renderList(){
-  if(tab==='d'){const bi=balInfo();$('list').innerHTML=balHtml(bi)+DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
+function resUI(){const e=$('resN');if(!e)return;const on=mult==='max'&&tab==='d'&&dSub==='dep';e.style.display=on?'':'none';if(!on)return;const r=matReserve(),t=r>0?LL('Max keeps '+fmtM(r)+' aside for order materials','En fazla: sipariş malzemesi için '+fmtM(r)+' ayrıldı'):LL('Max spends what you have, nothing is needed for orders right now','En fazla: şu an siparişe para gerekmiyor, hepsi kullanılır');if(e.textContent!==t)e.textContent=t;}
+function renderList(){document.body.classList.toggle('tabI',tab==='i');{const sb=$('subBar');if(sb){const h=tab==='d'?subBar('d'):tab==='e'?subBar('e'):'';if(sb.innerHTML!==h)sb.innerHTML=h;}}
+  if(tab==='d'){const bi=balInfo();$('list').innerHTML=(dSub!=='dep'?(dSub==='camp'?campHtml():rdHtml()+certHtml()):balHtml(bi)+DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
     const lock=i>0&&S.lv[i-1]===0&&l===0;
-    return `<div class="item${lock?' locked':''}"><div class="badge" style="background:${d.col}">${l}</div>
+    return `<div class="item${lock?' locked':''}" data-di="${i}"><div class="badge" style="background:${d.col}">${l}</div>
     <div><h3>${d.n}${bi.w===i?' <span class="tag r">'+LL('Bottleneck','Darboğaz')+'</span>':''}</h3><p>${S.brk&&S.brk.i===i?'<span class="brk">Broken</span> · ':''}${ordBusy()&&!lock?(()=>{const w=S.order.need-S.order.done,r1=rate();const nn=nOf(i);S.lv[i]+=nn;const r2=rate();S.lv[i]-=nn;return '<span class="pv">'+'Finish: '+(r1>.001?secs(w/r1):'—')+' → '+secs(w/r2)+'</span><br>';})():''}${l?fmt(deptRate(i)*effMul('prod')*achMul())+' work/s':d.d}${nm&&l?` · ×2 at level ${nm}`:''}</p>${nm?`<div class="mini"><i style="width:${(l-prev)/(nm-prev)*100}%"></i></div>`:''}</div>
-    <button data-buy="${i}" ${lock?'data-lock="1"':''}>${lock?'Locked':buyLab(i)}</button></div>`;}).join('')+campHtml()+rdHtml()+certHtml();}
+    <button data-buy="${i}" ${lock?'data-lock="1"':''}>${lock?'Locked':buyLab(i)}</button></div>`;}).join(''));$('multBox').style.display=dSub==='dep'?'':'none';}
   else if(tab==='p'){$('list').innerHTML=PRODUCTS.map((p,i)=>{const lock=i>0&&!S.prod[i-1];return `<div class="item${lock?' locked':''}"><div class="pico"><svg viewBox="-6 -94 104 96">${p.g()}</svg></div><div><h3>${p.n}</h3><p>${p.d}</p></div>
     ${S.prod[i]?'<div class="hired">In production</div>':`<button data-prod="${i}" ${lock?'data-lock="1"':''}>${lock?'Locked':fmtM(p.c)}</button>`}</div>`}).join('');}
   else if(tab==='i'){renderMarket();return;}
@@ -992,10 +993,10 @@ function renderList(){
     $('list').innerHTML=`<div class="ipo ward"><h3>Mr. Erol's wardrobe</h3><div class="wgrid"><svg viewBox="-50 -158 100 163" class="prev">${erol()}</svg><div>${slot('hat','Hat')}${slot('glasses','Glasses')}${slot('suit','Suit')}</div></div></div>
     <h3 class="sec">Factory yard <small>each item +3% production</small></h3>`+DECO.map((d,i)=>`<div class="item"><div class="badge" style="background:${hasD(i)?'#2f9e5b':'var(--line)'};color:${hasD(i)?'#fff':'var(--mute)'}">${hasD(i)?'✓':i+1}</div><div><h3>${d.n}</h3><p>${hasD(i)?'In the yard':'Decorates the factory scene'}</p></div>${hasD(i)?'<div class="hired">Placed</div>':`<button data-deco="${i}">${fmtM(d.c)}</button>`}</div>`).join('');}
   else if(tab==='a'){$('list').innerHTML=albHtml()+(S.story.length?`<div class="ipo"><h3 style="margin:0;font-size:17px">Story so far</h3><p>Replay any chapter you've unlocked.</p><div class="stories">${S.story.slice().sort((a,b)=>a-b).map(i=>`<button class="chip" data-story="${i}">${i+1}. ${STORY[i].t}</button>`).join('')}</div></div>`:'')+ACH.map((a,i)=>{const g=S.ach.includes(i);return `<div class="item ach${g?' got':''}"><div class="badge">${g?'★':'?'}</div><div><h3>${a[0]}</h3><p>${a[1]}</p></div><div class="hired" style="color:${g?'#2f9e5b':'var(--mute)'}">${g?'+5%':'Locked'}</div></div>`}).join('');}
-  else{$('list').innerHTML=EMPS.map((e,i)=>[e,i]).sort((a,b)=>a[0].c-b[0].c).map(([e,i])=>`<div class="item"><div>${face(e.f,48)}</div><div><h3>${e.n}</h3><p>${e.d}</p></div>
-    ${S.emp[i]?trnBtn(i):`<button data-hire="${i}">${fmtM(empCost(i))}</button>`}</div>`).join('')+offHtml();}
-  updateButtons();}
-function updateButtons(){const mx=mult==='max';document.querySelectorAll('[data-buy]').forEach(b=>{const i=+b.dataset.buy;if(mx&&!b.dataset.lock){const t=buyLab(i);if(b.textContent!==t)b.textContent=t;}b.disabled=!!b.dataset.lock||(mx?maxN(i)<1:S.money<cost(i,mult));});resUI();rdUI();kaanUI();offButtons();skUI();certUI();campBtns();dlUI();chUI();megaUI();
+  else{$('list').innerHTML=(eSub==='off'?offHtml():EMPS.map((e,i)=>[e,i]).sort((a,b)=>a[0].c-b[0].c).map(([e,i])=>`<div class="item"><div>${face(e.f,48)}</div><div><h3>${e.n}</h3><p>${e.d}</p></div>
+    ${S.emp[i]?trnBtn(i):`<button data-hire="${i}">${fmtM(empCost(i))}</button>`}</div>`).join(''));}
+  updateButtons();modUI(true);}
+function updateButtons(){const mx=mult==='max';document.querySelectorAll('[data-buy]').forEach(b=>{const i=+b.dataset.buy;if(mx&&!b.dataset.lock){const t=buyLab(i);if(b.textContent!==t)b.textContent=t;}b.disabled=!!b.dataset.lock||(mx?maxN(i)<1:S.money<cost(i,mult));});modUI(false);
   document.querySelectorAll('[data-hire]').forEach(b=>{b.disabled=S.money<empCost(+b.dataset.hire);});
   document.querySelectorAll('[data-deco]').forEach(b=>{b.disabled=S.money<DECO[+b.dataset.deco].c;});
   document.querySelectorAll('[data-prod]').forEach(b=>{b.disabled=!!b.dataset.lock||S.money<PRODUCTS[+b.dataset.prod].c;});}
@@ -1144,7 +1145,6 @@ const pScale=()=>{const c=Math.max(rate(),10),e=Math.pow(10,Math.floor(Math.log1
 const uWork=(p,sc)=>UB[p]*(sc||pScale())/1000;
 const testDur=()=>Math.max(3,Math.round((S.emp[1]?10:20)*(rdH('t',0)?.75:1)*(rdH('t',2)?.5:1)));
 const secs=x=>Math.max(0,Math.ceil(x))+' s';
-const onm=c=>/order|restock/i.test(c)?c:c+' order';
 let rcpt=null;
 const DELQ=["Another delivery! Someone ring a bell. Not the stock exchange one, Begüm said no.","The truck is gone and so is my worry.","Customers love us. Mostly because of me.","Delivered on time. I'd like to thank myself."];
 function cargoSvg(p){return p===2||p===3?'<rect x="3" y="188" width="34" height="4" fill="#3d4a44"/><rect x="5" y="179" width="13" height="9" rx="2" fill="#d7263d"/><circle cx="25" cy="182" r="6" fill="#d7263d" stroke="#8e1626" stroke-width="1.4"/><rect x="23" y="172" width="4" height="5" fill="#d7263d"/>':p===4||p===5?'<rect x="3" y="183" width="34" height="9" rx="4.5" fill="#2f9e5b" stroke="#1f6e40" stroke-width="1.4"/><rect x="27" y="183" width="3" height="9" fill="#1f6e40"/>':'';}
@@ -1199,7 +1199,7 @@ function fillBoard(){if(!S.offers)S.offers=[];
   if(!S.offers.length&&!S.order&&(S.life||0)<2000&&!S.acc){S.offers=[mkOffer({p:0,dealer:true,q:20,free:true,c:'Local farm irrigation'}),mkOffer({p:0,dealer:true})];S.offers[0].q=S.offers[0].q0=6;S.offers[0].d0=240;calcOffer(S.offers[0]);return;}
   const std=S.offers.filter(o=>o.kind==='std');if(std.length<slots())S.offers.push(dlOffer()||mkOffer());
   const ok=S.offers.filter(o=>o.kind==='std'&&S.prod[o.p]);if(!ok.length&&S.offers.length){const i=S.offers.findIndex(o=>o.kind==='std');if(i>=0)S.offers[i]=mkOffer({p:0,dealer:true});}}
-function orderTick(dt){gTick(dt);rdTick();offTick(dt);if(S.campT>0)S.campT-=dt;gpTick(dt);qzTick(dt);certTick();balTick(dt);evTick(dt);megaTick();
+function orderTick(dt){modTick(dt);
   if(stageIdx()>=1&&!S.tenderShown){S.tenderShown=1;S.offers.unshift(mkTender(true));toast('New tender: Grand hotel chain');sfx('badge');}
   else if(S.tenderShown&&S.nextTender>0&&stageIdx()>=1){S.nextTender-=dt;if(S.nextTender<=0&&!S.offers.some(o=>o.kind==='hotel')&&!(S.order&&S.order.kind==='hotel')){const rm=S.rumor;const t=mkTender(false,false,rm);S.rumor=null;S.offers.unshift(t);if(rm)toast(LL('The tender Mr. Erol heard about is here: ','Erol Bey\'in duyduğu ihale geldi: ')+cityN(t.city));else toast('New tender: '+t.c);mapSig='';}}
   S.boardT-=dt;if(S.boardT<=0){S.boardT=20;fillBoard();}
@@ -1225,6 +1225,14 @@ function hotelDone(){const o=S.order,pen=latePen(o),pay=o.rev*(1-pen);gain(pay);
   if(nr)L.push(LL('Region won: '+cityN(o.city)+' · +5% production forever','Bölge kazanıldı: '+cityN(o.city)+' · kalıcı +%5 üretim'));
   L.push('Reference card earned: '+o.c);L.push(isH(o)?'Mr. Erol: "Our first big delivery! Cake for everyone. Begüm, is cake legal?"':TTX(o.tt).q);
   {const mt=nr?LL('Delivered! Region won','Teslim edildi! Bölge kazanıldı'):'Delivered! Reference card earned',mh='<div class="rl">'+L.map(x=>'<div>'+x+'</div>').join('')+'</div>';setTimeout(()=>modal(mt,'','Hooray',mh),1500);}mapSig='';mapUI();renderList();save();}
+/* ================= Module hub =================
+   Every add-on module plugs in here, so the core loop stays short:
+   rivals & M&A · Gülgün · R&D · offices · album · golden pump/skills/cat ·
+   quiz/new tenders/UL-FM · line balance/campus · dealers/challenges ·
+   seasons/events/megaproject · tidy (sub tabs, scene slot, toasts, intros) */
+function modTick(dt){gTick(dt);rdTick();offTick(dt);if(S.campT>0)S.campT-=dt;gpTick(dt);qzTick(dt);certTick();balTick(dt);seaTick(dt);megaTick();introTick(dt);}
+let modT=0;
+function modUI(force){const n=performance.now();if(!force&&n-modT<250)return;modT=n;resUI();rdUI();kaanUI();offButtons();skUI();certUI();campBtns();dlUI();chUI();megaUI();}
 /* ---------- Rival pump companies, open tenders, M&A ---------- */
 const RIVS=[[
  {t:'CRK',n:'Fortune Wheel Pumps',tr:'Çarkıfelek Pompa',pr:.84,tc:.42,vm:.6,col:'#d4a017',q:['"Fortune Wheel again! Their price is a lottery and somehow they always win it."','"Yine Çarkıfelek! Fiyatları piyango, nasılsa hep onlara çıkıyor."']},
@@ -1359,7 +1367,7 @@ const GQ={
  earn:{m:()=>S.life||0,n:()=>Math.max(5e3,income()*600),en:n=>'Earn '+fmtM(n),tr:n=>fmtM(n)+' kazan'},
  lv:{m:()=>S.lb||0,n:()=>stageIdx()>=2?50:20,en:n=>'Buy '+n+' department levels',tr:n=>n+' bölüm seviyesi al'},
  win:{m:()=>S.tWon||0,n:()=>1,en:()=>'Win an open tender',tr:()=>'Bir açık ihale kazan',ok:()=>stageIdx()>=1}};
-const gqOn=()=>has('staff')&&stageIdx()>=1&&(S.done||0)>=1;
+const gqOn=()=>has('staff')&&stageIdx()>=1&&(S.done||0)>=1&&S.life>=stT(1)*30;
 function gqNew(){const ks=Object.keys(GQ).filter(k=>(!GQ[k].ok||GQ[k].ok())&&k!==(S.gq&&S.gq.k));const k=ks[Math.random()*ks.length|0],q=GQ[k];S.gq={k,need:q.n(),base:q.m(),left:1200};S.gq1=1;gqSig='';}
 function gqProg(){const g=S.gq;if(!g)return 0;return Math.max(0,GQ[g.k].m()-g.base);}
 let gqSig='';
@@ -1367,7 +1375,7 @@ function gTick(dt){if(!gqOn())return;
   if(!S.gq){S.gqWait=(S.gqWait||0)-dt;if(S.gqWait<=0)gqNew();}
   else if(!S.gq.ok){S.gq.left-=dt;if(gqProg()>=S.gq.need){S.gq.ok=1;sfx('badge');toast(LL('Quarterly target met! Collect your bonus.','Çeyrek hedefi tuttu! Primini al.'));}
     else if(S.gq.left<=0){S.gq=null;S.gqWait=180;toast(LL(GN()+': "No worries. Next quarter."',GN()+': "Olsun. Bir sonraki çeyrek."'));}}
-  if(!stOn&&!gameOn&&!$('modal').classList.contains('on')&&!$('bubble').classList.contains('on')&&!(S.order&&S.order.stage==='test')){S.gvT=(S.gvT==null?900+Math.random()*600:S.gvT)-dt;if(S.gvT<=0){S.gvT=1500+Math.random()*900;gVisit();}}
+  if(!stOn&&!gameOn&&!$('modal').classList.contains('on')&&!$('bubble').classList.contains('on')&&!(S.order&&S.order.stage==='test')){S.gvT=(S.gvT==null?900+Math.random()*600:S.gvT)-dt;if(S.gvT<=0){if(!slotFree())S.gvT=20;else{S.gvT=1500+Math.random()*900;slotTake();gVisit();}}}
   gqUI();}
 function gqUI(){const b=$('gqBox');if(!b)return;const g=S.gq;if(!g||!gqOn()){if(b.style.display!=='none')b.style.display='none';return;}b.style.display='';const q=GQ[g.k],p=Math.min(g.need,gqProg()),pc=Math.min(100,p/g.need*100);
   const sig=[g.k,g.need,Math.floor(pc),g.ok,Math.ceil(g.left/10),LANG].join('|');if(sig===gqSig)return;gqSig=sig;
@@ -1433,9 +1441,9 @@ Object.assign(TRD,{'R&D lab':'Ar-Ge laboratuvarı'});
 /* ---------- Offices: Purchasing (Hakan), Logistics (Zeynep), HR (Nermin) ---------- */
 const OFF={
  hr:{n:['HR','İK'],who:['HR Manager Nermin','İK Müdürü Nermin'],nm:'Nermin',f:{s:'#e8b896',h:'#6b4a2b',t:'bun',g:1},c:2e5,col:'#7b3fa0',
-   ok:()=>stageIdx()>=1,lock:['Opens at the Factory stage','Fabrika aşamasında açılır']},
+   ok:()=>stageIdx()>=2,lock:['Opens at the Regional Plant stage','Bölge Fabrikası aşamasında açılır']},
  log:{n:['Logistics','Lojistik'],who:['Logistics Chief Zeynep','Lojistik Şefi Zeynep'],nm:'Zeynep',f:{s:'#f1c6a4',h:'#a0522d',t:'long'},c:1e6,col:'#2b6cb0',
-   ok:()=>stageIdx()>=1&&(S.refs||0)>=1,lock:['Opens after your first tender delivery','İlk ihale tesliminden sonra açılır']},
+   ok:()=>stageIdx()>=2&&(S.refs||0)>=1,lock:['Opens after your first tender delivery','İlk ihale tesliminden sonra açılır']},
  pur:{n:['Purchasing','Satınalma'],who:['Buyer Hakan','Satınalmacı Hakan'],nm:'Hakan',f:{s:'#d9a77f',h:'#2a1a10',t:'short'},c:1e7,col:'#d4a017',
    ok:()=>stageIdx()>=2,lock:['Opens at the Regional Plant stage','Bölge Fabrikası aşamasında açılır']}};
 const OFFMAX=20;
@@ -1476,14 +1484,14 @@ function offClick(b){const d=b.dataset;
   if(d.sup){S.sup=d.sup;sfx('pop');bSig='';renderList();save();return true;}
   return false;}
 /* decision moments */
-function offCard(who,line,yesL,cost,fn){const t=who+': "'+line+'"';sayC(t,[[yesL+(cost?' · '+fmtM(cost):''),()=>{if(cost&&S.money<cost){toast(LL('Not enough money','Para yetmiyor'));return null;}if(cost)S.money-=cost;fn();updateUI();save();return null;}],[LL('Not now','Şimdi değil'),()=>null,1]]);}
+function offCard(who,line,yesL,cost,fn){slotTake();const t=who+': "'+line+'"';sayC(t,[[yesL+(cost?' · '+fmtM(cost):''),()=>{if(cost&&S.money<cost){toast(LL('Not enough money','Para yetmiyor'));return null;}if(cost)S.money-=cost;fn();updateUI();save();return null;}],[LL('Not now','Şimdi değil'),()=>null,1]]);}
 function offFree(){return !stOn&&!gameOn&&!$('modal').classList.contains('on')&&!$('bubble').classList.contains('on')&&!$('gm').classList.contains('on');}
-function hakanSteel(){if(!offOn('pur')||(S.offCD||0)>0||!offFree())return false;const c=Math.max(2000,income()*45);if(S.money<c)return false;S.offCD=600;
+function hakanSteel(){if(!offOn('pur')||(S.offCD||0)>0||!offFree()||!slotFree())return false;const c=Math.max(2000,income()*45);if(S.money<c)return false;S.offCD=600;
   offCard('Hakan',LL('Steel just got cheaper! Shall we stock up 3 lots? Each lot cuts one order\'s materials by 35%.','Çelik ucuzladı! 3 parti stok yapalım mı? Her parti bir siparişin malzemesini %35 düşürür.'),LL('Stock up','Stok yap'),c,()=>{S.lots=(S.lots||0)+3+cLv('dep');sfx('buy');toast(LL('Steel stock: ','Çelik stoku: ')+S.lots+LL(' lots',' parti'));});return true;}
 function offTick(dt){if(!has('staff'))return;
   if(!S.offSeen)S.offSeen=[];['hr','log','pur'].forEach(k=>{if(offOn(k)&&!S.offSeen.includes(k)){S.offSeen.push(k);sfx('badge');toast(LL('New office: '+OFF[k].n[0]+' (Staff tab)','Yeni ofis: '+OFF[k].n[1]+' (Ekip sekmesi)'));if(tab==='e')renderList();}});
   if(S.offCD>0)S.offCD-=dt;if((S.ctrT||0)>0)S.ctrT=Math.max(0,S.ctrT-dt);
-  if((S.offCD||0)>0||!offFree())return;
+  if((S.offCD||0)>0||!offFree()||!slotFree())return;
   S.offR=(S.offR==null?300:S.offR)-dt;if(S.offR>0)return;S.offR=120+Math.random()*120;
   const opts=[];
   if(offOn('pur')&&!(S.ctrT>0))opts.push('ctr');
@@ -1549,7 +1557,7 @@ function boostUp(x,sec){if(S.bt>0&&S.bx>x){S.bt=Math.max(S.bt,sec);return;}boost
 const GPUMP=PUMP.replace(/fill="#[0-9a-fA-F]{3,6}"/g,'fill="#ffc23d"').replace(/stroke="#[0-9a-fA-F]{3,6}"/g,'stroke="#b8860b"');
 const freeScene=()=>!stOn&&!gameOn&&!$('modal').classList.contains('on')&&!$('gm').classList.contains('on');
 let gpWait=200+Math.random()*100,gpT=0;
-function gpTick(dt){if(!S.lv[0])return;const z=$('gp');if(z.classList.contains('on'))return;gpWait-=dt;if(gpWait>0||!freeScene()||document.hidden)return;gpWait=180+Math.random()*120;
+function gpTick(dt){if(!S.optGp||stageIdx()<1||(S.done||0)<3)return;const z=$('gp');if(z.classList.contains('on'))return;gpWait-=dt;if(gpWait>0||document.hidden)return;if(!slotFree()){gpWait=20;return;}slotTake();gpWait=180+Math.random()*120;
   z.classList.remove('on');void z.offsetWidth;z.style.top=(18+Math.random()*30)+'%';z.classList.add('on');sfx('pop');clearTimeout(gpT);gpT=setTimeout(()=>z.classList.remove('on'),12000);}
 $('gp').addEventListener('click',e=>{e.stopPropagation();const z=$('gp');if(!z.classList.contains('on'))return;z.classList.remove('on');clearTimeout(gpT);S.gpN=(S.gpN||0)+1;
   const r=$('scene').getBoundingClientRect(),xp=(e.clientX-r.left)/r.width*100,yp=(e.clientY-r.top)/r.height*100;let k=Math.random()*4|0,t;
@@ -1566,7 +1574,7 @@ const SKILLS=[{e:0,k:'r',cd:600,n:['Speed up','Hızlandır'],d:['×3 production 
 const skLeft=k=>Math.max(0,(((S.sk||{})[k])||0)-Date.now())/1000;
 function skCan(s){if(!S.emp[s.e]||skLeft(s.k)>0)return false;if(s.k==='s'){const o=S.order;return !!(o&&o.kind==='hotel'&&(o.stage==='test'||testReady()));}return true;}
 let skSig='';
-function skUI(){const box=$('skills');if(!box)return;const L=SKILLS.filter(s=>S.emp[s.e]);if(!L.length||!has('staff')){box.style.display='none';return;}box.style.display='';
+function skUI(){const box=$('skills');if(!box)return;const L=SKILLS.filter(s=>S.emp[s.e]);if(!L.length||!has('staff')||stageIdx()<1){box.style.display='none';return;}box.style.display='';
   const sig=L.map(s=>s.k).join('')+LANG;if(sig!==skSig){skSig=sig;box.innerHTML=L.map(s=>`<button class="sk" data-sk="${s.k}" aria-label="${LL(s.n[0],s.n[1])}"><span class="skr" id="skr_${s.k}">${face(EMPS[s.e].f,34)}</span><b>${LL(s.n[0],s.n[1])}</b><small id="skt_${s.k}"></small></button>`).join('');}
   L.forEach(s=>{const b=box.querySelector(`[data-sk="${s.k}"]`);if(!b)return;const left=skLeft(s.k),pc=left>0?(1-left/s.cd)*100:100;const ok=skCan(s);$('skr_'+s.k).style.background=left<=0&&!ok?'var(--line)':`conic-gradient(#2f9e5b ${pc}%, var(--line) 0)`;
     const t=left>0?mmss(left):s.k==='s'&&!skCan(s)?LL('no test','test yok'):LL('ready','hazır');if($('skt_'+s.k).textContent!==t)$('skt_'+s.k).textContent=t;b.disabled=!skCan(s);b.classList.toggle('rdy',skCan(s));});}
@@ -1580,7 +1588,7 @@ $('skills').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');i
 const CATSVG=`<svg viewBox="0 0 46 34" width="38" height="28"><path d="M38 20 q8 -2 6 -12" stroke="#e08a3a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="22" rx="15" ry="9" fill="#f0a04b"/><path d="M14 18 l4 -1 M20 15 l2 3 M27 15 l-1 3" stroke="#c46a1f" stroke-width="2" stroke-linecap="round"/><rect x="12" y="27" width="4" height="6" rx="2" fill="#f0a04b"/><rect x="30" y="27" width="4" height="6" rx="2" fill="#f0a04b"/><circle cx="10" cy="15" r="8" fill="#f0a04b"/><path d="M4 10 l1 -8 l5 5z M12 7 l5 -5 l1 8z" fill="#f0a04b"/><path d="M5 9 l1 -4 l3 3z" fill="#ffb3a7"/><g class="ceye"><circle cx="7.5" cy="14" r="1.4" fill="#222"/><circle cx="12.5" cy="14" r="1.4" fill="#222"/></g><path class="csl" d="M6 14 h3 M11 14 h3" stroke="#222" stroke-width="1.3"/><path d="M9 17 l1 1 l1 -1" stroke="#7a3b1e" stroke-width="1" fill="none"/></svg>`;
 let catT=0,catCD=0;
 function catInit(){const c=$('cat');if(!c||c.dataset.i)return;c.dataset.i=1;c.innerHTML=CATSVG+'<span class="czz">z</span>';c.style.left='30%';catMove();}
-function catMove(){const c=$('cat');if(!c)return;clearTimeout(catT);if(!S.lv[0]){c.classList.remove('on');catT=setTimeout(catMove,5000);return;}c.classList.add('on');
+function catMove(){const c=$('cat');if(!c)return;clearTimeout(catT);if(!catOn()){c.classList.remove('on');catT=setTimeout(catMove,5000);return;}c.classList.add('on');
   const r=Math.random();c.classList.remove('sleep');
   if(r<.3){c.classList.add('sleep');catT=setTimeout(catMove,9000+Math.random()*9000);return;}
   const cur=parseFloat(c.style.left)||30,nx=Math.max(4,Math.min(86,cur+(Math.random()-.5)*50));c.classList.toggle('flip',nx>cur);c.style.left=nx+'%';catT=setTimeout(catMove,5000+Math.random()*5000);}
@@ -1625,7 +1633,7 @@ const QZ=[
  ['What is on a fire pump nameplate?','Yangın pompası etiketinde ne bulunur?',[['Rated flow, rated pressure, speed and approval marks','Anma debisi, anma basıncı, devir ve onay işaretleri'],['Only the brand','Sadece marka'],['The sales price','Satış fiyatı']],['The nameplate is the pump\'s ID card.','Etiket pompanın kimlik kartıdır.']],
  ['In a UL listed fire pump set, the controller must be…','UL listeli bir yangın pompası setinde kontrol panosu için ne gerekir?',[['Listed/approved as a fire pump controller too','Pano da yangın pompası panosu olarak listeli/onaylı olmalı'],['Any motor starter is fine','Herhangi bir motor panosu yeter'],['No controller is needed','Pano gerekmez']],['NFPA 20 requires a listed fire pump controller.','NFPA 20 listeli bir yangın pompası panosu ister.']]];
 let qzWait=420+Math.random()*240;
-function qzTick(dt){if(!S.emp[1]||!has('staff'))return;qzWait-=dt;if(qzWait>0)return;if(!freeScene()||$('bubble').classList.contains('on')||document.hidden){qzWait=20;return;}qzWait=(480+Math.random()*300)*(1-.1*cLv('edu'));qzAsk();}
+function qzTick(dt){if(!S.emp[1]||!has('staff'))return;qzWait-=dt;if(qzWait>0)return;if(!slotFree()||document.hidden){qzWait=20;return;}slotTake();qzWait=(480+Math.random()*300)*(1-.1*cLv('edu'));qzAsk();}
 function qzAsk(){if(!S.qzA||S.qzA.length>=QZ.length)S.qzA=[];const pool=QZ.map((_,i)=>i).filter(i=>!S.qzA.includes(i)),qi=pool[Math.random()*pool.length|0],q=QZ[qi];S.qzA.push(qi);
   const ord=[0,1,2].sort(()=>Math.random()-.5);
   sayC(LL('Selin: "Quick question! ','Selin: "Kısa bir soru! ')+LL(q[0],q[1])+'"',ord.map(i=>[LL(q[2][i][0],q[2][i][1]),()=>{qzRes(qi,i===0);return null;}]).concat([[LL('Later','Sonra'),()=>null,1]]));}
@@ -1692,7 +1700,7 @@ function balHtml(bi){if(bi.n<2)return '';const pc=Math.round(bi.r*100),bp=Math.r
   return `<div class="ipo bal"><div class="mrow"><b>${LL('Line balance','Hat dengesi')}</b><span>${LANG==='tr'?'%'+pc:pc+'%'} · ${LL('bonus','bonus')} <b class="pos">+${LANG==='tr'?'%'+bp:bp+'%'}</b></span></div><div class="prog"><i style="width:${pc}%;background:${bi.r>=.8?'#2f9e5b':'var(--yel)'}"></i></div><p>${bi.w>=0?LL('Bottleneck: ','Darboğaz: ')+'<b>'+dName(bi.w)+'</b>. '+LL('Raise its level to balance the line. Full bonus (+25%) at 80% balance.','Seviyesini yükselt, hat dengelensin. %80 dengede tam bonus (+%25).'):LL('The line is balanced. Full bonus!','Hat dengede. Tam bonus!')}</p></div>`;}
 function crates(bi,W){if(bi.w<0)return '';const i=bi.w,x=i===0?16+W-34:DX[i][0]+6,n=bi.r<.35?4:bi.r<.6?3:2;let s='';for(let k=0;k<n;k++){const cx=x+(k%2)*13,cy=158-Math.floor(k/2)*11;s+=`<rect x="${cx}" y="${cy}" width="12" height="11" rx="1" fill="#c98d4a" stroke="#8a5a2b" stroke-width="1"/><path d="M${cx} ${cy+5.5} h12" stroke="#8a5a2b" stroke-width="1"/>`;}return s;}
 let balWT=60;
-function balTick(dt){balWT-=dt;if(balWT>0)return;balWT=60;const bi=balInfo();if(bi.w<0||bi.r>=.5){if(bi.w<0)S.balWarn=-1;return;}if(S.balWarn===bi.w||!S.emp[0]||!freeScene()||$('bubble').classList.contains('on'))return;S.balWarn=bi.w;
+function balTick(dt){balWT-=dt;if(balWT>0)return;balWT=60;const bi=balInfo();if(bi.w<0||bi.r>=.5){if(bi.w<0)S.balWarn=-1;return;}if(S.balWarn===bi.w||!S.emp[0]||!slotFree())return;S.balWarn=bi.w;slotTake();
   rizaShow(LL(dName(bi.w)+' is the bottleneck! Parts are piling up.',dName(bi.w)+' tıkandı! Kasalar birikiyor.'),3600);}
 /* campus */
 const CAMP={kan:{n:['Canteen','Kantin'],ic:'🍲',c:5e5,st:1,d:['Morale drops 8% slower per level','Seviye başına moral %8 daha yavaş düşer'],col:'#e0342b'},
@@ -1702,12 +1710,13 @@ const CAMP={kan:{n:['Canteen','Kantin'],ic:'🍲',c:5e5,st:1,d:['Morale drops 8%
 const CAMPMAX=5;
 function cLv(k){return (S.camp&&S.camp[k])||0;}
 const campCost=k=>CAMP[k].c*4**cLv(k);
-function campHtml(){if(stageIdx()<1)return '';let h=`<h3 class="sec">${LL('Campus','Kampüs')} <small>${LL('rebuilt in each country','her ülkede yeniden kurulur')}</small></h3>`;
-  h+=Object.keys(CAMP).map(k=>{const c=CAMP[k],lv=cLv(k),ok=stageIdx()>=c.st;
+function campOn(){return stageIdx()>=2||(stageIdx()>=1&&S.life>=stT(1)*30);}
+function campHtml(){if(!campOn())return '';let h=`<h3 class="sec">${LL('Campus','Kampüs')} <small>${LL('rebuilt in each country','her ülkede yeniden kurulur')}</small></h3>`;
+  h+=Object.keys(CAMP).map(k=>{const c=CAMP[k],lv=cLv(k),ok=stageIdx()>=c.st&&campOn();
     if(!ok)return `<div class="item locked"><div class="badge" style="background:${c.col}">${c.ic}</div><div><h3>${LL(c.n[0],c.n[1])}</h3><p>${LL('Opens at the Regional Plant stage','Bölge Fabrikası aşamasında açılır')}</p></div><div></div></div>`;
     return `<div class="item"><div class="badge" style="background:${c.col}">${c.ic}</div><div><h3>${LL(c.n[0],c.n[1])} · ${LL('Lv ','Sv ')}${lv}/${CAMPMAX}</h3><p>${LL(c.d[0],c.d[1])}</p></div>${lv>=CAMPMAX?'<div class="hired">MAX</div>':`<button data-camp="${k}">${fmtM(campCost(k))}</button>`}</div>`;}).join('');return h;}
 function campBtns(){document.querySelectorAll('[data-camp]').forEach(b=>b.disabled=S.money<campCost(b.dataset.camp));}
-function campBuy(k){const c=campCost(k);if(S.money<c||cLv(k)>=CAMPMAX||stageIdx()<CAMP[k].st)return;S.money-=c;if(!S.camp)S.camp={};const was=cLv(k);S.camp[k]=was+1;sfx(was?'buy':'build',20);
+function campBuy(k){const c=campCost(k);if(S.money<c||cLv(k)>=CAMPMAX||stageIdx()<CAMP[k].st||!campOn())return;S.money-=c;if(!S.camp)S.camp={};const was=cLv(k);S.camp[k]=was+1;sfx(was?'buy':'build',20);
   if(!was){toast(LL('Built: ','Kuruldu: ')+LL(CAMP[k].n[0],CAMP[k].n[1]));drawnStage=-1;drawScene();const x=campX(k);if(x!=null){camFocusX=x+28;camFocusT=performance.now()+4500;camHold=0;camUpdate(true);}}renderList();updateUI();save();}
 const campList=()=>Object.keys(CAMP).filter(k=>cLv(k)>0);
 function campX(k){const i=campList().indexOf(k);return i<0?null:1000+(S.acqC||[]).length*74+i*70;}
@@ -1719,7 +1728,7 @@ function campB(){return campList().map((k,i)=>{const x=campX(k),c=CAMP[k];let bo
 Object.assign(TRD,{'Campus':'Kampüs'});
 /* ---------- Tur D: dealer network + country challenges ---------- */
 const dlLv=i=>((S.dl||{})[i])||0;
-const dlOn=()=>stageIdx()>=1&&S.tenderShown&&has('staff');
+const dlOn=()=>stageIdx()>=2&&S.tenderShown&&has('staff');
 const dlCount=()=>Object.keys(S.dl||{}).filter(k=>S.dl[k]>0).length;
 function dlB(){let b=0;Object.values(S.dl||{}).forEach(l=>{b+=l>=3?.06:l>=2?.045:l>=1?.03:0;});return b;}
 function dlCost(i){const l=dlLv(i),u=2e5*12**(S.cn||0),base=u*3**dlCount()*((S.map||[]).includes(i)?.5:1);return l===0?base:l===1?u*3**Math.max(0,dlCount()-1)*2:u*3**Math.max(0,dlCount()-1)*6;}
@@ -1768,7 +1777,7 @@ function seasUI(){const z=$('seas'),tg=$('evTag');if(!z||!tg)return;const s=seas
   else if(s==='spr')h+=R(12,i=>`<i class="pt" style="left:${(i*29)%100}%;animation-duration:${6+i%4}s;animation-delay:-${(i*1.1)%7}s"></i>`);
   if(e&&e.k==='ny')h+=`<div class="xl">${R(16,i=>`<i style="left:${3+i*6.2}%;background:${['#e0342b','#ffc23d','#2f9e5b','#2b6cb0'][i%4]};animation-delay:-${i%4*.3}s"></i>`)}</div>`;
   z.innerHTML=h;const ev=e?EVN[e.k]:null,sl=SEAS[s];tg.textContent=ev?ev[2]+' '+LL(ev[0],ev[1]):sl[2]+' '+LL(sl[0],sl[1]);tg.classList.toggle('ev',!!ev);}
-function evTick(dt){evT-=dt;if(evT>0)return;evT=30;seasUI();if(!has('staff')||!freeScene())return;
+function seaTick(dt){evT-=dt;if(evT>0)return;evT=30;seasUI();if(!has('staff')||!freeScene())return;
   const s=season();if(!S.seaSeen||S.seaSeen!==s){const first=!S.seaSeen;S.seaSeen=s;if(!first){const T={win:['Winter is here: more municipal water tenders.','Kış geldi: belediye su ihaleleri arttı.'],spr:['Spring: hotels are getting ready for the season.','İlkbahar: oteller sezona hazırlanıyor.'],sum:['Summer heat: data centers need cooling, towns need water.','Yaz sıcağı: veri merkezleri soğutma, kasabalar su istiyor.'],aut:['Autumn: construction season for towers and malls.','Sonbahar: kule ve AVM inşaat sezonu.']}[s];toast(SEAS[s][2]+' '+LL(T[0],T[1]));}}
   const e=evNow();if(!e)return;if(!S.evSeen)S.evSeen=[];if(S.evSeen.includes(e.id))return;S.evSeen.push(e.id);
   if(e.k==='fsw'){modal(LL('Fire Safety Week!','Yangından Korunma Haftası!'),'',LL("Let's go",'Başlayalım'),'<div class="rl"><div>'+LL('Until 1 October fire pump tenders come twice as often.','1 Ekim\'e kadar yangın pompası ihaleleri iki kat sık geliyor.')+'</div><div>'+LL('Deliver a fire tender this week for a special badge.','Bu hafta bir yangın ihalesi teslim et, özel rozet kazan.')+'</div><div>'+LL('Mr. Erol: "Our favourite week of the year. Red pumps, red tie, red everything."','Erol Bey: "Yılın en sevdiğimiz haftası. Kırmızı pompa, kırmızı kravat, kırmızı her şey."')+'</div></div>');}
@@ -1795,6 +1804,41 @@ function megaTick(){const c=S.megaCur;if(!c||Date.now()<c.end)return;S.mega=Math
 function megaFinale(replay){const i=STORY.length-1;if(!replay&&!S.story.includes(i))S.story.push(i);playStory(i);sfx('fanfare');}
 Object.assign(TRD,{'The Grand Opening':'Büyük Açılış',"Ladies and gentlemen, welcome to the world's largest fire pump station!":'Hanımefendiler, beyefendiler, dünyanın en büyük yangın pompa istasyonuna hoş geldiniz!',"Twelve giant pumps, one world record, and not a single napkin contract.":'On iki dev pompa, bir dünya rekoru ve tek bir peçete sözleşmesi bile yok.',"I remember when we had two machines and one was the coffee maker.":'İki makinemiz vardı, biri çay makinesiydi, hatırlıyorum.',"Flow, pressure, certificates: all perfect. I checked twice.":'Debi, basınç, sertifikalar: hepsi kusursuz. İki kez kontrol ettim.',"Every signature is legal. Even Mr. Erol's.":"Bütün imzalar yasal. Erol Bey'inki bile.","Ms. Gülgün... my love... we really built this, didn't we?":'Gülgün Hanım... hayatım... bunu gerçekten biz kurduk, değil mi?',"We did, Erol. Together. From one pump a week to this.":'Kurduk Erol. Birlikte. Haftada bir pompadan buraya.',"The end? No! Keep growing. But first, cake. Begüm, is cake legal?":'Son mu? Hayır! Büyümeye devam. Ama önce pasta. Begüm, pasta yasal mı?',"Megaproject":'Megaproje'});
 MSI.mega='🏆';
+/* ---------- Tidy-up: sub tabs, one-at-a-time scene, toast queue, intros ---------- */
+let dSub='dep',eSub='emp';
+function subOk(kind,k){if(kind==='d'){if(k==='camp')return campOn();if(k==='rd')return has('staff')&&(S.emp[4]||S.prod[2]||(S.cert||0)>0);return true;}if(k==='off')return has('staff')&&['hr','log','pur'].some(x=>offOn(x));return true;}
+function subFix(){if(!subOk('d',dSub))dSub='dep';if(!subOk('e',eSub))eSub='emp';}
+function subBar(kind){subFix();const L=(kind==='d'?[['dep','Departments','Bölümler'],['camp','Campus','Kampüs'],['rd','R&D','Ar-Ge']]:[['emp','Staff','Çalışanlar'],['off','Offices','Ofisler']]).filter(x=>subOk(kind,x[0]));if(L.length<2)return '';const cur=kind==='d'?dSub:eSub;
+  return `<div class="subt">${L.map(x=>`<button class="${cur===x[0]?'on':''}" data-sub="${kind}:${x[0]}">${LL(x[1],x[2])}${(S.newSub||{})[kind+':'+x[0]]?'<i></i>':''}</button>`).join('')}</div>`;}
+function subClick(v){const [k,x]=v.split(':');if(k==='d')dSub=x;else eSub=x;if(S.newSub)S.newSub[v]=0;sfx('tap');renderList();}
+/* one character/event at a time */
+let sceneLock=0;
+function slotFree(){return Date.now()>=sceneLock&&freeScene()&&!$('bubble').classList.contains('on')&&!['gvis','gp','riza','selin'].some(id=>$(id)&&$(id).classList.contains('on'));}
+function slotTake(ms){sceneLock=Date.now()+(ms||180000);}
+/* toast queue */
+let tq=[],tqOn=false,toastT=0;
+function toast(t){if(!t||tq.includes(t)||(tqOn&&$('toast').textContent===t))return;tq.push(t);if(tq.length>4)tq.splice(0,tq.length-4);if(!tqOn)tqNext();}
+function tqNext(){const e=$('toast'),t=tq.shift();if(!t){tqOn=false;e.classList.remove('on');return;}tqOn=true;e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.remove('on');setTimeout(tqNext,450);},2600);}
+/* staged unlocks */
+const catOn=()=>stageIdx()>=1&&!!S.optCat;
+function optUI(){const c=$('catB'),g=$('gpB');if(c){c.textContent=LL('Cat Çark: ','Kedi Çark: ')+(S.optCat?LL('on','açık'):LL('off','kapalı'));c.classList.toggle('on',!!S.optCat);}if(g){g.textContent=LL('Golden pump: ','Altın pompa: ')+(S.optGp?LL('on','açık'):LL('off','kapalı'));g.classList.toggle('on',!!S.optGp);}}
+$('catB').addEventListener('click',()=>{S.optCat=!S.optCat;sfx('pop');optUI();catMove();save();});$('gpB').addEventListener('click',()=>{S.optGp=!S.optGp;sfx('pop');optUI();if(!S.optGp)$('gp').classList.remove('on');save();});setTimeout(optUI,300);
+/* first-time intros */
+const INTRO=[
+ {k:'skills',c:()=>stageIdx()>=1&&S.emp[0],sec:'o',who:'Rıza',t:['New: skill buttons under "Build pump". Tap my face when it glows!','Yeni: "Pompa üret"in altında yetenek düğmeleri. Yüzüm parlayınca bana dokun!']},
+ {k:'camp',c:()=>campOn(),sec:'d',sub:'d:camp',who:'Erol',t:['The campus is open! Canteen and training centre: Factory → Campus.','Kampüs açıldı! Kantin ve eğitim merkezi: Üretim → Kampüs.']},
+ {k:'gq',c:()=>gqOn()&&!!S.gq,sec:'o',who:'Gülgün',t:['I set quarterly targets now. My card is under Orders. No penalty if you miss.','Artık çeyrek hedefi koyuyorum. Kartım Siparişler\'de. Tutmazsa ceza yok.']},
+ {k:'off',c:()=>['hr','log','pur'].some(k=>offOn(k)),sec:'e',sub:'e:off',who:'Nermin',t:['The offices are open: Staff → Offices. Train your team there too.','Ofisler açıldı: Ekip → Ofisler. Ekibini de oradan eğitebilirsin.']},
+ {k:'dl',c:()=>dlOn(),sec:'o',who:'Erol',t:['We can open dealers now! Look under the tender map.','Artık bayi açabiliriz! İhale haritasının altına bak.']},
+ {k:'rd',c:()=>!!S.emp[4],sec:'d',sub:'d:rd',who:'Kaan',t:['The R&D lab is ready! Permanent research: Factory → R&D.','Ar-Ge laboratuvarı hazır! Kalıcı araştırmalar: Üretim → Ar-Ge.']},
+ {k:'riv',c:()=>has('ipo')&&rivAll().length>0,sec:'i',who:'Begüm',t:['Rival pump companies are on the exchange. Reach 51% and we can take one over.','Rakip pompa firmaları borsada. %51\'e ulaşınca birini satın alabiliriz.']},
+ {k:'cert',c:()=>certOn(),sec:'d',sub:'d:rd',who:'Selin',t:['We can start UL/FM certification under Factory → R&D. It opens refinery tenders.','Üretim → Ar-Ge\'den UL/FM sertifikasına başlayabiliriz. Rafineri ihalelerini açar.']},
+ {k:'mega',c:()=>megaOn(),sec:'o',who:'Gülgün',t:["The megaproject is waiting under Orders. The world's largest fire pump station.",'Megaproje Siparişler\'de bekliyor. Dünyanın en büyük yangın pompa istasyonu.']}];
+let introT=8;
+function introTick(dt){introT-=dt;if(introT>0)return;introT=8;if(!S.intro)S.intro=[];const it=INTRO.find(x=>!S.intro.includes(x.k)&&x.c());if(!it||!slotFree())return;
+  slotTake();S.intro.push(it.k);if(!S.newDot)S.newDot={};if(it.sec&&it.sec!==sec)S.newDot[it.sec]=1;if(it.sub){if(!S.newSub)S.newSub={};S.newSub[it.sub]=1;}
+  say(it.who+': "'+LL(it.t[0],it.t[1])+'"',LL('Got it','Anladım'),null);sfx('badge');navUI();save();}
+$('subBar').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)subClick(b.dataset.sub);});
 let bSig='',detOpen=false;const oOpen={};
 const kv=(l,v,c)=>`<div><small>${l}</small><b${c?` class="${c}"`:''}>${v}</b></div>`;
 function comps(){return `<div class="steps"><span>⚙</span><span>Electric main pump: <b>our production</b></span><span>⛽</span><span>Diesel backup pump: <b>external supply</b></span><span>◎</span><span>Jockey pump: <b>from stock</b></span></div>`;}
@@ -1853,7 +1897,7 @@ function guideUI(){const g=$('guide');if(S.guideDone){g.classList.remove('on');r
   if(n===GSTEPS.length){S.guideDone=1;const r=Math.max(200,income()*30);gain(r);toast('Getting started complete! +'+fmtM(r));sfx('win');g.classList.remove('on');save();return;}
   const cur=st.indexOf(false),html=`<b>Getting started ${n}/${GSTEPS.length}</b><ol>${GSTEPS.map((x,i)=>`<li class="${st[i]?'ok':i===cur?'cur':''}">${x[0]}</li>`).join('')}</ol>`;
   if(g.dataset.h!==html){g.dataset.h=html;g.innerHTML=html;}g.classList.add('on');}
-let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3000);}
+
 let fairT=0,gameOn=false;
 function fairUI(){const f=$('fair');if(fairT>0&&!gameOn){f.classList.add('on');$('fTime').textContent=Math.ceil(fairT)+' s';}else f.classList.remove('on');}
 $('fJoin').addEventListener('click',startGame);
@@ -1918,7 +1962,7 @@ function tick(){const now=performance.now(),dt=Math.min(1,(now-lastT)/1000);last
   mkAcc+=dt;if(mkAcc>=2){mkTick(mkAcc);mkAcc=0;}
   if(S.bt>0){S.bt=Math.max(0,S.bt-dt);if(!S.bt)S.bx=1;}
   orderTick(dt);evTick(dt);
-  if(!$('bubble').classList.contains('on')){S.nextEvent-=dt;if(S.nextEvent<=0&&S.life>300&&!ordBusy()){if(S.emp[0]&&Math.random()<.25&&coffeeStart(false)){}else{const se=STAFF_EV.filter(x=>S.emp[x[0]]);if(se.length&&Math.random()<.4){const x=se[Math.random()*se.length|0];say(x[1],x[2],x[3]);}else{const ev=EVENTS[Math.random()*EVENTS.length|0];if(ev.run)ev.run();else say(ev.t,ev.b,ev.f);}}S.nextEvent=100+Math.random()*100;}}
+  if(!$('bubble').classList.contains('on')){S.nextEvent-=dt;if(S.nextEvent<=0&&S.life>300&&!ordBusy()&&slotFree()){slotTake();if(S.emp[0]&&Math.random()<.25&&coffeeStart(false)){}else{const se=STAFF_EV.filter(x=>S.emp[x[0]]);if(se.length&&Math.random()<.4){const x=se[Math.random()*se.length|0];say(x[1],x[2],x[3]);}else{const ev=EVENTS[Math.random()*EVENTS.length|0];if(ev.run)ev.run();else say(ev.t,ev.b,ev.f);}}S.nextEvent=100+Math.random()*100;}}
   else{bubbleTimer-=dt;if(bubbleTimer<=0)closeB();}
   const st=stageIdx();if(st>lastStage){lastStage=st;albMs('st'+st);drawScene();modal('You are now a '+STAGES[st][1]+'!',LL('Mr. Erol: "I told you so! I built this company." Ms. Gülgün: "We built it, Erol."','Erol Bey: "Size söylemiştim! Bu şirketi ben kurdum." Gülgün Hanım: "Biz kurduk Erol."'),'Hooray');}
   if(!gameOn){if(fairT>0){if(!ordBusy())fairT-=dt;if(fairT<=0){fairT=0;S.nextFair=150+Math.random()*90;}}else if(has('fair')){S.nextFair-=dt;if(S.nextFair<=0){fairT=25;sfx('badge');toast('The trade fair is open! Join below the factory.');}}}
