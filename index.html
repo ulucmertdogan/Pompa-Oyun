@@ -248,6 +248,17 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 .letter{background:#fffaf0;color:#3a2a20;border:2px dashed #c9a36a;border-radius:10px;padding:12px 14px;text-align:left;font:italic 15px/1.45 Georgia,serif}.letter p{margin:0 0 8px;color:#3a2a20}.letter .ls{text-align:right;margin:0;font-size:13px;color:#7d6352}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:4px 2px}.pol{position:relative;background:none;padding:0;min-height:0;border-radius:3px;box-shadow:0 3px 8px #0002;white-space:normal}.pol svg{display:block;width:100%;height:auto}.pol:active{transform:none}.pol .lt{position:absolute;right:-4px;top:-6px;background:#fff;color:#7d6352;border-radius:99px;font-size:12px;padding:1px 5px;box-shadow:0 1px 3px #0003}.pol .lt.new{background:var(--red);color:#fff}
 @media(prefers-reduced-motion:reduce){.env{animation:none}}
+.gp{position:absolute;left:-15%;top:30%;z-index:3;display:none;background:none;border:0;box-shadow:none;padding:6px;min-height:0;cursor:pointer;filter:drop-shadow(0 0 6px #ffd23d)}.gp.on{display:block;animation:gpFly 12s linear forwards}@keyframes gpFly{0%{left:-15%}100%{left:105%}}.gp svg{display:block;animation:gpB .8s ease-in-out infinite alternate}@keyframes gpB{to{transform:translateY(-6px) rotate(8deg)}}
+.skills{display:flex;gap:8px;justify-content:center}.sk{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);min-height:0;padding:6px 4px;border-radius:14px;white-space:normal;line-height:1.15}.sk b{font-size:12px}.sk small{font-size:11px;color:var(--mute);font-weight:700}.skr{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.skr svg{border-radius:50%;background:var(--card);width:36px;height:36px}.sk:disabled{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);opacity:.65}.sk.rdy .skr{animation:pulse 1.4s infinite}
+.cat{position:absolute;bottom:3%;left:30%;z-index:3;display:none;background:none;border:0;box-shadow:none;padding:2px;min-height:0;cursor:pointer;transition:left 4s linear}.cat.on{display:block}.cat svg{display:block}.cat.flip svg{transform:scaleX(-1)}.cat .czz{display:none;position:absolute;left:2px;top:-10px;font:800 13px Nunito,sans-serif;color:#fff;text-shadow:0 1px 2px #0006}.cat.sleep .czz{display:block;animation:zz 1.8s ease-out infinite}@keyframes zz{to{transform:translate(-6px,-10px);opacity:0}}.cat .csl{display:none}.cat.sleep .csl{display:inline}.cat.sleep .ceye{display:none}.cat.purr svg{animation:pulse .3s 3}
+@media(prefers-reduced-motion:reduce){.gp svg,.cat.sleep .czz{animation:none}.cat{transition:none}}
+.bal p{margin:0;font-size:13px;color:var(--mute)}.bal{gap:6px}
+.dlg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.dlc{border:2px solid var(--line);border-radius:12px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;font-size:13px}.dlc.on{border-color:#2b6cb0}.dlc small{color:var(--mute);font-weight:700}.dlc button{min-height:32px;font-size:12px;padding:0 6px;white-space:normal}
+.seas{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.seas i{position:absolute;top:-6%;display:block;font-style:normal}.seas .sn{width:4px;height:4px;border-radius:50%;background:#fff;opacity:.9;animation:fall 6s linear infinite}.seas .pt{width:5px;height:4px;border-radius:50% 0;background:#ffb3c7;animation:fall 7s linear infinite}.seas .lf{font-size:11px;animation:fall 8s linear infinite}@keyframes fall{to{transform:translate(18px,240px) rotate(240deg)}}
+.seas .xl{position:absolute;left:0;right:0;top:3%;height:8px}.seas .xl i{top:0;width:7px;height:7px;border-radius:50%;animation:bcn 1.2s ease-in-out infinite}
+.evTag{position:absolute;right:10px;top:10px;z-index:3;pointer-events:none;background:#ffffffd9;color:#3a2a20;font:800 11px Nunito,sans-serif;padding:3px 9px;border-radius:99px;box-shadow:0 2px 0 #0002}.evTag:empty{display:none}.evTag.ev{background:#e0342b;color:#fff}
+.mega{border:2px solid #d4a017}
+@media(prefers-reduced-motion:reduce){.seas{display:none}}
 </style>
 </head>
 <body>
@@ -269,12 +280,15 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
     <div class="tip" id="tip"></div>
     <div class="riza" id="riza"><div class="rbub" id="rbub"></div><div id="rfig"></div></div>
     <div class="kaan" id="kaan"><div class="rbub" id="kbub"></div><div id="kfig" style="display:flex;align-items:flex-end"></div></div>
+    <div class="seas" id="seas"></div><div class="evTag" id="evTag"></div>
+    <button class="gp" id="gp" aria-label="Golden pump"></button><button class="cat" id="cat" aria-label="Çark"></button>
     <button class="env" id="env" aria-label="Letter">✉️</button>
     <button class="gvis" id="gvis" aria-label="Gülgün"><div class="rbub" id="gbub"></div><div id="gfig"></div></button>
     <button class="cup" id="cup" aria-label="Coffee"><svg viewBox="0 0 40 44" width="34" height="38"><g class="steam" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"><path d="M14 14 q-4 -5 0 -10"/><path d="M22 14 q-4 -5 0 -10"/></g><path d="M6 18 h24 v12 a10 10 0 0 1 -10 10 h-4 a10 10 0 0 1 -10 -10z" fill="#fff" stroke="#7b4a2b" stroke-width="2"/><path d="M30 22 a5 5 0 0 1 0 10" fill="none" stroke="#7b4a2b" stroke-width="2.4"/><ellipse cx="18" cy="19" rx="11" ry="2.4" fill="#6b3d22"/><ellipse cx="18" cy="42" rx="15" ry="2" fill="#0003"/></svg></button>
   </div>
   <button class="nxt" id="nxt"><span class="nxI" id="nxI">▶</span><span class="nxT" id="nxT"></span><i class="nxP" id="nxP"></i></button>
   <button class="tap" id="tap">Build pump</button>
+  <div class="skills" id="skills" style="display:none"></div>
 
   <details class="mor box2" id="morBox" style="display:none">
     <summary><b>Team morale</b><span class="prog mbar"><i id="morBar"></i></span><span class="sm" id="morLab">80%</span></summary>
@@ -287,9 +301,10 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
   <div class="board sec-o" id="board"><div class="bh"><b>Orders</b><span class="sm" id="refs"></span></div><div id="active"></div><div id="offers"></div></div>
 
   <div class="board sec-o gqb" id="gqBox" style="display:none"></div>
-  <div class="board sec-o" id="mapBox" style="display:none"><div class="bh"><b id="mapT"></b><span class="sm" id="mapSum"></span></div><svg viewBox="0 0 340 200" id="mapSvg" class="mapSvg"></svg><p class="note" id="mapNote" style="text-align:left"></p></div>
+  <div class="board sec-o" id="mapBox" style="display:none"><div class="bh"><b id="mapT"></b><span class="sm" id="mapSum"></span></div><svg viewBox="0 0 340 200" id="mapSvg" class="mapSvg"></svg><p class="note" id="mapNote" style="text-align:left"></p><div id="dlBox"></div></div>
   <div class="board sec-o rumb" id="rumBox" style="display:none"></div>
-  <div class="board sec-o abroad" id="abroad" style="display:none"><div class="bh"><b id="abT"></b></div><p class="note" id="abP" style="text-align:left"></p><button id="abB"></button></div>
+  <div class="board sec-o mega" id="megaBox" style="display:none"></div>
+  <div class="board sec-o abroad" id="abroad" style="display:none"><div class="bh"><b id="abT"></b></div><p class="note" id="abP" style="text-align:left"></p><div id="abCh"></div><button id="abB"></button></div>
 
   <details class="tasks box2 sec-o" id="tasksBox" style="display:none">
     <summary><b>Today's tasks</b><span class="sm" id="tSum">0 / 3</span></summary>
@@ -330,7 +345,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 </div></div>
 
 <script>
-const VER='2026.11.30-5';
+const VER='2026.11.30-10';
 {
 const $=id=>document.getElementById(id);
 let LANG='en';try{LANG=localStorage.getItem('pompaLang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');}catch(e){}
@@ -489,7 +504,7 @@ const ACH=[
  ['First pump','Build your first pump',()=>S.pumps>=1],['Mass production','Build 1,000 pumps',()=>S.pumps>=1e3],['Pump waterfall','Build 100K pumps',()=>S.pumps>=1e5],['Pump ocean','Build 10M pumps',()=>S.pumps>=1e7],
  ['Tap master','Tap 500 times',()=>S.taps>=500],['First delivery','Complete 1 order',()=>S.done>=1],['Order monster','Complete 10 orders',()=>S.done>=10],
  ['Erol\'s buddy','Tap Mr. Erol 20 times',()=>S.nt>=20],['Millionaire','Earn ₺1M in total',()=>S.life>=1e6],['Full team','Hire all staff',()=>S.emp.every(x=>x)],
- ['Full catalog','Unlock every product',()=>S.prod.every(x=>x)],['Loyal employee','Play 7 days in a row',()=>S.dy.s>=7],['Global giant','Reach the final stage',()=>stageIdx()>=4],['Gone public','Complete your first IPO',()=>S.ipo>=1],['Fair star','Close 25 deals in one fair',()=>S.bestFair>=25],['Task master','Complete 10 daily tasks',()=>S.tdone>=10],['Happy team','Reach 100% morale',()=>S.mor>=100],['Trader','Sell a stock with profit',()=>(S.trades||0)>=1],['Survivor','Get out of a bank loan',()=>S.surv>=1],['Envelope opener','Win an open tender',()=>(S.tWon||0)>=1],['Merger','Take over a rival pump company',()=>(S.acqB||[]).length>=1],['Consolidator','Take over 5 rival pump companies',()=>(S.acqB||[]).length>=5]];
+ ['Full catalog','Unlock every product',()=>S.prod.every(x=>x)],['Loyal employee','Play 7 days in a row',()=>S.dy.s>=7],['Global giant','Reach the final stage',()=>stageIdx()>=4],['Gone public','Complete your first IPO',()=>S.ipo>=1],['Fair star','Close 25 deals in one fair',()=>S.bestFair>=25],['Task master','Complete 10 daily tasks',()=>S.tdone>=10],['Happy team','Reach 100% morale',()=>S.mor>=100],['Trader','Sell a stock with profit',()=>(S.trades||0)>=1],['Survivor','Get out of a bank loan',()=>S.surv>=1],['Envelope opener','Win an open tender',()=>(S.tWon||0)>=1],['Merger','Take over a rival pump company',()=>(S.acqB||[]).length>=1],['Consolidator','Take over 5 rival pump companies',()=>(S.acqB||[]).length>=5],['Fire safety hero','Deliver a fire tender during Fire Safety Week',()=>!!S.fswD],['World record','Build the world\'s largest fire pump station',()=>(S.mega||0)>=5]];
 const STAGES=[[0,'Workshop'],[1e5,'Factory'],[1e8,'Regional Plant'],[1e11,'National Leader'],[1e13,'Global Giant']];
 const ORDERS=['Hotel project','Hospital','Shopping mall','Airport','Stadium','Data center','Logistics warehouse','University campus'];
 const QUOTES=["I'm not a boss, I'm a visionary.","Pumps push water, Erol pushes profits!","This meeting could have been an email. But it wasn't.","There's no 'I' in team. There's no 'I' in 'Erol' either. Coincidence? I think not.","I feel so productive today. Let's take a coffee break.","Like my tie? A gift for the world's best boss. From me.","Pressure? I shine under pressure. Just ask our pumps!","I told the client our pumps never sleep. Then I took a nap.","Our test bench has seen more pressure than me. Barely.","Efficiency is my middle name. My first name is Erol.","I asked Metin for faster Wi-Fi. He gave me a longer cable.","Begüm says I cannot call every meeting urgent. Urgently noted.","Selin tested my coffee. Flow: low. Pressure: high.","Rıza fixed the machine with one tap. I have been tapping all day. Nothing.","Jockey pump? I thought it was a pump that rides horses."];
@@ -518,10 +533,10 @@ const fmtM=n=>(n<0?'−':'')+'₺'+fmt(Math.abs(n));
 const effMul=k=>EMPS.reduce((m,e,i)=>S.emp[i]&&e.k===k?m*empV(i):m,1);const lawOn=()=>!!(S.emp[7]&&S.lawT>0),ordMul=()=>effMul('order')/(lawOn()?2:1);
 const tapPow=()=>effMul('tap')*(rdH('u',3)?2:1);
 const prodMul=()=>PRODUCTS.reduce((m,p,i)=>S.prod[i]?m*p.m:m,1);
-const price=()=>10*effMul('price')*prodMul();
-const achMul=()=>(1+.05*S.ach.length)*(1+.1*S.inv)*(1+.03*(S.deco||[]).length)*(1+.05*((S.map||[]).length+(S.mapTot||0)))*(1+.1*(S.acqC||[]).length)*rdProd()*3**(S.cn||0);
+const price=()=>10*effMul('price')*prodMul()*((S.campT||0)>0?2:1)*(1+dlB());
+const achMul=()=>(1+.05*S.ach.length)*(1+.1*S.inv)*(1+.03*(S.deco||[]).length)*(1+.05*((S.map||[]).length+(S.mapTot||0)))*(1+.1*(S.acqC||[]).length)*rdProd()*balMul()*(chOn('slow')?.5:1)*(chDone('slow')?1.15:1)*3**(S.cn||0);
 const divMul=()=>1-(1-(S.own??1))*.5;
-const upkeep=()=>.25*baseRate()*price()*(S.costMul||1);
+const upkeep=()=>.25*baseRate()*price()*(S.costMul||1)*(1-.05*cLv('sun'));
 const salaries=()=>hrSal()*Math.min(EMPS.reduce((a,e,i)=>S.emp[i]?a+e.c/4000:a,0),.2*baseRate()*price());
 const dividends=()=>income()*(1-divMul());
 const expenses=()=>upkeep()+salaries();
@@ -703,7 +718,7 @@ function forklift(x,y,dist){return `<g class="walk" style="--x:${dist}px;--d:9s"
 function truck(x,dist,dur,delay){return `<g class="drive" style="--x:${dist}px;--d:${dur}s;animation-delay:-${delay}s"><g transform="translate(${x} 0)"><rect x="0" y="194" width="34" height="13" rx="2" fill="#fff" stroke="#2f9e5b" stroke-width="1.2"/><text x="17" y="203" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="6.5" fill="#2f9e5b">PUMPZ</text><path d="M34 198 h9 l6 5 v4 h-15z" fill="#2f9e5b"/><circle cx="8" cy="208" r="3.2" fill="#222"/><circle cx="26" cy="208" r="3.2" fill="#222"/><circle cx="42" cy="208" r="3.2" fill="#222"/></g></g>`;}
 function tod(){const h=new Date().getHours();return h>=20||h<5?'night':h<8?'dawn':h<17?'day':'eve';}
 const SKY={day:['#ffcf6e','#fff0cf'],dawn:['#ffb48a','#ffe6c8'],eve:['#ff8a5c','#ffd09a'],night:['#1c1838','#4a3560']};
-function camW(){const st=stageIdx();let w=360;S.lv.forEach((l,i)=>{if(l>0&&i>0)w=Math.max(w,DX[i][1]+18);});if(st>=4)w=Math.max(w,1000);if((S.acqC||[]).length)w=Math.max(w,1000+S.acqC.length*74+12);return w;}
+function camW(){const st=stageIdx();let w=360;S.lv.forEach((l,i)=>{if(l>0&&i>0)w=Math.max(w,DX[i][1]+18);});if(st>=4)w=Math.max(w,1000);if((S.acqC||[]).length||campList().length)w=Math.max(w,1000+(S.acqC||[]).length*74+campList().length*70+12);return w;}
 const ZW=560;let camX=0,camV=0,camAnim=0,camAll=false,camHold=0,camFocusX=null,camFocusT=0,lastOpen='',lastSt=-1,camTo0=null;
 try{const pc=localStorage.getItem('pompaCam');camAll=pc?pc==='all':innerWidth>=900;}catch(e){camAll=innerWidth>=900;}
 function camGo(x,v){const h=v*215/360,y0=170-(.79+Math.min(.08,(v-360)/640*.08))*h;$('svg').setAttribute('viewBox',`${x.toFixed(1)} ${y0.toFixed(1)} ${v.toFixed(1)} ${h.toFixed(1)}`);}
@@ -717,7 +732,7 @@ function camUpdate(anim){const b=$('camB');if(b){b.style.display=camZoomable()?'
   if(pan&&pan.on)return;if(performance.now()<camHold)return;const t=camTarget();if(camTo0&&Math.abs(camTo0.x-t.x)<1&&Math.abs(camTo0.v-t.v)<1)return;if(Math.abs(camX-t.x)<1&&Math.abs(camV-t.v)<1)return;camTo(t,anim);}
 let pan=null,panned=false;
 let drawnStage=-1;
-function drawScene(){Object.assign(SC,PAL[(S.cn||0)%3]);const st=stageIdx(),T=tod(),key=[(S.order&&S.order.kind==='hotel'&&S.order.stage==='test')?'T':'',tPass?'P':'',(S.sky||[]).join('.'),(S.acqC||[]).join('.')+LANG+((S.alb||[]).some(e=>e.tt==='hotel')?'H':'')+(offLv('hr')+offLv('log')+offLv('pur')>0?'O':''),S.skyIntro||'',S.tl?1:0,S.cn||0,st,T,S.order?'o'+(S.order.kind==='hotel'?ttOf(S.order).p:S.order.p):'',S.prod.lastIndexOf(true),(S.deco||[]).join('.'),JSON.stringify(S.out),S.lv.map(l=>l>0?tier(l)+1:0).join(''),Math.min(3,1+Math.floor(S.lv[4]/25))].join('|');
+function drawScene(){Object.assign(SC,PAL[(S.cn||0)%3]);const st=stageIdx(),T=tod(),key=[(S.order&&S.order.kind==='hotel'&&S.order.stage==='test')?'T':'',tPass?'P':'',(S.sky||[]).join('.'),(S.acqC||[]).join('.')+LANG+campList().join('.')+(()=>{const bi=balInfo();return 'w'+bi.w+(bi.r<.35?4:bi.r<.6?3:2);})()+((S.alb||[]).some(e=>e.tt==='hotel')?'H':'')+(offLv('hr')+offLv('log')+offLv('pur')>0?'O':''),S.skyIntro||'',S.tl?1:0,S.cn||0,st,T,S.order?'o'+(S.order.kind==='hotel'?ttOf(S.order).p:S.order.p):'',S.prod.lastIndexOf(true),(S.deco||[]).join('.'),JSON.stringify(S.out),S.lv.map(l=>l>0?tier(l)+1:0).join(''),Math.min(3,1+Math.floor(S.lv[4]/25))].join('|');
   if(key===drawnStage)return;const first=drawnStage===-1;drawnStage=key;WINS=[];
   const SHOW=(S.order?PRODUCTS[S.order.kind==='hotel'?ttOf(S.order).p:S.order.p]:PRODUCTS[S.prod.lastIndexOf(true)]).g();
   const sk=SKY[T],cel=T==='night'?`<circle cx="318" cy="36" r="15" fill="#f3ecd2"/><circle cx="312" cy="31" r="15" fill="${sk[0]}" opacity=".35"/>`+[[40,30],[90,18],[150,40],[210,22],[260,50],[120,64],[30,70]].map(([a,b])=>`<circle class="blink" style="animation-duration:${2+a%3}s" cx="${a}" cy="${b}" r="1.2" fill="#fff"/>`).join('')
@@ -731,14 +746,14 @@ function drawScene(){Object.assign(SC,PAL[(S.cn||0)%3]);const st=stageIdx(),T=to
   {const cv=(S.cn||0)%3;if(cv===1)b+=[[150,.9],[352,1],[468,.8],[930,1.1]].map(([x,z])=>`<g transform="translate(${x} 170) scale(${z})"><rect x="-3" y="-22" width="6" height="22" rx="3" fill="#4f8a3c"/><rect x="-10" y="-17" width="4" height="10" rx="2" fill="#4f8a3c"/><rect x="6" y="-20" width="4" height="10" rx="2" fill="#4f8a3c"/></g>`).join('');
    else if(cv===2)b+=[[150,1],[356,.9],[470,1.1],[932,1]].map(([x,z])=>`<g transform="translate(${x} 171) scale(${z})"><path d="M0 -28 L10 -6 H-10Z" fill="#2f6b4f"/><path d="M0 -28 L5 -17 H-5Z" fill="#fff"/><rect x="-1.5" y="-6" width="3" height="6" fill="#6b4a2b"/></g>`).join('');}
   if(st>=4)b+=`<g class="bld" data-dept="5"><rect x="940" y="20" width="46" height="150" fill="#2f4a6e"/>${Array.from({length:10},(_,r)=>[0,1,2].map(c=>winR(946+c*13,28+r*13,8,7)).join('')).join('')}<circle cx="963" cy="12" r="9" fill="#2b6cb0" stroke="#fff" stroke-width="2"/><rect x="944" y="150" width="38" height="10" rx="2" fill="#fff"/><text x="963" y="158" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="7" fill="#e0342b">${LANG==='tr'?'PUMPZ MERKEZ':'PUMPZ HQ'}</text></g>`;
-  b+=campus();if(offLv('hr')+offLv('log')+offLv('pur')>0)b+=offBld();
+  b+=campus();b+=campB();if(offLv('hr')+offLv('log')+offLv('pur')>0)b+=offBld();
   const W=[95,120,125,130,135][st],Hh=[44,62,66,70,74][st],top=170-Hh,t0=tier(S.lv[0]);
   let f='';if(S.lv[0]>0)f+=chimney(30,62-t0*6,true);if(t0>=2||st>=3)f+=chimney(54,72,true);
   f+=hall(16,W,Hh,SC.hall)+wallPic(W,Hh);if(S.lv[0]>0)f+=`<rect class="glow" x="${16+W/2-9}" y="149" width="18" height="21" rx="2" fill="#ff7a1a"/>`;
   if(hasD(5))for(let x=20;x<16+W-16;x+=20)f+=`<path d="M${x} ${top-3} l6 -11 h12 l-6 11z" fill="#24407a" stroke="#9fb4e0" stroke-width=".8"/>`;
   f+=`<rect x="${16+W/2-40}" y="${top-34}" width="80" height="18" rx="4" fill="#fff" stroke="#e0342b" stroke-width="2"/><text x="${16+W/2}" y="${top-21}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="11" fill="#e0342b">PUMPZ</text>`;
   b+=`<g class="bld" data-dept="0">${f}${S.lv[0]>0?hit(0,16,top-34,W,Hh+34):''}</g>`;
-  const B=[null,bMachining,bAssembly,bTest,bShip,bDealer];for(let i=1;i<6;i++)if(S.lv[i]>0)b+=`<g class="bld" data-dept="${i}">${B[i](tier(S.lv[i]))}</g>`;
+  const B=[null,bMachining,bAssembly,bTest,bShip,bDealer];for(let i=1;i<6;i++)if(S.lv[i]>0)b+=`<g class="bld" data-dept="${i}">${B[i](tier(S.lv[i]))}</g>`;b+=crates(balInfo(),W);
   if(hasD(1))b+='<rect x="229" y="140" width="7" height="28" fill="#7b4a2a"/><circle cx="222" cy="136" r="10" fill="#2f8a44"/><circle cx="243" cy="136" r="10" fill="#2f8a44"/><circle cx="232" cy="126" r="15" fill="#3f9d4f"/>';
   if(hasD(6))b+=`<rect x="248" y="154" width="22" height="14" fill="#b8b0a3"/><rect x="246" y="152" width="26" height="4" fill="#cfc8bb"/><g transform="translate(259 152) scale(.3)">${GOLD}</g>`;
   if(hasD(2))b+='<line x1="352" y1="168" x2="352" y2="90" stroke="#9aa3a0" stroke-width="3"/><circle cx="352" cy="89" r="2.5" fill="#ffc23d"/><path d="M350 93 h-26 l4 9 l-4 9 h26z" fill="#2f9e5b"/><text x="338" y="106" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="9" fill="#fff">PZ</text>';
@@ -878,7 +893,7 @@ const RUMJ=[['Word on the street: a {t} tender is opening around {c}. It will be
 let prevNT=0;
 function rumorTick(){const nt=S.nextTender,cross=prevNT>=240&&nt<240;prevNT=nt;if(!cross||S.rumor||!S.tenderShown||stageIdx()<1||Math.random()<.5)return;
   if(S.offers.some(o=>o.kind==='hotel')||(S.order&&S.order.kind==='hotel')||document.hidden||$('bubble').classList.contains('on')||$('modal').classList.contains('on')||S.skyIntro)return;
-  const st=stageIdx(),ks=Object.keys(TT).filter(x=>TT[x].st<=Math.max(1,st)&&x!==S.lastTT),tt=ks[Math.random()*ks.length|0]||'hotel',m=S.map||[],fr=CITY.map((_,i)=>i).filter(i=>!m.includes(i)),pool=fr.length?fr:CITY.map((_,i)=>i),city=pool[Math.random()*pool.length|0];
+  const st=stageIdx(),ks=Object.keys(TT).filter(x=>ttOk(x,st)&&x!==S.lastTT),tt=ks[Math.random()*ks.length|0]||'hotel',m=S.map||[],fr=CITY.map((_,i)=>i).filter(i=>!m.includes(i)),pool=fr.length?fr:CITY.map((_,i)=>i),city=pool[Math.random()*pool.length|0];
   const ji=Math.random()*RUMJ.length|0;S.rumor={tt,city,j:ji};mapSig='';rumSig='';
   say(LL('Mr. Erol: "'+rumTxt(S.rumor,0)+'"','Erol Bey: "'+rumTxt(S.rumor,1)+'"'),LL('Noted','Not aldım'),null);save();}
 function rumTxt(r,l){const j=RUMJ[r.j||0]||RUMJ[0];return j[l].split('{t}').join(TTN[r.tt]?TTN[r.tt][l]:'').split('{c}').join(cityN(r.city));}
@@ -918,21 +933,21 @@ function navUI(){const dot={o:(S.offers.length&&!S.order)||testReady()||$('fair'
   document.querySelectorAll('.bnav button').forEach(b=>{const k=b.dataset.sec;b.classList.toggle('dot',!!dot[k]&&sec!==k);if(k==='e')b.style.display=has('staff')?'':'none';if(k==='i')b.style.display=has('ipo')?'':'none';});}
 let mapSig='';
 function mapUI(){const box=$('mapBox');if(!S.tenderShown){box.style.display='none';return;}box.style.display='';const m=S.map||[],o=S.order,act=new Set([...(o&&o.city!=null?[o.city]:[]),...S.offers.filter(f=>f.city!=null).map(f=>f.city)]);
-  const rc=S.rumor?S.rumor.city:-1;const sig=[m.join(','),[...act].join(','),S.mapTot||0,S.cn||0,rc].join('|');if(sig===mapSig)return;mapSig=sig;const tot=m.length+(S.mapTot||0),land=PAL[(S.cn||0)%3].land;
+  const rc=S.rumor?S.rumor.city:-1;const sig=[m.join(','),[...act].join(','),S.mapTot||0,S.cn||0,rc,JSON.stringify(S.dl||{})].join('|');if(sig===mapSig)return;mapSig=sig;const tot=m.length+(S.mapTot||0),land=PAL[(S.cn||0)%3].land;
   $('mapT').textContent=LL('Tender map · ','İhale haritası · ')+ctryN(S.cn||0);$('mapSum').textContent=m.length+' / 8 · +'+(LANG==='tr'?'%'+5*tot:5*tot+'%');
   $('mapNote').textContent=m.length>=8?LL('Every region won! A new country is waiting.','Tüm bölgeler kazanıldı! Yeni bir ülke seni bekliyor.'):LL('Win a tender in each region: +5% production forever.','Her bölgede bir ihale kazan: kalıcı +%5 üretim.');
   $('mapSvg').innerHTML=`<rect width="340" height="200" fill="#bfe3f2"/><path d="M14 104 C18 60 60 30 110 30 C150 22 190 34 230 30 C280 26 322 50 318 92 C316 130 290 150 262 160 C230 176 180 172 150 178 C110 186 60 186 40 166 C20 150 12 130 14 104Z" fill="${land}" stroke="#fff" stroke-width="3"/><ellipse cx="286" cy="178" rx="24" ry="12" fill="${land}" stroke="#fff" stroke-width="3"/>
    <path d="M60 112 Q100 90 130 52 M130 52 Q170 70 200 86 M200 86 Q230 70 258 56 M200 86 Q170 110 146 124 M146 124 Q190 136 236 140 M146 124 Q110 150 92 160" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="4 4" opacity=".8"/>`+
-   CITY.map((c,i)=>{const w=m.includes(i),a=act.has(i);return `<g transform="translate(${c[2]} ${c[3]})">${i===rc&&!w&&!a?`<circle r="7" fill="#ffd23d" stroke="#fff" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="800" fill="#3a2a20">?</text>`:w?`<circle r="8" fill="#2f9e5b" stroke="#fff" stroke-width="2"/><path d="M-3 0 l2 3 l5 -6" stroke="#fff" stroke-width="2" fill="none"/>`:a?`<circle class="pl" r="7" fill="#e0342b" stroke="#fff" stroke-width="2"/>`:`<circle r="5" fill="#fff" stroke="#8a7a6a" stroke-width="2"/>`}<text y="${i===7?20:18}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#3a2a20" stroke="#ffffffcc" stroke-width="3" paint-order="stroke">${cityN(i)}</text></g>`;}).join('');}
+   CITY.map((c,i)=>{const w=m.includes(i),a=act.has(i);return `<g transform="translate(${c[2]} ${c[3]})">${i===rc&&!w&&!a?`<circle r="7" fill="#ffd23d" stroke="#fff" stroke-width="2"/><text y="3.5" text-anchor="middle" font-size="10" font-weight="800" fill="#3a2a20">?</text>`:w?`<circle r="8" fill="#2f9e5b" stroke="#fff" stroke-width="2"/><path d="M-3 0 l2 3 l5 -6" stroke="#fff" stroke-width="2" fill="none"/>`:a?`<circle class="pl" r="7" fill="#e0342b" stroke="#fff" stroke-width="2"/>`:`<circle r="5" fill="#fff" stroke="#8a7a6a" stroke-width="2"/>`}<text y="${i===7?20:18}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#3a2a20" stroke="#ffffffcc" stroke-width="3" paint-order="stroke">${cityN(i)}</text></g>`;}).join('')+dlPins();}
 let abArm=false;const abEl=()=>stageIdx()>=4&&(S.map||[]).length>=4,abOK=()=>abEl()&&!S.order;
 function abroadUI(){const ok=abEl();$('abroad').style.display=ok?'':'none';if(!ok)return;$('abB').disabled=!!S.order;const nx=ctryN((S.cn||0)+1);
   $('abT').textContent=LL('New country: ','Yeni ülke: ')+nx;
   $('abP').textContent=LL('Open a factory abroad. Departments, products and cash start over. Badges, staff, costumes, decorations, stocks and won regions come with you. Production ×3 forever.','Yurt dışında fabrika aç. Bölümler, ürünler ve para sıfırdan başlar. Rozetler, ekip, kostümler, süsler, hisseler ve kazanılan bölgeler seninle gelir. Üretim kalıcı ×3.');
   $('abB').textContent=S.order?LL('Finish the current order first','Önce mevcut siparişi bitir'):abArm?LL('Sure? Tap again to move','Emin misin? Taşınmak için tekrar dokun'):LL('Open a factory in ','Şu ülkede fabrika aç: ')+nx;}
 $('abB').addEventListener('click',()=>{if(!abOK())return;if(!abArm){gApprove(LL('New factory: ','Yeni fabrika: ')+ctryN((S.cn||0)+1),LL('A new country? Approved, if Erol can find his passport.','Yeni bir ülke mi? Erol pasaportunu bulursa onaylıyorum.'),()=>{abArm=true;$('abB').click();});return;}abArm=false;
-  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN'];
-  const n=fresh();K.forEach(k=>{if(S[k]!==undefined)n[k]=S[k];});n.cn=(S.cn||0)+1;n.mapTot=(S.mapTot||0)+(S.map||[]).length;n.map=[];n.tenderShown=1;n.nextTender=120;n.money=1000;n.mor=S.mor||80;
-  S=n;albMs('ab'+S.cn);fillBoard();bSig='';mapSig='';applyUnl();renderTasks();morUI();drawnStage=-1;lastStage=0;lastOpen='';drawScene();renderList();updateUI();save();sfx('fanfare');abroadUI();
+  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN','gpN','catN','qzOk','qzA','cert','certCur','chDone','mega','megaCur','evSeen','seaSeen','fswD'];
+  const n=fresh();K.forEach(k=>{if(S[k]!==undefined)n[k]=S[k];});let chWon=null;if(S.ch&&!(S.chDone||[]).includes(S.ch)){n.chDone=(S.chDone||[]).concat(S.ch);chWon=S.ch;}n.ch=S.chNext||null;n.chNext=null;n.cn=(S.cn||0)+1;n.mapTot=(S.mapTot||0)+(S.map||[]).length;n.map=[];n.tenderShown=1;n.nextTender=120;n.money=1000;n.mor=S.mor||80;
+  S=n;albMs('ab'+S.cn);if(chWon){albMs('ch_'+chWon);setTimeout(()=>modal(LL('Challenge complete!','Meydan okuma tamam!'),LL(CHL[chWon].n[0],CHL[chWon].n[1])+' · '+LL(CHL[chWon].r[0],CHL[chWon].r[1]),LL('Hooray','Yaşasın')),1200);}chSig='';dlSig='';fillBoard();bSig='';mapSig='';applyUnl();renderTasks();morUI();drawnStage=-1;lastStage=0;lastOpen='';drawScene();renderList();updateUI();save();sfx('fanfare');abroadUI();
   modal(LL('Welcome to '+ctryN(S.cn)+'!',ctryN(S.cn)+"'a hoş geldin!"),LL('Production ×'+3**S.cn+' forever. Your badges, team and stocks came along.','Üretim kalıcı ×'+3**S.cn+'. Rozetlerin, ekibin ve hisselerin de seninle geldi.')+' '+LL('Mr. Erol: "New country, same genius. Metin, does the Wi-Fi work here?"','Erol Bey: "Yeni ülke, aynı deha. Metin, burada Wi-Fi çekiyor mu?"'),'Hooray');});
 let nxGo=null,nxSig='';
 function nxtUI(){const o=S.order;let h,go,hot=false,pr=0;const E=t=>`<span>${t}</span>`;
@@ -965,11 +980,11 @@ function nOf(i){return mult==='max'?Math.max(1,maxN(i)):mult;}
 function buyLab(i){if(mult!=='max')return fmtM(cost(i,mult));const n=maxN(i);return n<1?fmtM(cost(i,1)):'×'+n+' · '+fmtM(cost(i,n));}
 function resUI(){const e=$('resN');if(!e)return;const on=mult==='max'&&tab==='d';e.style.display=on?'':'none';if(!on)return;const r=matReserve(),t=r>0?LL('Max keeps '+fmtM(r)+' aside for order materials','En fazla: sipariş malzemesi için '+fmtM(r)+' ayrıldı'):LL('Max spends what you have, nothing is needed for orders right now','En fazla: şu an siparişe para gerekmiyor, hepsi kullanılır');if(e.textContent!==t)e.textContent=t;}
 function renderList(){
-  if(tab==='d'){$('list').innerHTML=DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
+  if(tab==='d'){const bi=balInfo();$('list').innerHTML=balHtml(bi)+DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
     const lock=i>0&&S.lv[i-1]===0&&l===0;
     return `<div class="item${lock?' locked':''}"><div class="badge" style="background:${d.col}">${l}</div>
-    <div><h3>${d.n}</h3><p>${S.brk&&S.brk.i===i?'<span class="brk">Broken</span> · ':''}${ordBusy()&&!lock?(()=>{const w=S.order.need-S.order.done,r1=rate();const nn=nOf(i);S.lv[i]+=nn;const r2=rate();S.lv[i]-=nn;return '<span class="pv">'+'Finish: '+(r1>.001?secs(w/r1):'—')+' → '+secs(w/r2)+'</span><br>';})():''}${l?fmt(deptRate(i)*effMul('prod')*achMul())+' work/s':d.d}${nm&&l?` · ×2 at level ${nm}`:''}</p>${nm?`<div class="mini"><i style="width:${(l-prev)/(nm-prev)*100}%"></i></div>`:''}</div>
-    <button data-buy="${i}" ${lock?'data-lock="1"':''}>${lock?'Locked':buyLab(i)}</button></div>`;}).join('')+rdHtml();}
+    <div><h3>${d.n}${bi.w===i?' <span class="tag r">'+LL('Bottleneck','Darboğaz')+'</span>':''}</h3><p>${S.brk&&S.brk.i===i?'<span class="brk">Broken</span> · ':''}${ordBusy()&&!lock?(()=>{const w=S.order.need-S.order.done,r1=rate();const nn=nOf(i);S.lv[i]+=nn;const r2=rate();S.lv[i]-=nn;return '<span class="pv">'+'Finish: '+(r1>.001?secs(w/r1):'—')+' → '+secs(w/r2)+'</span><br>';})():''}${l?fmt(deptRate(i)*effMul('prod')*achMul())+' work/s':d.d}${nm&&l?` · ×2 at level ${nm}`:''}</p>${nm?`<div class="mini"><i style="width:${(l-prev)/(nm-prev)*100}%"></i></div>`:''}</div>
+    <button data-buy="${i}" ${lock?'data-lock="1"':''}>${lock?'Locked':buyLab(i)}</button></div>`;}).join('')+campHtml()+rdHtml()+certHtml();}
   else if(tab==='p'){$('list').innerHTML=PRODUCTS.map((p,i)=>{const lock=i>0&&!S.prod[i-1];return `<div class="item${lock?' locked':''}"><div class="pico"><svg viewBox="-6 -94 104 96">${p.g()}</svg></div><div><h3>${p.n}</h3><p>${p.d}</p></div>
     ${S.prod[i]?'<div class="hired">In production</div>':`<button data-prod="${i}" ${lock?'data-lock="1"':''}>${lock?'Locked':fmtM(p.c)}</button>`}</div>`}).join('');}
   else if(tab==='i'){renderMarket();return;}
@@ -980,12 +995,14 @@ function renderList(){
   else{$('list').innerHTML=EMPS.map((e,i)=>[e,i]).sort((a,b)=>a[0].c-b[0].c).map(([e,i])=>`<div class="item"><div>${face(e.f,48)}</div><div><h3>${e.n}</h3><p>${e.d}</p></div>
     ${S.emp[i]?trnBtn(i):`<button data-hire="${i}">${fmtM(empCost(i))}</button>`}</div>`).join('')+offHtml();}
   updateButtons();}
-function updateButtons(){const mx=mult==='max';document.querySelectorAll('[data-buy]').forEach(b=>{const i=+b.dataset.buy;if(mx&&!b.dataset.lock){const t=buyLab(i);if(b.textContent!==t)b.textContent=t;}b.disabled=!!b.dataset.lock||(mx?maxN(i)<1:S.money<cost(i,mult));});resUI();rdUI();kaanUI();offButtons();
+function updateButtons(){const mx=mult==='max';document.querySelectorAll('[data-buy]').forEach(b=>{const i=+b.dataset.buy;if(mx&&!b.dataset.lock){const t=buyLab(i);if(b.textContent!==t)b.textContent=t;}b.disabled=!!b.dataset.lock||(mx?maxN(i)<1:S.money<cost(i,mult));});resUI();rdUI();kaanUI();offButtons();skUI();certUI();campBtns();dlUI();chUI();megaUI();
   document.querySelectorAll('[data-hire]').forEach(b=>{b.disabled=S.money<empCost(+b.dataset.hire);});
   document.querySelectorAll('[data-deco]').forEach(b=>{b.disabled=S.money<DECO[+b.dataset.deco].c;});
   document.querySelectorAll('[data-prod]').forEach(b=>{b.disabled=!!b.dataset.lock||S.money<PRODUCTS[+b.dataset.prod].c;});}
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.rd){rdStart(b.dataset.rd);return;}
+  if(b.dataset.cert){certStart();return;}
+  if(b.dataset.camp){campBuy(b.dataset.camp);return;}
   if(b.dataset.buy!==undefined){const i=+b.dataset.buy,n=nOf(i),c=cost(i,n);if(mult==='max'&&maxN(i)<1)return;if(S.money>=c){S.money-=c;const was=S.lv[i];S.lv[i]+=n;S.lb+=n;if(S.done>=1)S.ug=1;drawScene();bldFlash(i);if(was===0)sfx('build',20);
     if(was===0&&i===0)say('Our first department is open! Now we build pumps even while I nap.','Great',null);
     else if(nextMile(was)!==nextMile(S.lv[i]))say(DEPTS[i].n+' sped up! Production doubled. All part of my plan, of course.','Of course',null);}}
@@ -1133,7 +1150,7 @@ const DELQ=["Another delivery! Someone ring a bell. Not the stock exchange one, 
 function cargoSvg(p){return p===2||p===3?'<rect x="3" y="188" width="34" height="4" fill="#3d4a44"/><rect x="5" y="179" width="13" height="9" rx="2" fill="#d7263d"/><circle cx="25" cy="182" r="6" fill="#d7263d" stroke="#8e1626" stroke-width="1.4"/><rect x="23" y="172" width="4" height="5" fill="#d7263d"/>':p===4||p===5?'<rect x="3" y="183" width="34" height="9" rx="4.5" fill="#2f9e5b" stroke="#1f6e40" stroke-width="1.4"/><rect x="27" y="183" width="3" height="9" fill="#1f6e40"/>':'';}
 function shipFx(k,p){sfx(k||'ship');const g=document.getElementById('ship');if(g){const cg=g.querySelector('.cargo');if(cg)cg.innerHTML=cargoSvg(p);g.classList.remove('go');void g.getBBox();g.classList.add('go');}}
 const latePen=o=>o.t<0?Math.min(.5,Math.floor(-o.t/10)*.05):0;
-function calcOffer(o){o.uw=uWork(o.p,o.sc);o.need=o.q*o.uw;o.rev=o.need*price()*KM[o.p]*ordMul()*(o.ref?1.2:1)*Math.pow(.9,o.ext);o.cost=o.free?0:o.rev*.3*(rdH('u',1)?.9:1)*matMul(false);o.d=Math.round(o.d0*(1+.5*o.ext)*logDl());return o;}
+function calcOffer(o){o.uw=uWork(o.p,o.sc);o.need=o.q*o.uw;o.rev=o.need*price()*KM[o.p]*ordMul()*(o.ref?1.2:1)*Math.pow(.9,o.ext);o.cost=o.free?0:o.rev*.3*(rdH('u',1)?.9:1)*matMul(false);o.d=Math.round(o.d0*(1+.5*o.ext)*logDl()*(chOn('tight')?.7:1));return o;}
 function mkOffer(op){op=op||{};const av=S.prod.map((v,i)=>v?i:-1).filter(i=>i>=0);
   const dealer=op.dealer??(op.p==null&&Math.random()<.4);
   const p=op.p??(dealer?(S.prod[4]&&Math.random()<.4?4:0):(Math.random()<.8?av[Math.random()*av.length|0]:Math.min(6,av[av.length-1]+1)));
@@ -1149,8 +1166,8 @@ const TT={hotel:{st:1,nk:1,rk:2.4,dk:1,p:2,q:1500,b:8,ic:'🏨',names:['Seaside 
  dc:{st:2,nk:1.2,rk:2.6,dk:.8,p:1,q:2400,b:6,ic:'🖥️',names:['Data center','Cloud campus']},
  air:{st:3,nk:3,rk:2.9,dk:1.2,p:3,q:5000,b:10,ic:'✈️',names:['Airport terminal','Cargo airport']}};
 const ttOf=o=>TT[(o&&o.tt)||'hotel'];const isH=o=>!o.tt||o.tt==='hotel';
-const tNeed=o=>o.need*(o.red?1.25:1),tRev=o=>o.rev*(o.red?(rdH('t',3)?1.55:1.4):1)*(o.v2?ordMul()*(rdH('i',4)?1.1:1):1)*(o.bm||1);
-function TTX(k){return ({
+const tNeed=o=>o.need*(o.red?1.25:1),tRev=o=>o.rev*(o.red?(rdH('t',3)?1.55:1.4):1)*(o.v2?ordMul()*(rdH('i',4)?1.1:1)*(chDone('tight')?1.1:1):1)*(o.bm||1);
+function TTX(k){if(TTX2[k])return TTX2[k]();return ({
  hosp:{main:LL('UL/FM fire pump + booster','UL/FM yangın pompası + hidrofor'),ext:LL('Diesel fire pump','Dizel yangın pompası'),extW:LL('diesel engine','dizel motor'),
   comps:[['⚙',LL('Electric fire pump (UL Listed)','Elektrikli yangın pompası (UL listeli)'),LL('our production','bizim üretim')],['⛽',LL('Diesel fire pump (FM Approved)','Dizel yangın pompası (FM onaylı)'),LL('external supply','dış tedarik')],['💧',LL('Booster set for clean water','Temiz su hidrofor seti'),LL('our production','bizim üretim')]],
   det:[LL('Fire pumps must be UL Listed and FM Approved','Yangın pompaları UL listeli ve FM onaylı olmalı'),LL('Controller: FM Approved, starts on pressure drop','Kontrol panosu: FM onaylı, basınç düşünce devreye girer'),LL('Booster set keeps patient floors at steady pressure','Hidrofor seti hasta katlarında basıncı sabit tutar'),LL('Acceptance: flow, pressure and certificate check','Kabul: debi, basınç ve sertifika kontrolü')],
@@ -1173,16 +1190,16 @@ const CTRY=[['Homeland','Anavatan'],['Sandoria','Kumistan'],['Frostavia','Buzdiy
 const ctryN=n=>{const c=CTRY[n%3];return LL(c[0],c[1])+(n>=3?' '+(Math.floor(n/3)+1):'');};
 const PAL=[{ground:'#e8b15a',ground2:'#d99a45',roof:'#7b2e22',hall:'#c9503a',win:'#ffe7a3',land:'#cfe6b0'},{ground:'#f2d38c',ground2:'#e3b866',roof:'#8a4a24',hall:'#d0703e',win:'#ffe7a3',land:'#f1d79b'},{ground:'#eef3f7',ground2:'#cdd9e4',roof:'#3f5573',hall:'#b7483a',win:'#fff1b8',land:'#eef3f8'}];
 function mkTender(first,ref,force){const o=mkTender0(first,ref,force);if(!first&&!ref&&Math.random()<.5)openT(o);return o;}
-function mkTender0(first,ref,force){const st=stageIdx();let k='hotel';if(force&&TT[force.tt])k=force.tt;else if(!first&&!ref){const ks=Object.keys(TT).filter(x=>TT[x].st<=Math.max(1,st)&&x!==S.lastTT);k=ks[Math.random()*ks.length|0]||'hotel';}
+function mkTender0(first,ref,force){const st=stageIdx();let k='hotel';if(force&&TT[force.tt])k=force.tt;else if(!first&&!ref){const ks=Object.keys(TT).filter(x=>ttOk(x,st)&&x!==S.lastTT);k=(ks.length?wPick(ks):'hotel');}
   const t=TT[k],sc=pScale(),need=150000*sc/1000*t.nk;S.lastTT=k;const m=S.map||[],fr=CITY.map((_,i)=>i).filter(i=>!m.includes(i)),pool=fr.length?fr:CITY.map((_,i)=>i);
   return {id:Date.now()+Math.random(),kind:'hotel',tt:k,rum:force?1:0,city:force&&force.city!=null?force.city:pool[Math.random()*pool.length|0],c:ref?'Grand hotel chain, 2nd hotel':first?'Grand hotel chain':t.names[Math.random()*t.names.length|0],need,sc,T:need/Math.max(rate(),.1),ref:!!ref,red:false,
     v2:1,rev:need*price()*t.rk*(1+.1*Math.min(5,S.refs||0))*(ref?1.2:1)};}
-function tPlan(o,k){const A=k==='A',dk=ttOf(o).dk,N=tNeed(o),Rv=tRev(o),T=N/Math.max(rate(),.1),cost=Rv/(o.bm||1)*(A?.35:.2)*(rdH('u',1)?.9:1)*matMul(true),wait=A?0:Math.round(Math.max(40,T*1.5)*logWait()),d0=A?T*1.3+testDur()+20:wait+T*.5+testDur()+20,est=Math.max(T,wait)+testDur(),d=Math.round(Math.max(d0*dk,est+15)*(rdH('t',1)?1.1:1));return {cost,d,wait,est,net:Rv-cost};}
+function tPlan(o,k){const A=k==='A',dk=ttOf(o).dk,N=tNeed(o),Rv=tRev(o),T=N/Math.max(rate(),.1),cost=Rv/(o.bm||1)*(A?.35:.2)*(rdH('u',1)?.9:1)*matMul(true),wait=A?0:Math.round(Math.max(40,T*1.5)*logWait()),d0=A?T*1.3+testDur()+20:wait+T*.5+testDur()+20,est=Math.max(T,wait)+testDur(),d=Math.round(Math.max(d0*dk,est+15)*(rdH('t',1)?1.1:1)*(chOn('tight')?.7:1));return {cost,d,wait,est,net:Rv-cost};}
 function fillBoard(){if(!S.offers)S.offers=[];
   if(!S.offers.length&&!S.order&&(S.life||0)<2000&&!S.acc){S.offers=[mkOffer({p:0,dealer:true,q:20,free:true,c:'Local farm irrigation'}),mkOffer({p:0,dealer:true})];S.offers[0].q=S.offers[0].q0=6;S.offers[0].d0=240;calcOffer(S.offers[0]);return;}
-  const std=S.offers.filter(o=>o.kind==='std');if(std.length<slots())S.offers.push(mkOffer());
+  const std=S.offers.filter(o=>o.kind==='std');if(std.length<slots())S.offers.push(dlOffer()||mkOffer());
   const ok=S.offers.filter(o=>o.kind==='std'&&S.prod[o.p]);if(!ok.length&&S.offers.length){const i=S.offers.findIndex(o=>o.kind==='std');if(i>=0)S.offers[i]=mkOffer({p:0,dealer:true});}}
-function orderTick(dt){gTick(dt);rdTick();offTick(dt);
+function orderTick(dt){gTick(dt);rdTick();offTick(dt);if(S.campT>0)S.campT-=dt;gpTick(dt);qzTick(dt);certTick();balTick(dt);evTick(dt);megaTick();
   if(stageIdx()>=1&&!S.tenderShown){S.tenderShown=1;S.offers.unshift(mkTender(true));toast('New tender: Grand hotel chain');sfx('badge');}
   else if(S.tenderShown&&S.nextTender>0&&stageIdx()>=1){S.nextTender-=dt;if(S.nextTender<=0&&!S.offers.some(o=>o.kind==='hotel')&&!(S.order&&S.order.kind==='hotel')){const rm=S.rumor;const t=mkTender(false,false,rm);S.rumor=null;S.offers.unshift(t);if(rm)toast(LL('The tender Mr. Erol heard about is here: ','Erol Bey\'in duyduğu ihale geldi: ')+cityN(t.city));else toast('New tender: '+t.c);mapSig='';}}
   S.boardT-=dt;if(S.boardT<=0){S.boardT=20;fillBoard();}
@@ -1192,7 +1209,7 @@ function orderTick(dt){gTick(dt);rdTick();offTick(dt);
   if(o.done>=o.need){const pen=latePen(o),pay=o.rev*(1-pen);gain(pay);if(pen===0)S.done++;
     rcpt={id:Date.now(),c:o.c,coll:pay,mat:o.paid||0,pen:o.rev*pen,q:DELQ[Math.random()*DELQ.length|0]};setTimeout(()=>{rcpt=null;bSig='';updBoard();},12000);
     S.order=null;if(bchK==='m')closeB();drawScene();shipFx('deliver',o.p);setExpr('xh',4000);S.boardT=Math.min(S.boardT,4);renderList();save();}}
-function hotelDone(){const o=S.order,pen=latePen(o),pay=o.rev*(1-pen);gain(pay);if(!pen)S.done++;S.refs=(S.refs||0)+1;S.order=null;if(bchK==='m')closeB();S.nextTender=360+Math.random()*180;tPass=true;drawnStage=-1;drawScene();shipFx('fanfare',ttOf(o).p);setExpr('xh',5000);setTimeout(()=>{tPass=false;drawnStage=-1;drawScene();},4500);
+function hotelDone(){const o=S.order,pen=latePen(o),pay=o.rev*(1-pen);gain(pay);if(!pen)S.done++;S.refs=(S.refs||0)+1;S.order=null;if(bchK==='m')closeB();S.nextTender=(360+Math.random()*180)*(evNow()&&evNow().k==='fsw'?.6:1);tPass=true;drawnStage=-1;drawScene();shipFx('fanfare',ttOf(o).p);setExpr('xh',5000);setTimeout(()=>{tPass=false;drawnStage=-1;drawScene();},4500);
   if(!S.tst1&&S.emp[1]){S.tst1=1;setTimeout(()=>{selinShow(LL('Pressure settled. All good.','Basınç oturdu. Tamamdır.'),2600);setTimeout(()=>{if(!(S.selinT>0))$('selin').classList.remove('on');},2800);},500);}
   if(!S.ref2&&isH(o)){S.ref2=1;S.offers.unshift(mkTender(false,true));}
   if(!S.map)S.map=[];const nr=o.city!=null&&!S.map.includes(o.city);if(nr)S.map.push(o.city);
@@ -1243,7 +1260,7 @@ const rivN=r=>LL(r.n,r.tr);
 const rivAll=()=>RIVS[(S.cn||0)%3].filter(r=>stageIdx()>=(r.st||0));
 const rivAct=()=>rivAll().filter(r=>!(S.acqC||[]).includes(r.t));
 const BIDS={A:[.85,'Aggressive','Agresif'],B:[1,'Balanced','Dengeli'],C:[1.1,'High profit','Yüksek kâr']};
-function myTech(f){const ha=f.tt==='hosp'||f.tt==='air';return Math.min(.97,.45+.035*Math.min(rdH('i',2)?8:5,S.refs||0)+(S.emp[1]?.04:0)+((S.map||[]).includes(f.city)?.04:0)+(ha&&S.prod[2]?.04:0)+(ha&&rdH('i',1)?.05:0)+(rdH('i',0)?.03:0)+(rdH('t',4)?.03:0));}
+function myTech(f){const ha=f.tt==='hosp'||f.tt==='air';return Math.min(.97,.45+.035*Math.min(rdH('i',2)?8:5,S.refs||0)+(S.emp[1]?.04:0)+((S.map||[]).includes(f.city)?.04:0)+(ha&&S.prod[2]?.04:0)+(ha&&rdH('i',1)?.05:0)+(rdH('i',0)?.03:0)+(rdH('t',4)?.03:0)+((ha||f.tt==='ref')&&(S.cert||0)>=5?.04:0)+Math.min(.05,.01*Math.floor((S.qzOk||0)/5)));}
 function rivTech(r,f){return Math.min(.97,r.tc+.04*stageIdx()+((r.bt||{})[f.tt]||0)+(r.home!=null&&r.home===f.city?.25:0));}
 function bidDraw(f,k){const rows=[{me:1,p:BIDS[k][0],tc:myTech(f)}];
   (f.rv||[]).forEach(t=>{const r=RIVM[t],m=rmodOf(t);if(r)rows.push({t,p:(r.pr+.18+(m.pr||0))*(.86+Math.random()*.28),tc:Math.max(.2,Math.min(.97,rivTech(r,f)+(m.tc||0)+(Math.random()-.5)*.3))});});
@@ -1298,7 +1315,7 @@ function campus(){const A=S.acqC||[];return A.map((t,k)=>{const r=RIVM[t];if(!r)
   return `<g><rect x="${x}" y="128" width="62" height="42" fill="${SC.hall}"/><path d="M${x} 128 ${saw}h2 v2 H${x}z" fill="${SC.roof}"/><rect x="${x+46}" y="96" width="8" height="22" fill="#8a7a6a"/>
    <rect x="${x+5}" y="136" width="52" height="11" rx="2" fill="#fff" stroke="${r.col}" stroke-width="2"/><text x="${x+31}" y="144.5" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="7" fill="${r.col}">${LANG==='tr'?nm.toLocaleUpperCase('tr-TR'):nm.toUpperCase()}</text>
    <rect x="${x+22}" y="153" width="18" height="17" fill="#5a4a40"/><line x1="${x+4}" y1="128" x2="${x+4}" y2="104" stroke="#9aa3a0" stroke-width="1.5"/><path d="M${x+4} 104 h14 l-3 4 l3 4 h-14z" fill="#e0342b"/><text x="${x+10.5}" y="110.5" text-anchor="middle" font-size="4.5" font-weight="800" fill="#fff" font-family="Baloo 2">PZ</text></g>`;}).join('');}
-Object.assign(TRD,{"Ms. Gülgün and I opened this dusty workshop together. We built one pump a week.":"Gülgün Hanım'la bu tozlu atölyeyi birlikte açtık. Haftada bir pompa yapıyorduk.","You built one, Erol. I did the books, the orders and the paint.":"Sen bir tane yaptın Erol. Defteri, siparişleri ve boyayı ben yaptım.",'The Real Boss':'Asıl Patron',"Team, a small announcement. I am the general manager.":"Ekip, küçük bir duyuru. Ben genel müdürüm.","And I am the owner. Good morning, everyone.":"Ben de şirketin sahibiyim. Günaydın herkese.","...Good morning, Ms. Gülgün. My love. Ms. Gülgün.":"...Günaydın Gülgün Hanım. Hayatım. Gülgün Hanım.","Ms. Gülgün is the boss? Since when?":"Gülgün Hanım mı patron? Ne zamandan beri?","Since day one, Rıza. Erol just has the bigger office.":"İlk günden beri Rıza. Erol'un sadece odası büyük.",'Max':'En fazla','Envelope opener':'Zarf açıcı','Win an open tender':'Bir açık ihale kazan','Merger':'Birleşme','Take over a rival pump company':'Bir rakip pompa firmasını satın al','Consolidator':'Sektörün toplayıcısı','Take over 5 rival pump companies':'5 rakip pompa firmasını satın al'});{const mb=document.querySelector('[data-m=max]');if(mb)mb.textContent=LL('Max','En fazla');}
+Object.assign(TRD,{"Ms. Gülgün and I opened this dusty workshop together. We built one pump a week.":"Gülgün Hanım'la bu tozlu atölyeyi birlikte açtık. Haftada bir pompa yapıyorduk.","You built one, Erol. I did the books, the orders and the paint.":"Sen bir tane yaptın Erol. Defteri, siparişleri ve boyayı ben yaptım.",'The Real Boss':'Asıl Patron',"Team, a small announcement. I am the general manager.":"Ekip, küçük bir duyuru. Ben genel müdürüm.","And I am the owner. Good morning, everyone.":"Ben de şirketin sahibiyim. Günaydın herkese.","...Good morning, Ms. Gülgün. My love. Ms. Gülgün.":"...Günaydın Gülgün Hanım. Hayatım. Gülgün Hanım.","Ms. Gülgün is the boss? Since when?":"Gülgün Hanım mı patron? Ne zamandan beri?","Since day one, Rıza. Erol just has the bigger office.":"İlk günden beri Rıza. Erol'un sadece odası büyük.",'Fire safety hero':'Yangın güvenliği kahramanı','Deliver a fire tender during Fire Safety Week':'Yangından Korunma Haftası\'nda bir yangın ihalesi teslim et','World record':'Dünya rekoru',"Build the world's largest fire pump station":'Dünyanın en büyük yangın pompa istasyonunu kur','Max':'En fazla','Envelope opener':'Zarf açıcı','Win an open tender':'Bir açık ihale kazan','Merger':'Birleşme','Take over a rival pump company':'Bir rakip pompa firmasını satın al','Consolidator':'Sektörün toplayıcısı','Take over 5 rival pump companies':'5 rakip pompa firmasını satın al'});{const mb=document.querySelector('[data-m=max]');if(mb)mb.textContent=LL('Max','En fazla');}
 /* ---------- Ms. Gülgün: owner of Pumpz ---------- */
 const GULGUN=`<g class="bob"><rect x="-12" y="-30" width="9" height="28" rx="3" fill="#2b2b38"/><rect x="3" y="-30" width="9" height="28" rx="3" fill="#2b2b38"/>
 <ellipse cx="-8" cy="-2" rx="8" ry="4" fill="#6b1f2a"/><ellipse cx="8" cy="-2" rx="8" ry="4" fill="#6b1f2a"/>
@@ -1423,13 +1440,13 @@ const OFF={
    ok:()=>stageIdx()>=2,lock:['Opens at the Regional Plant stage','Bölge Fabrikası aşamasında açılır']}};
 const OFFMAX=20;
 function offLv(k){return (S.off&&S.off[k])||0;}
-function offOn(k){return has('staff')&&OFF[k].ok();}
+function offOn(k){return has('staff')&&OFF[k].ok()&&!chOn('nooff');}
 const offCost=k=>OFF[k].c*1.25**offLv(k);
 /* effects */
-function matMul(tender){const p=1-.015*offLv('pur'),lot=(S.lots||0)>0?.65:1,ctr=(S.ctrT||0)>0?.9:1,sp=tender?({fast:1.15,cheap:.9,risky:.85}[S.sup]||1):1;return p*lot*ctr*sp;}
-function logWait(){return (1-.025*offLv('log'))*({fast:.7,cheap:1.3}[S.sup]||1);}
+function matMul(tender){const p=(1-.015*offLv('pur'))*(chDone('nooff')?.9:1),lot=(S.lots||0)>0?.65:1,ctr=(S.ctrT||0)>0?.9:1,sp=tender?({fast:1.15,cheap:.9,risky:.85}[S.sup]||1):1;return p*lot*ctr*sp;}
+function logWait(){return (1-.025*offLv('log'))*(1-.05*cLv('dep'))*(chOn('nodsl')?1.5:1)*(chDone('nodsl')?.85:1)*({fast:.7,cheap:1.3}[S.sup]||1);}
 function logDl(){return 1+.01*offLv('log');}
-function hrMor(){return 1-.03*offLv('hr');}
+function hrMor(){return (1-.03*offLv('hr'))*(1-.08*cLv('kan'));}
 function hrSal(){return 1-.0125*offLv('hr');}
 function hrHire(){return 1-.015*offLv('hr');}
 const empCost=i=>EMPS[i].c*hrHire();
@@ -1437,7 +1454,7 @@ const empCost=i=>EMPS[i].c*hrHire();
 const TRNMAX=5;
 function trnLv(i){return (S.trn&&S.trn[i])||0;}
 function trnable(i){return ['tap','prod','price','order'].includes(EMPS[i].k);}
-const trnCost=i=>EMPS[i].c*4*3**trnLv(i);
+const trnCost=i=>EMPS[i].c*4*3**trnLv(i)*(1-.08*cLv('edu'));
 function empV(i){const e=EMPS[i];return trnable(i)?1+(e.v-1)*(1+.1*trnLv(i)):e.v;}
 /* UI */
 function offHtml(){if(!has('staff'))return '';let h=`<h3 class="sec">${LL('Offices','Ofisler')} <small>${LL('levels reset abroad, training stays','seviyeler yurt dışında sıfırlanır, eğitimler kalır')}</small></h3>`;
@@ -1462,7 +1479,7 @@ function offClick(b){const d=b.dataset;
 function offCard(who,line,yesL,cost,fn){const t=who+': "'+line+'"';sayC(t,[[yesL+(cost?' · '+fmtM(cost):''),()=>{if(cost&&S.money<cost){toast(LL('Not enough money','Para yetmiyor'));return null;}if(cost)S.money-=cost;fn();updateUI();save();return null;}],[LL('Not now','Şimdi değil'),()=>null,1]]);}
 function offFree(){return !stOn&&!gameOn&&!$('modal').classList.contains('on')&&!$('bubble').classList.contains('on')&&!$('gm').classList.contains('on');}
 function hakanSteel(){if(!offOn('pur')||(S.offCD||0)>0||!offFree())return false;const c=Math.max(2000,income()*45);if(S.money<c)return false;S.offCD=600;
-  offCard('Hakan',LL('Steel just got cheaper! Shall we stock up 3 lots? Each lot cuts one order\'s materials by 35%.','Çelik ucuzladı! 3 parti stok yapalım mı? Her parti bir siparişin malzemesini %35 düşürür.'),LL('Stock up','Stok yap'),c,()=>{S.lots=(S.lots||0)+3;sfx('buy');toast(LL('Steel stock: ','Çelik stoku: ')+S.lots+LL(' lots',' parti'));});return true;}
+  offCard('Hakan',LL('Steel just got cheaper! Shall we stock up 3 lots? Each lot cuts one order\'s materials by 35%.','Çelik ucuzladı! 3 parti stok yapalım mı? Her parti bir siparişin malzemesini %35 düşürür.'),LL('Stock up','Stok yap'),c,()=>{S.lots=(S.lots||0)+3+cLv('dep');sfx('buy');toast(LL('Steel stock: ','Çelik stoku: ')+S.lots+LL(' lots',' parti'));});return true;}
 function offTick(dt){if(!has('staff'))return;
   if(!S.offSeen)S.offSeen=[];['hr','log','pur'].forEach(k=>{if(offOn(k)&&!S.offSeen.includes(k)){S.offSeen.push(k);sfx('badge');toast(LL('New office: '+OFF[k].n[0]+' (Staff tab)','Yeni ofis: '+OFF[k].n[1]+' (Ekip sekmesi)'));if(tab==='e')renderList();}});
   if(S.offCD>0)S.offCD-=dt;if((S.ctrT||0)>0)S.ctrT=Math.max(0,S.ctrT-dt);
@@ -1496,7 +1513,7 @@ const LGEN=[
  {f:['A farmer','Bir çiftçi'],t:["The irrigation pump turned the field green. This year the tomatoes are redder than Mr. Erol's tie.","Sulama pompası tarlayı yeşertti. Domatesler bu yıl Erol Bey'in kravatından bile kırmızı."]}];
 const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();};
 function albInit(){if(!S.alb)S.alb=[];return S.alb;}
-function albTender(o){const A=albInit(),tt=o.tt||'hotel',e={k:'t',tt,city:o.city,cn:S.cn||0,c:o.c,d:today()};
+function albTender(o){{const e=evNow();if(e&&e.k==='fsw'&&['hotel','hosp','air','sky','mall','ref'].includes(o.tt||'hotel'))S.fswD=1;}const A=albInit(),tt=o.tt||'hotel',e={k:'t',tt,city:o.city,cn:S.cn||0,c:o.c,d:today()};
   if(!S.letTT)S.letTT=[];let L=null;
   if(!S.letTT.includes(tt)&&LETTERS[tt]){S.letTT.push(tt);L='t:'+tt;}else{S.letN=(S.letN||0)+1;if(S.letN>=3){S.letN=0;L='g:'+(Math.random()*LGEN.length|0);}}
   e.lt=L;A.push(e);const ix=A.length-1;if(L)setTimeout(()=>envShow(ix),3500);}
@@ -1514,10 +1531,10 @@ function albShape(tt){return ({
  hosp:'<rect x="24" y="32" width="38" height="32" fill="#fff" stroke="#c9c2b8"/><rect x="38" y="22" width="10" height="11" fill="#fff" stroke="#c9c2b8"/><path d="M41 24 h4 v3 h3 v4 h-3 v3 h-4 v-3 h-3 v-4 h3z" fill="#e0342b"/>'+[0,1].map(r=>[0,1,2,3].map(q=>`<rect x="${27+q*9}" y="${38+r*10}" width="5" height="5" fill="#9fd3f0"/>`).join('')).join(''),
  muni:'<path d="M34 64 L37 36 M52 64 L49 36 M35 52 h16" stroke="#6b7c80" stroke-width="2.4" fill="none"/><path d="M29 36 q0 -16 14 -16 q14 0 14 16z" fill="#2b6cb0"/><rect x="29" y="34" width="28" height="4" fill="#1f4f80"/>',
  dc:'<rect x="20" y="40" width="46" height="24" fill="#2f4a6e"/>'+[0,1,2,3,4].map(q=>`<rect x="${24+q*8}" y="46" width="5" height="3" fill="#7fe0ff"/>`).join('')+'<path d="M28 40 q3 -10 0 -18 h10 q-3 8 0 18z M48 40 q3 -10 0 -18 h10 q-3 8 0 18z" fill="#9fb3c4"/>',
- air:'<rect x="40" y="22" width="6" height="42" fill="#9aa3a0"/><path d="M33 22 h20 l-4 -9 h-12z" fill="#6b7c80"/><rect x="35" y="15" width="16" height="4" fill="#9fd3f0"/><path d="M14 30 l18 4 l6 -3 l2 2 l-5 4 l4 6 h-3 l-6 -4 l-14 -2z" fill="#fff"/>'})[tt]||'';}
+ air:'<rect x="40" y="22" width="6" height="42" fill="#9aa3a0"/><path d="M33 22 h20 l-4 -9 h-12z" fill="#6b7c80"/><rect x="35" y="15" width="16" height="4" fill="#9fd3f0"/><path d="M14 30 l18 4 l6 -3 l2 2 l-5 4 l4 6 h-3 l-6 -4 l-14 -2z" fill="#fff"/>'})[tt]||(typeof ALBX!=='undefined'&&ALBX[tt])||'';}
 const ALBSKY={hotel:'#bfe3f2',muni:'#d8eef0',hosp:'#e6f3ff',dc:'#d9e3f0',air:'#cfe8f7'};
 const MSI={ipo:'🔔',acq:'🤝'};
-function albTitle(e){if(e.k==='t')return (LANG==='tr'&&TRD[e.c])||e.c||'';const m=e.m;if(m.startsWith('st')){const n=STAGES[+m.slice(2)][1];return LANG==='tr'?(TRD[n]||n):n;}if(m==='ipo')return LL('Ringing the bell','Gong çaldık');if(m.startsWith('acq'))return LL('First takeover','İlk satın alma');if(m.startsWith('ab'))return LL('New country: ','Yeni ülke: ')+ctryN(+m.slice(2));return '';}
+function albTitle(e){if(e.k==='t')return (LANG==='tr'&&TRD[e.c])||e.c||'';const m=e.m;if(m.startsWith('st')){const n=STAGES[+m.slice(2)][1];return LANG==='tr'?(TRD[n]||n):n;}if(m==='ipo')return LL('Ringing the bell','Gong çaldık');if(m==='mega')return LL('World record station','Dünya rekoru istasyon');if(m==='cert')return LL('UL/FM certified','UL/FM sertifikası');if(m.startsWith('ch_')){const c=CHL[m.slice(3)];return c?LL(c.n[0],c.n[1])+' ✓':'';}if(m.startsWith('acq'))return LL('First takeover','İlk satın alma');if(m.startsWith('ab'))return LL('New country: ','Yeni ülke: ')+ctryN(+m.slice(2));return '';}
 function polaroid(e,i){const er=erol().replace(/class="(bob|wave)"/g,'');let ph;
   if(e.k==='t')ph=`<rect x="6" y="6" width="88" height="70" fill="${ALBSKY[e.tt]||'#bfe3f2'}"/><rect x="6" y="62" width="88" height="14" fill="${PAL[(e.cn||0)%3].ground}"/>${albShape(e.tt)}<g transform="translate(8 70) scale(.17)">${PUMP}</g><g transform="translate(80 74) scale(.26)">${er}</g>`;
   else{const ic=e.m.startsWith('st')?'🏭':e.m.startsWith('ab')?'✈️':MSI[e.m.replace(/[0-9A-Z]+$/,'')]||'⭐';ph=`<rect x="6" y="6" width="88" height="70" fill="#ffe7a3"/><text x="38" y="52" text-anchor="middle" font-size="34">${ic}</text><g transform="translate(76 74) scale(.26)">${er}</g>`;}
@@ -1527,6 +1544,257 @@ function albHtml(){const A=albInit();if(!A.length)return `<div class="ipo"><h3 s
   const nl=A.filter(e=>e.lt).length,idx=A.map((_,i)=>i).reverse().slice(0,30);
   return `<div class="ipo"><h3 style="margin:0;font-size:17px">${LL('Album','Albüm')} <small style="font-weight:400;color:var(--mute);font-size:13px">${A.length} ${LL('photos','fotoğraf')} · ${nl} ${LL('letters','mektup')}</small></h3><div class="pgrid">${idx.map(i=>polaroid(A[i],i)).join('')}</div>${A.length>30?`<p class="note">${LL('Showing the latest 30.','Son 30 fotoğraf gösteriliyor.')}</p>`:''}</div>`;}
 function wallPic(W,Hh){if(!(S.alb||[]).some(e=>e.tt==='hotel'))return '';const y=170-Hh+28,x=24;return `<g><rect x="${x}" y="${y}" width="18" height="14" rx="1" fill="#7b4a2a"/><rect x="${x+2}" y="${y+2}" width="14" height="10" fill="#bfe3f2"/><rect x="${x+7}" y="${y+4}" width="5" height="8" fill="#c9503a"/></g>`;}
+/* ---------- Golden pump, active skills, factory cat ---------- */
+function boostUp(x,sec){if(S.bt>0&&S.bx>x){S.bt=Math.max(S.bt,sec);return;}boost(x,sec);}
+const GPUMP=PUMP.replace(/fill="#[0-9a-fA-F]{3,6}"/g,'fill="#ffc23d"').replace(/stroke="#[0-9a-fA-F]{3,6}"/g,'stroke="#b8860b"');
+const freeScene=()=>!stOn&&!gameOn&&!$('modal').classList.contains('on')&&!$('gm').classList.contains('on');
+let gpWait=200+Math.random()*100,gpT=0;
+function gpTick(dt){if(!S.lv[0])return;const z=$('gp');if(z.classList.contains('on'))return;gpWait-=dt;if(gpWait>0||!freeScene()||document.hidden)return;gpWait=180+Math.random()*120;
+  z.classList.remove('on');void z.offsetWidth;z.style.top=(18+Math.random()*30)+'%';z.classList.add('on');sfx('pop');clearTimeout(gpT);gpT=setTimeout(()=>z.classList.remove('on'),12000);}
+$('gp').addEventListener('click',e=>{e.stopPropagation();const z=$('gp');if(!z.classList.contains('on'))return;z.classList.remove('on');clearTimeout(gpT);S.gpN=(S.gpN||0)+1;
+  const r=$('scene').getBoundingClientRect(),xp=(e.clientX-r.left)/r.width*100,yp=(e.clientY-r.top)/r.height*100;let k=Math.random()*4|0,t;
+  if(k===2&&!(S.rd&&S.rd.cur))k=1;if(k===3&&!ordBusy())k=0;
+  if(k===0){boostUp(7,30);t=LL('Golden pump! Production ×7 for 30 s','Altın pompa! 30 sn üretim ×7');}
+  else if(k===1){const g=Math.max(500,income()*120);gain(g);t=LL('Golden pump! +','Altın pompa! +')+fmtM(g);}
+  else if(k===2){S.rd.cur.end-=120000;t=LL('Golden pump! R&D 2 min faster','Altın pompa! Ar-Ge 2 dk hızlandı');}
+  else{const o=S.order,w=Math.min(o.need-o.done,Math.max(rate(),1)*90);o.done+=w;t=LL('Golden pump! +','Altın pompa! +')+fmt(w)+LL(' work on the order',' iş siparişe');}
+  floatText('✨',xp,yp);toast(t);sfx('win',[20,40,20]);setExpr('xh',3000);updateUI();save();});
+/* active skills */
+const SKILLS=[{e:0,k:'r',cd:600,n:['Speed up','Hızlandır'],d:['×3 production for 30 s','30 sn üretim ×3']},
+ {e:1,k:'s',cd:900,n:['Instant test','Anında test'],d:['Finishes the acceptance test','Kabul testini hemen bitirir']},
+ {e:2,k:'b',cd:900,n:['Campaign','Kampanya'],d:['Sale price ×2 for 60 s','60 sn satış fiyatı ×2']}];
+const skLeft=k=>Math.max(0,(((S.sk||{})[k])||0)-Date.now())/1000;
+function skCan(s){if(!S.emp[s.e]||skLeft(s.k)>0)return false;if(s.k==='s'){const o=S.order;return !!(o&&o.kind==='hotel'&&(o.stage==='test'||testReady()));}return true;}
+let skSig='';
+function skUI(){const box=$('skills');if(!box)return;const L=SKILLS.filter(s=>S.emp[s.e]);if(!L.length||!has('staff')){box.style.display='none';return;}box.style.display='';
+  const sig=L.map(s=>s.k).join('')+LANG;if(sig!==skSig){skSig=sig;box.innerHTML=L.map(s=>`<button class="sk" data-sk="${s.k}" aria-label="${LL(s.n[0],s.n[1])}"><span class="skr" id="skr_${s.k}">${face(EMPS[s.e].f,34)}</span><b>${LL(s.n[0],s.n[1])}</b><small id="skt_${s.k}"></small></button>`).join('');}
+  L.forEach(s=>{const b=box.querySelector(`[data-sk="${s.k}"]`);if(!b)return;const left=skLeft(s.k),pc=left>0?(1-left/s.cd)*100:100;const ok=skCan(s);$('skr_'+s.k).style.background=left<=0&&!ok?'var(--line)':`conic-gradient(#2f9e5b ${pc}%, var(--line) 0)`;
+    const t=left>0?mmss(left):s.k==='s'&&!skCan(s)?LL('no test','test yok'):LL('ready','hazır');if($('skt_'+s.k).textContent!==t)$('skt_'+s.k).textContent=t;b.disabled=!skCan(s);b.classList.toggle('rdy',skCan(s));});}
+function skUse(k){const s=SKILLS.find(x=>x.k===k);if(!s||!skCan(s))return;if(!S.sk)S.sk={};S.sk[k]=Date.now()+s.cd*1000;
+  if(k==='r'){boostUp(3,30);rizaShow(LL('Full speed, boys!','Hadi gençler, tam gaz!'),2600);}
+  else if(k==='s'){const o=S.order;if(o.stage!=='test'){o.stage='test';o.td=testDur();}o.test=0.05;sfx('pop');}
+  else if(k==='b'){S.campT=60;toast(LL('Burak: "Campaign! Prices ×2 for 60 s"','Burak: "Kampanya! 60 sn fiyatlar ×2"'));}
+  sfx('win',15);updateUI();save();}
+$('skills').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b&&!b.disabled)skUse(b.dataset.sk);});
+/* factory cat Çark */
+const CATSVG=`<svg viewBox="0 0 46 34" width="38" height="28"><path d="M38 20 q8 -2 6 -12" stroke="#e08a3a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="22" rx="15" ry="9" fill="#f0a04b"/><path d="M14 18 l4 -1 M20 15 l2 3 M27 15 l-1 3" stroke="#c46a1f" stroke-width="2" stroke-linecap="round"/><rect x="12" y="27" width="4" height="6" rx="2" fill="#f0a04b"/><rect x="30" y="27" width="4" height="6" rx="2" fill="#f0a04b"/><circle cx="10" cy="15" r="8" fill="#f0a04b"/><path d="M4 10 l1 -8 l5 5z M12 7 l5 -5 l1 8z" fill="#f0a04b"/><path d="M5 9 l1 -4 l3 3z" fill="#ffb3a7"/><g class="ceye"><circle cx="7.5" cy="14" r="1.4" fill="#222"/><circle cx="12.5" cy="14" r="1.4" fill="#222"/></g><path class="csl" d="M6 14 h3 M11 14 h3" stroke="#222" stroke-width="1.3"/><path d="M9 17 l1 1 l1 -1" stroke="#7a3b1e" stroke-width="1" fill="none"/></svg>`;
+let catT=0,catCD=0;
+function catInit(){const c=$('cat');if(!c||c.dataset.i)return;c.dataset.i=1;c.innerHTML=CATSVG+'<span class="czz">z</span>';c.style.left='30%';catMove();}
+function catMove(){const c=$('cat');if(!c)return;clearTimeout(catT);if(!S.lv[0]){c.classList.remove('on');catT=setTimeout(catMove,5000);return;}c.classList.add('on');
+  const r=Math.random();c.classList.remove('sleep');
+  if(r<.3){c.classList.add('sleep');catT=setTimeout(catMove,9000+Math.random()*9000);return;}
+  const cur=parseFloat(c.style.left)||30,nx=Math.max(4,Math.min(86,cur+(Math.random()-.5)*50));c.classList.toggle('flip',nx>cur);c.style.left=nx+'%';catT=setTimeout(catMove,5000+Math.random()*5000);}
+$('cat').addEventListener('click',e=>{e.stopPropagation();const c=$('cat');c.classList.remove('sleep');c.classList.add('purr');setTimeout(()=>c.classList.remove('purr'),900);sfx('pop');S.catN=(S.catN||0)+1;
+  const r=$('scene').getBoundingClientRect(),xp=(e.clientX-r.left)/r.width*100,yp=(e.clientY-r.top)/r.height*100;floatText(LL('Purr ♥','Mırr ♥'),xp-4,yp-8);
+  if(Date.now()>catCD&&Math.random()<.35){catCD=Date.now()+120000;const k=Math.random()*3|0;let t;
+    if(k===0){const g=Math.max(200,income()*20);gain(g);t=LL('Çark found a coin under the machine: +','Çark makinenin altından para buldu: +')+fmtM(g);}
+    else if(k===1){boostUp(2,15);t=LL('Çark is happy: production ×2 for 15 s','Çark mutlu: 15 sn üretim ×2');}
+    else{if(has('mor'))S.mor=Math.min(100,(S.mor||80)+5);t=LL('The team loves Çark: morale +5','Ekip Çark\'a bayılıyor: moral +5');}
+    setTimeout(()=>toast(t),300);updateUI();}
+  if(S.catN===3&&!$('bubble').classList.contains('on'))say(LL('Çark is not a cat. He is our quality control manager.','Çark kedi değil. Kalite kontrol sorumlumuz.'),'OK',null);save();});
+QUOTES.push(LL('Çark slept on the invoice again. Approved, I guess.','Çark yine faturanın üstünde uyudu. Onaylandı sayıyorum.'));
+$('gp').innerHTML='<svg viewBox="-6 -94 104 96" width="52" height="48">'+GPUMP+'</svg>';setTimeout(catInit,1500);
+/* ---------- Tur B: Selin's quiz, new tender types, UL/FM certification ---------- */
+const QZ=[
+ ['Which standard covers stationary fire pump installation?','Sabit yangın pompası kurulumunu hangi standart düzenler?',[['NFPA 20','NFPA 20'],['NFPA 72','NFPA 72'],['NFPA 101','NFPA 101']],['NFPA 20 is the fire pump standard. NFPA 72 is fire alarms.','NFPA 20 yangın pompası standardıdır. NFPA 72 yangın alarmıdır.']],
+ ['What does NFPA 25 cover?','NFPA 25 neyi kapsar?',[['Inspection, testing and maintenance of water-based fire systems','Su bazlı yangın sistemlerinin muayene, test ve bakımı'],['Pump manufacturing','Pompa üretimi'],['Fire alarms','Yangın alarmı']],['NFPA 25 is about keeping installed systems working.','NFPA 25, kurulu sistemlerin çalışır kalmasıyla ilgilidir.']],
+ ['What does the jockey pump do?','Jokey pompanın görevi nedir?',[['Keeps system pressure up and covers small leaks','Sistem basıncını korur, küçük kaçakları karşılar'],['Delivers the main flow during a fire','Yangında ana debiyi verir'],['Cools the diesel engine','Dizel motoru soğutur']],['The jockey keeps the pressure up so the main pump does not start for small leaks.','Jokey basıncı tutar; ana pompa küçük kaçaklar için boşuna çalışmaz.']],
+ ['Compared to the main pump, when does the jockey start?','Jokey pompa ana pompaya göre hangi basınçta devreye girer?',[['At a higher pressure, before the main pump','Daha yüksek basınçta, ana pompadan önce'],['At a lower pressure','Daha düşük basınçta'],['At the same pressure','Aynı basınçta']],['The jockey starts first; the main pump only starts if pressure keeps falling.','Önce jokey devreye girer; basınç düşmeye devam ederse ana pompa çalışır.']],
+ ['At 150% of rated flow, pressure must be at least what % of rated pressure?','%150 anma debisinde basınç, anma basıncının en az yüzde kaçı olmalı?',[['65%','%65'],['40%','%40'],['100%','%100']],['NFPA 20: at least 65% of rated pressure at 150% flow.','NFPA 20: %150 debide en az anma basıncının %65\'i.']],
+ ['Shutoff (churn) pressure may be at most what % of rated pressure?','Kapalı vana (churn) basıncı, anma basıncının en fazla yüzde kaçı olabilir?',[['140%','%140'],['200%','%200'],['110%','%110']],['Churn pressure is limited to 140% of rated pressure.','Kapalı vana basıncı anma basıncının %140\'ı ile sınırlıdır.']],
+ ['What do rated flow and rated pressure describe?','Anma debisi ve anma basıncı neyi ifade eder?',[['The duty point guaranteed on the nameplate','Etikette garanti edilen çalışma noktasını'],['The maximum flow','Maksimum debiyi'],['The shutoff pressure','Kapalı vana basıncını']],['The rated point is the pump\'s guaranteed duty.','Anma noktası pompanın garanti ettiği çalışma noktasıdır.']],
+ ['Why use a diesel fire pump?','Dizel yangın pompası neden kullanılır?',[['It runs even when the power is cut','Elektrik kesilse de çalışabilmek için'],['It is quieter','Daha sessiz olduğu için'],['It is cheaper','Daha ucuz olduğu için']],['Fires often cut the power; the diesel keeps going.','Yangında elektrik sık kesilir; dizel çalışmaya devam eder.']],
+ ['When does the controller start the pump automatically?','Kontrol panosu pompayı otomatik olarak ne zaman çalıştırır?',[['When system pressure drops below the set point','Sistem basıncı ayar değerinin altına düşünce'],['Every hour','Her saat başı'],['Only by hand','Sadece elle']],['A pressure switch or transducer starts the pump.','Basınç şalteri ya da sensörü pompayı başlatır.']],
+ ['Under NFPA 25, how often is a diesel fire pump run for testing?','NFPA 25\'e göre dizel yangın pompası ne sıklıkla çalıştırılarak test edilir?',[['Weekly','Haftalık'],['Yearly','Yıllık'],['Never','Hiç']],['Diesel fire pumps get a weekly no-flow run.','Dizel yangın pompaları her hafta debisiz çalıştırılır.']],
+ ['Which points are measured in the annual flow test?','Yıllık debi testinde hangi noktalar ölçülür?',[['Shutoff, 100% and 150% flow','Kapalı vana, %100 ve %150 debi'],['Only 100%','Sadece %100'],['50% and 200%','%50 ve %200']],['Three points: churn, rated and 150%.','Üç nokta: kapalı vana, anma ve %150.']],
+ ['What does the relief valve do?','Emniyet (relief) ventilinin görevi nedir?',[['Releases excess pressure','Aşırı basıncı tahliye eder'],['Increases flow','Debiyi artırır'],['Stops the motor','Motoru durdurur']],['It protects the system from overpressure.','Sistemi aşırı basınçtan korur.']],
+ ['What does NPSH stand for?','NPSH neyin kısaltmasıdır?',[['Net Positive Suction Head','Net Positive Suction Head (net pozitif emme yüksekliği)'],['Nominal Pump Speed Head','Nominal Pump Speed Head'],['Net Pressure Supply Height','Net Pressure Supply Height']],['NPSH is about the suction side.','NPSH emme tarafıyla ilgilidir.']],
+ ['What is needed to avoid cavitation?','Kavitasyonu önlemek için ne gerekir?',[['Available NPSH (NPSHa) greater than required (NPSHr)','Mevcut NPSH (NPSHa) gereken NPSH\'tan (NPSHr) büyük olmalı'],['NPSHa smaller than NPSHr','NPSHa, NPSHr\'den küçük olmalı'],['Both equal','İkisi eşit olmalı']],['Keep a margin: NPSHa must exceed NPSHr.','Pay bırakın: NPSHa, NPSHr\'yi aşmalı.']],
+ ['Which is a sign of cavitation?','Kavitasyonun belirtisi hangisidir?',[['Gravel noise, vibration, impeller wear','Çakıl sesi, titreşim, çark aşınması'],['The motor cools down','Motorun soğuması'],['Flow goes up','Debinin artması']],['Collapsing bubbles sound like gravel and eat the impeller.','Patlayan kabarcıklar çakıl gibi ses çıkarır ve çarkı aşındırır.']],
+ ['On a centrifugal pump, as flow rises, pressure…','Santrifüj pompada debi arttıkça basınç ne olur?',[['Falls','Düşer'],['Rises','Artar'],['Stays the same','Sabit kalır']],['The curve slopes down from shutoff.','Eğri kapalı vanadan itibaren aşağı iner.']],
+ ['Two pumps in parallel…','İki pompa paralel çalışınca ne olur?',[['Flow adds up, pressure stays about the same','Debi artar, basınç yaklaşık aynı kalır'],['Pressure doubles','Basınç ikiye katlanır'],['Flow drops','Debi azalır']],['Parallel adds flow; series adds pressure.','Paralel debiyi, seri basıncı toplar.']],
+ ['Two pumps in series…','İki pompa seri çalışınca ne olur?',[['Pressures add up','Basınçlar toplanır'],['Flows add up','Debiler toplanır'],['Nothing changes','Hiçbir şey değişmez']],['Series is how multistage pumps build pressure.','Kademeli pompalar basıncı bu şekilde artırır.']],
+ ['If speed doubles, flow…','Devir iki katına çıkarsa debi ne olur?',[['Roughly doubles','Yaklaşık iki katına çıkar'],['Quadruples','Dört katına çıkar'],['Halves','Yarıya iner']],['Affinity laws: flow ∝ speed, head ∝ speed².','Afinite yasaları: debi devirle, basma yüksekliği devrin karesiyle orantılı.']],
+ ['10 bar is roughly how many metres of water?','10 bar yaklaşık kaç metre su sütunudur?',[['~100 m','~100 m'],['10 m','10 m'],['1,000 m','1.000 m']],['1 bar ≈ 10.2 m of water.','1 bar ≈ 10,2 m su sütunu.']],
+ ['What is the point of highest efficiency called?','Pompanın en verimli çalıştığı noktaya ne denir?',[['BEP (Best Efficiency Point)','BEP (Best Efficiency Point)'],['Churn point','Churn noktası'],['NPSH point','NPSH noktası']],['Running near BEP means less wear and less energy.','BEP yakınında çalışmak daha az aşınma ve enerji demektir.']],
+ ['Why keep the suction line short and wide?','Emme hattı neden kısa ve geniş tutulur?',[['To cut friction loss and cavitation risk','Sürtünme kaybını ve kavitasyon riskini azaltmak için'],['It is cheaper','Daha ucuz olduğu için'],['To raise pressure','Basıncı artırmak için']],['Less loss on suction means more NPSH available.','Emmede az kayıp, daha fazla mevcut NPSH demektir.']],
+ ['What does "UL Listed" mean?','"UL listeli" ne demek?',[['Tested by UL, found to meet the standard and listed','UL tarafından test edilip standarda uygun bulunmuş ve listelenmiş'],['UL manufactured it','Ürünü UL üretmiş'],['It can only be sold in the USA','Sadece ABD\'de satılabilir']],['UL tests and lists; the maker still builds it.','UL test eder ve listeler; üretimi üretici yapar.']],
+ ['Who issues FM approval?','FM onayını hangi kuruluş verir?',[['FM Approvals (FM Global\'s certification arm)','FM Approvals (FM Global\'in sertifikasyon birimi)'],['A federal motor agency','Federal Motor Ajansı'],['The fire department','İtfaiye Müdürlüğü']],['FM Approvals belongs to the insurer FM Global.','FM Approvals, sigorta şirketi FM Global\'e bağlıdır.']],
+ ['What does a UL/FM certificate cover?','UL/FM sertifikası neyi kapsar?',[['A specific model and configuration; changing parts can affect it','Belirli bir model ve konfigürasyonu; parça değişirse geçerliliği etkilenebilir'],['Every product of the brand','Markanın her ürününü'],['It stays valid whatever you change','Her değişiklikte geçerli kalır']],['Certification is tied to the listed configuration.','Sertifika listelenen konfigürasyona bağlıdır.']],
+ ['What is a witness test?','Tanıklı test (witness test) nedir?',[['The customer or their rep attends the factory performance test','Müşteri ya da temsilcisinin fabrikadaki performans testine bizzat katılması'],['A video of the test','Testin videosu'],['A fire drill on site','Sahada yangın tatbikatı']],['The customer sees the curve measured with their own eyes.','Müşteri eğrinin ölçülmesini kendi gözüyle görür.']],
+ ['What is on a fire pump nameplate?','Yangın pompası etiketinde ne bulunur?',[['Rated flow, rated pressure, speed and approval marks','Anma debisi, anma basıncı, devir ve onay işaretleri'],['Only the brand','Sadece marka'],['The sales price','Satış fiyatı']],['The nameplate is the pump\'s ID card.','Etiket pompanın kimlik kartıdır.']],
+ ['In a UL listed fire pump set, the controller must be…','UL listeli bir yangın pompası setinde kontrol panosu için ne gerekir?',[['Listed/approved as a fire pump controller too','Pano da yangın pompası panosu olarak listeli/onaylı olmalı'],['Any motor starter is fine','Herhangi bir motor panosu yeter'],['No controller is needed','Pano gerekmez']],['NFPA 20 requires a listed fire pump controller.','NFPA 20 listeli bir yangın pompası panosu ister.']]];
+let qzWait=420+Math.random()*240;
+function qzTick(dt){if(!S.emp[1]||!has('staff'))return;qzWait-=dt;if(qzWait>0)return;if(!freeScene()||$('bubble').classList.contains('on')||document.hidden){qzWait=20;return;}qzWait=(480+Math.random()*300)*(1-.1*cLv('edu'));qzAsk();}
+function qzAsk(){if(!S.qzA||S.qzA.length>=QZ.length)S.qzA=[];const pool=QZ.map((_,i)=>i).filter(i=>!S.qzA.includes(i)),qi=pool[Math.random()*pool.length|0],q=QZ[qi];S.qzA.push(qi);
+  const ord=[0,1,2].sort(()=>Math.random()-.5);
+  sayC(LL('Selin: "Quick question! ','Selin: "Kısa bir soru! ')+LL(q[0],q[1])+'"',ord.map(i=>[LL(q[2][i][0],q[2][i][1]),()=>{qzRes(qi,i===0);return null;}]).concat([[LL('Later','Sonra'),()=>null,1]]));}
+function qzRes(qi,ok){const q=QZ[qi];if(ok){S.qzOk=(S.qzOk||0)+1;const g=Math.max(300,income()*40);gain(g);sfx('win',15);toast(LL('Correct! +','Doğru! +')+fmtM(g)+((S.qzOk%5===0&&S.qzOk<=25)?LL(' · technical score +1',' · teknik puan +1'):''));}
+  setTimeout(()=>say('Selin: '+(ok?LL('Exactly. ','Aynen öyle. '):LL('Not quite. ','Tam değil. '))+LL(q[3][0],q[3][1]),'OK',null),250);save();}
+/* new tender types */
+Object.assign(TT,{
+ sky:{st:2,nk:1.4,rk:2.5,dk:1.1,p:1,q:2000,b:14,ic:'🏙️',names:['Skyscraper','Residential tower']},
+ mall:{st:2,nk:1.5,rk:2.4,dk:1,p:2,q:3800,b:10,ic:'🏟️',names:['Shopping mall','Stadium']},
+ tun:{st:3,nk:2,rk:2.6,dk:1.3,p:4,q:2600,b:6,ic:'🚇',names:['Metro line','Road tunnel']},
+ ref:{st:3,nk:2.6,rk:3.2,dk:1.1,p:3,q:7500,b:12,ic:'🏭',names:['Refinery','Petrochemical plant'],cert:1}});
+Object.assign(TTN,{sky:['skyscraper','gökdelen'],mall:['mall and stadium','AVM ve stadyum'],tun:['tunnel','tünel'],ref:['refinery','rafineri']});
+Object.assign(DELTK,{sky:'YPK',mall:'YPK',tun:'HDN',ref:'TRB'});
+Object.assign(TRD,{'Skyscraper':'Gökdelen','Residential tower':'Konut kulesi','Stadium':'Stadyum','Metro line':'Metro hattı','Road tunnel':'Karayolu tüneli','Refinery':'Rafineri','Petrochemical plant':'Petrokimya tesisi'});
+const ttOk=(x,st)=>TT[x].st<=Math.max(1,st)&&(!TT[x].cert||(S.cert||0)>=5);
+const TTX2={
+ sky:()=>({main:LL('Zoned fire pumps + booster sets','Zonlu yangın pompaları + hidrofor setleri'),ext:LL('Diesel fire pump','Dizel yangın pompası'),extW:LL('diesel engine','dizel motor'),
+  comps:[['⚙',LL('Low and high zone fire pumps','Alçak ve yüksek zon yangın pompaları'),LL('our production','bizim üretim')],['💧',LL('Booster sets per zone','Zon başına hidrofor setleri'),LL('our production','bizim üretim')],['⛽',LL('Diesel fire pump','Dizel yangın pompası'),LL('external supply','dış tedarik')]],
+  det:[LL('The tower is split into pressure zones','Kule basınç zonlarına ayrılır'),LL('High zone pumps take suction from the low zone','Yüksek zon pompaları alçak zondan beslenir'),LL('Pressure reducing valves protect the lower floors','Basınç düşürücüler alt katları korur'),LL('Acceptance: 2,000 L/min at 14 bar','Kabul: 14 barda 2.000 L/dk')],
+  q:LL('Mr. Erol: "I took the stairs to the top floor to inspect. The lift was for the pumps."','Erol Bey: "Denetlemek için en üst kata merdivenle çıktım. Asansör pompalar içindi."')}),
+ mall:()=>({main:LL('Sprinkler and hydrant fire pumps','Sprinkler ve hidrant yangın pompaları'),ext:LL('Diesel fire pump','Dizel yangın pompası'),extW:LL('diesel engine','dizel motor'),
+  comps:[['⚙',LL('Electric fire pumps','Elektrikli yangın pompaları'),LL('our production','bizim üretim')],['⛽',LL('Diesel fire pump','Dizel yangın pompası'),LL('external supply','dış tedarik')],['◎',LL('Jockey pump','Jokey pompa'),LL('from stock','stoktan')]],
+  det:[LL('Sprinklers cover every shop and the car park','Sprinkler her mağazayı ve otoparkı kapsar'),LL('A hydrant ring runs around the building','Binanın çevresinde hidrant halkası var'),LL('Big crowds on opening day','Açılış gününde büyük kalabalık'),LL('Acceptance: 3,800 L/min at 10 bar','Kabul: 10 barda 3.800 L/dk')],
+  q:LL('Mr. Erol: "They asked me to kick off the opening match. I kicked the ribbon instead."','Erol Bey: "Açılış maçının başlama vuruşunu benden istediler. Ben kurdeleye vurdum."')}),
+ tun:()=>({main:LL('Drainage pumps with N+1 standby','N+1 yedekli drenaj pompaları'),ext:LL('Large motors','Büyük motorlar'),extW:LL('large motors','büyük motorlar'),
+  comps:[['🌊',LL('Submersible drainage pumps','Dalgıç drenaj pompaları'),LL('our production','bizim üretim')],['⚙',LL('Standby pump','Yedek pompa'),LL('our production','bizim üretim')],['⚡',LL('Large motors','Büyük motorlar'),LL('external supply','dış tedarik')]],
+  det:[LL('Sumps at the lowest points of the tunnel','Tünelin en alçak noktalarında toplama çukurları'),LL('One pump always on standby','Bir pompa her zaman yedekte'),LL('Fire water drains away fast','Yangın suyu hızla tahliye edilir'),LL('Acceptance: 2,600 L/min at 6 bar','Kabul: 6 barda 2.600 L/dk')],
+  q:LL('Mr. Erol: "I said I wanted to see the light at the end of the tunnel. They gave me a torch."','Erol Bey: "Tünelin sonundaki ışığı görmek istedim dedim. Elime fener verdiler."')}),
+ ref:()=>({main:LL('Foam system fire pumps','Köpüklü sistem yangın pompaları'),ext:LL('Large diesel fire pumps','Büyük dizel yangın pompaları'),extW:LL('diesel engines','dizel motorlar'),
+  comps:[['⚙',LL('Electric fire pumps (UL/FM)','Elektrikli yangın pompaları (UL/FM)'),LL('our production','bizim üretim')],['⛽',LL('Large diesel fire pumps (UL/FM)','Büyük dizel yangın pompaları (UL/FM)'),LL('external supply','dış tedarik')],['🧯',LL('Foam proportioning','Köpük oranlayıcı'),LL('from stock','stoktan')]],
+  det:[LL('Only UL Listed and FM Approved equipment','Sadece UL listeli ve FM onaylı ekipman'),LL('Foam protects the tank farm','Köpük tank sahasını korur'),LL('Diesel pumps carry the main duty','Ana yükü dizel pompalar taşır'),LL('Acceptance: 7,500 L/min at 12 bar','Kabul: 12 barda 7.500 L/dk')],
+  q:LL('Mr. Erol: "I wore a hard hat all day. Ms. Gülgün says it suits me."','Erol Bey: "Bütün gün baret taktım. Gülgün Hanım yakıştı diyor."')})};
+Object.assign(LETTERS,{
+ sky:{f:['Tower residents\' board','Kule yönetim kurulu'],t:["Water reaches the 45th floor and the sprinklers are ready on every level. The penthouse owner sends his thanks and a slice of cake.","Su 45. kata çıkıyor, sprinkler her katta hazır. Çatı katı sakini teşekkür ediyor, bir dilim de pasta gönderdi."]},
+ mall:{f:['Mall and stadium operator','AVM ve stadyum işletmesi'],t:["The fire inspection passed on opening day. Mr. Erol's ribbon kick is now our most watched video.","Açılış günü yangın denetimi sorunsuz geçti. Erol Bey'in kurdeleye vurduğu video en çok izlenen videomuz oldu."]},
+ tun:{f:['Metro operations','Metro işletmesi'],t:["The tunnel stayed dry through the heaviest rain of the year. The standby pump has not even woken up yet.","Tünel yılın en sert yağmurunda bile kuru kaldı. Yedek pompa daha uyanmadı bile."]},
+ ref:{f:['Refinery safety manager','Rafineri iş güvenliği müdürü'],t:["Every pump arrived with its UL and FM paperwork in perfect order. Our insurer called just to say well done.","Her pompa UL ve FM evraklarıyla eksiksiz geldi. Sigortacımız sırf tebrik etmek için aradı."]}});
+/* UL/FM certification journey */
+const CERT=[['Technical file','Teknik dosya',5e8,120],['Prototype test','Prototip testi',2e9,240],['Witness test','Tanıklı test',1e10,360],['Factory audit','Fabrika denetimi',4e10,480],['Certificate ceremony','Sertifika töreni',1e11,300]];
+const CERTL=[['Selin: "The technical file is ready. 300 pages. I numbered every one."','Selin: "Teknik dosya hazır. 300 sayfa. Hepsini numaraladım."'],['Selin: "The prototype hit its curve on the first run."','Selin: "Prototip eğrisini ilk denemede tuttu."'],['Mr. Erol: "The inspector is here! Everyone smile! Not too much!" The witness test passed.','Erol Bey: "Denetçi geldi! Herkes gülümsesin! Çok değil!" Tanıklı test geçti.'],['Begüm: "Every document is in the folder. Even the napkin contract, framed."','Begüm: "Bütün evraklar klasörde. Peçeteye yazılan sözleşme bile, çerçeveli."'],['Ms. Gülgün: "UL Listed and FM Approved. Erol, you may give a speech. A short one."','Gülgün Hanım: "UL listeli ve FM onaylı. Erol, konuşma yapabilirsin. Kısa olsun."']];
+const certOn=()=>stageIdx()>=2&&S.prod[2];
+function certHtml(){if(!has('staff')||!S.prod[2])return '';const n=S.cert||0,c=S.certCur;let h=`<h3 class="sec">${LL('UL/FM certification','UL/FM sertifikası')} <small>${LL('permanent · opens refinery tenders','kalıcı · rafineri ihalelerini açar')}</small></h3>`;
+  if(n>=5)return h+`<div class="item"><div class="badge" style="background:#2f9e5b">📜</div><div><h3>${LL('UL Listed · FM Approved','UL listeli · FM onaylı')}</h3><p>${LL('Refinery tenders open · technical score +4 in hospital, airport and refinery tenders','Rafineri ihaleleri açık · hastane, havalimanı ve rafinerilerde teknik puan +4')}</p></div><div class="hired">✓</div></div>`;
+  if(!certOn())return h+`<div class="item locked"><div class="badge" style="background:#7b3fa0">📜</div><div><h3>${LL('UL/FM certification','UL/FM sertifikası')}</h3><p>${LL('Opens at the Regional Plant stage.','Bölge Fabrikası aşamasında açılır.')}</p></div><div></div></div>`;
+  const dots=CERT.map((_,j)=>`<i class="${j<n?'on':''}"></i>`).join('');
+  return h+`<div class="item rdb"><div class="badge" style="background:#b8860b">📜</div><div><h3>${LL('Step ','Adım ')}${n+1}/5 · ${LL(CERT[n][0],CERT[n][1])}</h3><p id="certP">${c?'':mmS(CERT[n][3])}</p><div class="rdd">${dots}</div></div>${c?'<div class="hired" id="certT"></div>':`<button data-cert="1">${fmtM(CERT[n][2])}</button>`}</div>`;}
+function certUI(){const c=S.certCur;if(c&&$('certT')){const left=(c.end-Date.now())/1000;$('certT').textContent=mmss(left);}const b=document.querySelector('[data-cert]');if(b)b.disabled=S.money<CERT[S.cert||0][2];}
+function certStart(){const n=S.cert||0;if(n>=5||S.certCur||!certOn())return;const c=CERT[n][2];if(S.money<c)return;S.money-=c;S.certCur={j:n,end:Date.now()+CERT[n][3]*1000};sfx('build',20);toast(LL('Started: ','Başladı: ')+LL(CERT[n][0],CERT[n][1]));renderList();updateUI();save();}
+function certTick(){const c=S.certCur;if(!c||Date.now()<c.end)return;S.cert=Math.max(S.cert||0,c.j+1);S.certCur=null;sfx('badge',[20,40,20]);const L=CERTL[c.j];
+  if(S.cert>=5){albMs('cert');modal(LL('UL Listed · FM Approved!','UL listeli · FM onaylı!'),'',LL('Hooray','Yaşasın'),'<div class="rl"><div>'+LL('Refinery tenders are now open.','Rafineri ihaleleri artık açık.')+'</div><div>'+LL('Technical score +4 in hospital, airport and refinery tenders.','Hastane, havalimanı ve rafineri ihalelerinde teknik puan +4.')+'</div><div>'+LL(L[0],L[1])+'</div></div>','g');}
+  else{setExpr(c.j===2?'xs':'xh',4000);modal(LL('Certification step done','Sertifika adımı tamam'),'',LL('Next step','Sıradaki adım'),'<div class="rl"><div><b>'+LL(CERT[c.j][0],CERT[c.j][1])+' ✓</b></div><div>'+LL(L[0],L[1])+'</div></div>');}
+  if(tab==='d')renderList();save();}
+MSI.cert='📜';Object.assign(TRD,{'UL/FM certification':'UL/FM sertifikası'});
+const ALBX={sky:'<rect x="34" y="8" width="20" height="56" fill="#6b8fb0"/>'+[0,1,2,3,4,5,6,7,8].map(r=>[0,1].map(q=>`<rect x="${37+q*8}" y="${11+r*6}" width="5" height="3" fill="#ffe7a3"/>`).join('')).join('')+'<rect x="42" y="2" width="4" height="7" fill="#9aa3a0"/>',
+ mall:'<rect x="14" y="40" width="60" height="24" fill="#e8e2d6"/><path d="M14 40 q30 -22 60 0z" fill="#c9503a"/><rect x="38" y="50" width="12" height="14" fill="#9fd3f0"/>',
+ tun:'<path d="M16 64 v-16 a28 22 0 0 1 56 0 v16z" fill="#8a7a6a"/><path d="M26 64 v-12 a18 14 0 0 1 36 0 v12z" fill="#2b2b38"/><rect x="40" y="58" width="8" height="2" fill="#ffd23d"/>',
+ ref:'<rect x="56" y="14" width="6" height="50" fill="#9aa3a0"/><path d="M57 14 q2 -6 6 -8" stroke="#e0342b" stroke-width="2" fill="none"/><rect x="18" y="40" width="16" height="24" rx="4" fill="#d8d2c4"/><rect x="36" y="46" width="16" height="18" rx="4" fill="#d8d2c4"/>'};
+/* ---------- Tur C: line balance + campus ---------- */
+function balInfo(){const op=[0,1,2,3,4].filter(i=>S.lv[i]>0);if(op.length<2)return {r:0,b:0,w:-1,n:op.length};let mn=Infinity,mx=0,w=-1;op.forEach(i=>{if(S.lv[i]<mn){mn=S.lv[i];w=i;}if(S.lv[i]>mx)mx=S.lv[i];});
+  const r=mn/mx,b=.25*Math.min(1,Math.max(0,(r-.2)/.6));return {r,b,w:r<.8?w:-1,n:op.length};}
+function balMul(){return 1+balInfo().b;}
+const dName=i=>LANG==='tr'?(TRD[DEPTS[i].n]||DEPTS[i].n):DEPTS[i].n;
+function balHtml(bi){if(bi.n<2)return '';const pc=Math.round(bi.r*100),bp=Math.round(bi.b*100);
+  return `<div class="ipo bal"><div class="mrow"><b>${LL('Line balance','Hat dengesi')}</b><span>${LANG==='tr'?'%'+pc:pc+'%'} · ${LL('bonus','bonus')} <b class="pos">+${LANG==='tr'?'%'+bp:bp+'%'}</b></span></div><div class="prog"><i style="width:${pc}%;background:${bi.r>=.8?'#2f9e5b':'var(--yel)'}"></i></div><p>${bi.w>=0?LL('Bottleneck: ','Darboğaz: ')+'<b>'+dName(bi.w)+'</b>. '+LL('Raise its level to balance the line. Full bonus (+25%) at 80% balance.','Seviyesini yükselt, hat dengelensin. %80 dengede tam bonus (+%25).'):LL('The line is balanced. Full bonus!','Hat dengede. Tam bonus!')}</p></div>`;}
+function crates(bi,W){if(bi.w<0)return '';const i=bi.w,x=i===0?16+W-34:DX[i][0]+6,n=bi.r<.35?4:bi.r<.6?3:2;let s='';for(let k=0;k<n;k++){const cx=x+(k%2)*13,cy=158-Math.floor(k/2)*11;s+=`<rect x="${cx}" y="${cy}" width="12" height="11" rx="1" fill="#c98d4a" stroke="#8a5a2b" stroke-width="1"/><path d="M${cx} ${cy+5.5} h12" stroke="#8a5a2b" stroke-width="1"/>`;}return s;}
+let balWT=60;
+function balTick(dt){balWT-=dt;if(balWT>0)return;balWT=60;const bi=balInfo();if(bi.w<0||bi.r>=.5){if(bi.w<0)S.balWarn=-1;return;}if(S.balWarn===bi.w||!S.emp[0]||!freeScene()||$('bubble').classList.contains('on'))return;S.balWarn=bi.w;
+  rizaShow(LL(dName(bi.w)+' is the bottleneck! Parts are piling up.',dName(bi.w)+' tıkandı! Kasalar birikiyor.'),3600);}
+/* campus */
+const CAMP={kan:{n:['Canteen','Kantin'],ic:'🍲',c:5e5,st:1,d:['Morale drops 8% slower per level','Seviye başına moral %8 daha yavaş düşer'],col:'#e0342b'},
+ edu:{n:['Training centre','Eğitim merkezi'],ic:'🎓',c:5e6,st:1,d:['Staff training 8% cheaper, Selin asks 10% more often per level','Seviye başına eğitim %8 ucuz, Selin %10 daha sık soru sorar'],col:'#2b6cb0'},
+ sun:{n:['Solar field','Güneş paneli tarlası'],ic:'☀️',c:5e7,st:2,d:['Upkeep 5% lower per level','Seviye başına bakım-işletme %5 düşük'],col:'#d4a017'},
+ dep:{n:['Logistics depot','Depo / lojistik merkezi'],ic:'📦',c:2e8,st:2,d:['Supply wait 5% shorter, +1 steel lot per purchase per level','Seviye başına tedarik beklemesi %5 kısa, çelik alımında +1 parti'],col:'#7b4a2a'}};
+const CAMPMAX=5;
+function cLv(k){return (S.camp&&S.camp[k])||0;}
+const campCost=k=>CAMP[k].c*4**cLv(k);
+function campHtml(){if(stageIdx()<1)return '';let h=`<h3 class="sec">${LL('Campus','Kampüs')} <small>${LL('rebuilt in each country','her ülkede yeniden kurulur')}</small></h3>`;
+  h+=Object.keys(CAMP).map(k=>{const c=CAMP[k],lv=cLv(k),ok=stageIdx()>=c.st;
+    if(!ok)return `<div class="item locked"><div class="badge" style="background:${c.col}">${c.ic}</div><div><h3>${LL(c.n[0],c.n[1])}</h3><p>${LL('Opens at the Regional Plant stage','Bölge Fabrikası aşamasında açılır')}</p></div><div></div></div>`;
+    return `<div class="item"><div class="badge" style="background:${c.col}">${c.ic}</div><div><h3>${LL(c.n[0],c.n[1])} · ${LL('Lv ','Sv ')}${lv}/${CAMPMAX}</h3><p>${LL(c.d[0],c.d[1])}</p></div>${lv>=CAMPMAX?'<div class="hired">MAX</div>':`<button data-camp="${k}">${fmtM(campCost(k))}</button>`}</div>`;}).join('');return h;}
+function campBtns(){document.querySelectorAll('[data-camp]').forEach(b=>b.disabled=S.money<campCost(b.dataset.camp));}
+function campBuy(k){const c=campCost(k);if(S.money<c||cLv(k)>=CAMPMAX||stageIdx()<CAMP[k].st)return;S.money-=c;if(!S.camp)S.camp={};const was=cLv(k);S.camp[k]=was+1;sfx(was?'buy':'build',20);
+  if(!was){toast(LL('Built: ','Kuruldu: ')+LL(CAMP[k].n[0],CAMP[k].n[1]));drawnStage=-1;drawScene();const x=campX(k);if(x!=null){camFocusX=x+28;camFocusT=performance.now()+4500;camHold=0;camUpdate(true);}}renderList();updateUI();save();}
+const campList=()=>Object.keys(CAMP).filter(k=>cLv(k)>0);
+function campX(k){const i=campList().indexOf(k);return i<0?null:1000+(S.acqC||[]).length*74+i*70;}
+function campB(){return campList().map((k,i)=>{const x=campX(k),c=CAMP[k];let body='';
+  if(k==='sun')body=[0,1,2].map(r=>`<path d="M${x+2+r*19} 168 l6 -16 h12 l-6 16z" fill="#2f4a6e" stroke="#9fb4e0" stroke-width=".8"/><rect x="${x+8+r*19}" y="166" width="2" height="4" fill="#6b7c80"/>`).join('');
+  else{const col=k==='kan'?'#f3d9a9':k==='edu'?'#cfe0f2':'#b8b0a3',rf=k==='kan'?'#e0342b':k==='edu'?'#2b6cb0':'#6b5a52';
+    body=`<rect x="${x}" y="134" width="58" height="36" fill="${col}"/><path d="M${x-3} 134 L${x+29} 118 L${x+61} 134z" fill="${rf}"/>`+(k==='kan'?`<path d="M${x+6} 146 h46 l-4 6 h-38z" fill="#e0342b"/><path d="M${x+10} 146 v6 M${x+20} 146 v6 M${x+30} 146 v6 M${x+40} 146 v6" stroke="#fff" stroke-width="2"/>`:'')+(k==='dep'?`<rect x="${x+14}" y="148" width="30" height="22" fill="#6b5a52"/><path d="M${x+14} 152 h30 M${x+14} 157 h30 M${x+14} 162 h30" stroke="#8a7a6a"/>`:`<rect x="${x+23}" y="154" width="12" height="16" fill="#5a4a40"/>`)+(k==='edu'?`<line x1="${x+50}" y1="118" x2="${x+50}" y2="100" stroke="#9aa3a0" stroke-width="1.5"/><path d="M${x+50} 100 h12 l-3 4 l3 4 h-12z" fill="#2f9e5b"/>`:'');}
+  return `<g>${body}<rect x="${x+4}" y="${k==='sun'?140:137}" width="50" height="10" rx="3" fill="#ffffffe6"/><text x="${x+29}" y="${k==='sun'?147.5:144.5}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="6.5" fill="#3a2a20">${c.ic} ${({kan:LL('Canteen','Kantin'),edu:LL('Training','Eğitim'),sun:LL('Solar','Güneş'),dep:LL('Depot','Depo')})[k]}</text></g>`;}).join('');}
+Object.assign(TRD,{'Campus':'Kampüs'});
+/* ---------- Tur D: dealer network + country challenges ---------- */
+const dlLv=i=>((S.dl||{})[i])||0;
+const dlOn=()=>stageIdx()>=1&&S.tenderShown&&has('staff');
+const dlCount=()=>Object.keys(S.dl||{}).filter(k=>S.dl[k]>0).length;
+function dlB(){let b=0;Object.values(S.dl||{}).forEach(l=>{b+=l>=3?.06:l>=2?.045:l>=1?.03:0;});return b;}
+function dlCost(i){const l=dlLv(i),u=2e5*12**(S.cn||0),base=u*3**dlCount()*((S.map||[]).includes(i)?.5:1);return l===0?base:l===1?u*3**Math.max(0,dlCount()-1)*2:u*3**Math.max(0,dlCount()-1)*6;}
+const DLS=[['—','—'],['Dealer','Bayi'],['STEP-1','STEP-1'],['STEP-2','STEP-2']];
+let dlSig='';
+function dlUI(){const b=$('dlBox');if(!b)return;if(!dlOn()){if(b.innerHTML)b.innerHTML='';dlSig='';return;}
+  const sig=[JSON.stringify(S.dl||{}),(S.map||[]).join(','),LANG,S.cn||0].join('|');if(sig!==dlSig){dlSig=sig;
+    b.innerHTML=`<div class="mrow" style="margin-top:8px"><b>${LL('Dealer network','Bayi ağı')}</b><span>${dlCount()}/8 · ${LL('sales','satış')} <b class="pos">+${LANG==='tr'?'%'+Math.round(dlB()*100):Math.round(dlB()*100)+'%'}</b></span></div><p class="note" style="text-align:left">${LL('Dealers add sales and send dealer orders. STEP-1 and STEP-2 training make them stronger; at STEP-2 they also sell fire pump sets. Won regions halve the opening cost.','Bayiler satış ekler ve bayi siparişi gönderir. STEP-1 ve STEP-2 eğitimi onları güçlendirir; STEP-2\'de yangın pompası seti de satarlar. Kazanılmış bölgede bayi açmak yarı fiyat.')}</p><div class="dlg">`+
+      CITY.map((c,i)=>{const l=dlLv(i);return `<div class="dlc${l?' on':''}"><b>${cityN(i)}</b><small>${LL(DLS[l][0],DLS[l][1])}${'★'.repeat(Math.max(0,l-1))}</small>${l>=3?'<span class="pos">✓</span>':`<button data-dl="${i}">${l===0?LL('Open','Aç'):l===1?'STEP-1':'STEP-2'} · ${fmtM(dlCost(i))}</button>`}</div>`;}).join('')+'</div>';}
+  b.querySelectorAll('[data-dl]').forEach(x=>x.disabled=S.money<dlCost(+x.dataset.dl));}
+$('dlBox').addEventListener('click',e=>{const x=e.target.closest('[data-dl]');if(!x||x.disabled)return;const i=+x.dataset.dl,c=dlCost(i);if(S.money<c)return;S.money-=c;if(!S.dl)S.dl={};const l=dlLv(i)+1;S.dl[i]=l;sfx(l===1?'build':'win',20);
+  toast(l===1?LL('New dealer in ','Yeni bayi: ')+cityN(i):LL('Dealer training done: ','Bayi eğitimi tamam: ')+cityN(i)+' · '+DLS[l][0]);dlSig='';mapSig='';dlUI();mapUI();updateUI();save();});
+function dlOffer(){const ks=Object.keys(S.dl||{}).filter(k=>S.dl[k]>0);if(!ks.length||Math.random()>.35)return null;const i=+ks[Math.random()*ks.length|0],l=S.dl[i];
+  const p=l>=3&&S.prod[2]&&Math.random()<.5?2:(S.prod[1]&&Math.random()<.5?1:0);return mkOffer({dealer:true,p,c:LL('Dealer order · ','Bayi siparişi · ')+cityN(i)});}
+function dlPins(){return Object.keys(S.dl||{}).filter(k=>S.dl[k]>0).map(k=>{const c=CITY[+k],l=S.dl[k];return `<g transform="translate(${c[2]+9} ${c[3]-9})"><rect x="-6" y="-6" width="12" height="12" rx="3" fill="#2b6cb0" stroke="#fff" stroke-width="1.5"/><text y="3.5" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="Nunito">${l>=3?'2':l>=2?'1':'B'}</text></g>`;}).join('');}
+/* country challenges */
+const CHL={
+ slow:{n:['Crisis country','Kriz ülkesi'],d:['Production ×0.5 here','Bu ülkede üretim ×0,5'],r:['Reward: +15% production forever','Ödül: kalıcı +%15 üretim']},
+ tight:{n:['Tight deadlines','Sıkı terminler'],d:['All deadlines 30% shorter','Bütün terminler %30 kısa'],r:['Reward: tender revenue +10% forever','Ödül: kalıcı ihale geliri +%10']},
+ nodsl:{n:['No diesel in stock','Stokta dizel yok'],d:['Tenders: no "buy from stock" plan, supply waits ×1.5','İhalelerde "stoktan al" planı yok, tedarik beklemesi ×1,5'],r:['Reward: supply waits −15% forever','Ödül: kalıcı tedarik beklemesi −%15']},
+ nooff:{n:['No offices','Ofissiz ülke'],d:['Purchasing, Logistics and HR are closed here','Satınalma, Lojistik ve İK bu ülkede kapalı'],r:['Reward: materials −10% forever','Ödül: kalıcı malzeme −%10']}};
+function chOn(k){return S.ch===k;}function chDone(k){return (S.chDone||[]).includes(k);}
+let chSig='';
+function chUI(){const b=$('abCh');if(!b)return;if(!abEl()){if(b.innerHTML)b.innerHTML='';chSig='';return;}const sel=S.chNext||'';const sig=[sel,(S.chDone||[]).join(','),S.ch||'',LANG].join('|');if(sig===chSig)return;chSig=sig;
+  b.innerHTML=`<p class="note" style="text-align:left;margin-top:6px"><b>${LL('Optional challenge for the next country','Sonraki ülke için isteğe bağlı meydan okuma')}</b></p><div class="chips sup"><button class="chip${!sel?' on':''}" data-ch="">${LL('None','Yok')}</button>`+Object.keys(CHL).map(k=>`<button class="chip${sel===k?' on':''}" data-ch="${k}">${chDone(k)?'✓ ':''}${LL(CHL[k].n[0],CHL[k].n[1])}</button>`).join('')+`</div><p class="note" style="text-align:left">${sel?LL(CHL[sel].d[0],CHL[sel].d[1])+' · '+LL(CHL[sel].r[0],CHL[sel].r[1])+(chDone(sel)?' ('+LL('already earned','zaten kazanıldı')+')':'')+' · '+LL('Finish the country (move on again) to win.','Ülkeyi bitirince (tekrar yurt dışına çıkınca) kazanılır.'):LL('Play normally, or pick a rule for a permanent reward.','Normal oyna ya da kalıcı ödül için bir kural seç.')}</p>`+(S.ch?`<p class="note" style="text-align:left">${LL('Active here: ','Bu ülkede aktif: ')}<b>${LL(CHL[S.ch].n[0],CHL[S.ch].n[1])}</b></p>`:'');}
+$('abCh').addEventListener('click',e=>{const x=e.target.closest('[data-ch]');if(!x)return;S.chNext=x.dataset.ch||null;sfx('pop');chSig='';chUI();save();});
+Object.assign(TRD,{'Dealer network':'Bayi ağı'});
+/* ---------- Tur E: seasons, events, final megaproject ---------- */
+function season(d){d=d||new Date();const m=d.getMonth();return m===11||m<=1?'win':m<=4?'spr':m<=7?'sum':'aut';}
+const SEAS={win:['Winter','Kış','❄'],spr:['Spring','İlkbahar','🌸'],sum:['Summer','Yaz','☀️'],aut:['Autumn','Sonbahar','🍂']};
+const BAYRAM=[['R',2026,2,20,22],['K',2026,4,27,30],['R',2027,2,9,11],['K',2027,4,16,19]];
+function evNow(d){d=d||new Date();const y=d.getFullYear(),m=d.getMonth(),dd=d.getDate();
+  if((m===8&&dd>=25)||(m===9&&dd<=1))return {k:'fsw',id:'fsw'+y};
+  if((m===11&&dd>=20)||(m===0&&dd<=5))return {k:'ny',id:'ny'+(m===0?y-1:y)};
+  for(const b of BAYRAM)if(y===b[1]&&m===b[2]&&dd>=b[3]&&dd<=b[4])return {k:b[0]==='R'?'ram':'kur',id:b[0]+y};
+  return null;}
+function ttW(x){let w=1;const s=season();if(s==='win'&&x==='muni')w*=2;if(s==='sum'){if(x==='dc')w*=2;if(x==='muni')w*=1.5;}if(s==='spr'&&x==='hotel')w*=1.5;if(s==='aut'&&(x==='sky'||x==='mall'))w*=1.3;
+  const e=evNow();if(e&&e.k==='fsw'&&['hotel','hosp','air','sky','mall','ref'].includes(x))w*=2;return w;}
+function wPick(ks){const ws=ks.map(ttW),t=ws.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<ks.length;i++){r-=ws[i];if(r<=0)return ks[i];}return ks[ks.length-1];}
+const EVN={fsw:['Fire Safety Week','Yangından Korunma Haftası','🔥'],ny:['New Year','Yılbaşı','🎄'],ram:['Ramadan Feast','Ramazan Bayramı','🌙'],kur:['Feast of Sacrifice','Kurban Bayramı','🌙']};
+let seaSig='',evT=5;
+function seasUI(){const z=$('seas'),tg=$('evTag');if(!z||!tg)return;const s=season(),e=evNow(),sig=s+'|'+(e?e.k:'')+'|'+LANG;if(sig===seaSig)return;seaSig=sig;
+  let h='';const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  if(s==='win'||(e&&e.k==='ny'))h+=R(18,i=>`<i class="sn" style="left:${(i*37)%100}%;animation-duration:${5+i%5}s;animation-delay:-${(i*1.3)%7}s"></i>`);
+  else if(s==='aut')h+=R(9,i=>`<i class="lf" style="left:${(i*41)%100}%;animation-duration:${7+i%4}s;animation-delay:-${(i*1.7)%8}s">🍂</i>`);
+  else if(s==='spr')h+=R(12,i=>`<i class="pt" style="left:${(i*29)%100}%;animation-duration:${6+i%4}s;animation-delay:-${(i*1.1)%7}s"></i>`);
+  if(e&&e.k==='ny')h+=`<div class="xl">${R(16,i=>`<i style="left:${3+i*6.2}%;background:${['#e0342b','#ffc23d','#2f9e5b','#2b6cb0'][i%4]};animation-delay:-${i%4*.3}s"></i>`)}</div>`;
+  z.innerHTML=h;const ev=e?EVN[e.k]:null,sl=SEAS[s];tg.textContent=ev?ev[2]+' '+LL(ev[0],ev[1]):sl[2]+' '+LL(sl[0],sl[1]);tg.classList.toggle('ev',!!ev);}
+function evTick(dt){evT-=dt;if(evT>0)return;evT=30;seasUI();if(!has('staff')||!freeScene())return;
+  const s=season();if(!S.seaSeen||S.seaSeen!==s){const first=!S.seaSeen;S.seaSeen=s;if(!first){const T={win:['Winter is here: more municipal water tenders.','Kış geldi: belediye su ihaleleri arttı.'],spr:['Spring: hotels are getting ready for the season.','İlkbahar: oteller sezona hazırlanıyor.'],sum:['Summer heat: data centers need cooling, towns need water.','Yaz sıcağı: veri merkezleri soğutma, kasabalar su istiyor.'],aut:['Autumn: construction season for towers and malls.','Sonbahar: kule ve AVM inşaat sezonu.']}[s];toast(SEAS[s][2]+' '+LL(T[0],T[1]));}}
+  const e=evNow();if(!e)return;if(!S.evSeen)S.evSeen=[];if(S.evSeen.includes(e.id))return;S.evSeen.push(e.id);
+  if(e.k==='fsw'){modal(LL('Fire Safety Week!','Yangından Korunma Haftası!'),'',LL("Let's go",'Başlayalım'),'<div class="rl"><div>'+LL('Until 1 October fire pump tenders come twice as often.','1 Ekim\'e kadar yangın pompası ihaleleri iki kat sık geliyor.')+'</div><div>'+LL('Deliver a fire tender this week for a special badge.','Bu hafta bir yangın ihalesi teslim et, özel rozet kazan.')+'</div><div>'+LL('Mr. Erol: "Our favourite week of the year. Red pumps, red tie, red everything."','Erol Bey: "Yılın en sevdiğimiz haftası. Kırmızı pompa, kırmızı kravat, kırmızı her şey."')+'</div></div>');}
+  else{const g=Math.max(2000,income()*(e.k==='ny'?600:400));gain(g);if(has('mor'))S.mor=100;morUI&&morUI();
+    const L=e.k==='ny'?['Happy New Year, everyone! A New Year bonus from the company. Erol, the tree lights are on a timer, please leave them alone.','Mutlu yıllar herkese! Şirketten yılbaşı ikramiyesi. Erol, ağacın ışıkları zamanlı, lütfen ellemeyin.']:['Happy holidays, everyone! A holiday bonus for the whole team. Enjoy it with your families.','İyi bayramlar herkese! Bütün ekibe bayram ikramiyesi. Ailelerinizle güzel geçsin.'];
+    modal(LL(EVN[e.k][0],EVN[e.k][1])+' '+EVN[e.k][2],'',LL('Thank you','Teşekkürler'),'<div class="rl"><div>'+GN()+': "'+LL(L[0],L[1])+'"</div><div><b>+'+fmtM(g)+'</b>'+(has('mor')?' · '+LL('morale 100%','moral %100'):'')+'</div></div>','g');sfx('fanfare');}
+  save();}
+/* final megaproject */
+const MEGA=[['Land and foundations','Arsa ve temel',5e14,600],['Pump hall','Pompa dairesi',2e15,900],['Twelve giant fire pumps','On iki dev yangın pompası',8e15,1200],['World-record flow test','Dünya rekoru debi testi',2e16,1500],['Grand opening','Büyük açılış',5e16,900]];
+const megaOn=()=>(S.cnMax||S.cn||0)>=2&&stageIdx()>=3;
+let megaSig='';
+function megaUI(){const b=$('megaBox');if(!b)return;const n=S.mega||0;if(!megaOn()&&n<5){b.style.display='none';return;}b.style.display='';const c=S.megaCur,left=c?(c.end-Date.now())/1000:0;
+  const sig=[n,!!c,Math.ceil(left/5),LANG,S.money>=(MEGA[n]||[0,0,0])[2]].join('|');if(sig===megaSig)return;megaSig=sig;
+  if(n>=5){b.innerHTML=`<div class="bh"><b>🏆 ${LL("World's largest fire pump station",'Dünyanın en büyük yangın pompa istasyonu')}</b></div><p class="note" style="text-align:left">${LL('Completed. Pumpz is in the history books. The game goes on.','Tamamlandı. Pumpz tarih kitaplarında. Oyun devam ediyor.')}</p><button class="ghost" data-mega="end">${LL('Watch the finale again','Finali tekrar izle')}</button>`;return;}
+  const dots=MEGA.map((_,j)=>`<i class="${j<n?'on':''}"></i>`).join('');
+  b.innerHTML=`<div class="bh"><b>🏗️ ${LL('Megaproject','Megaproje')}</b><span class="sm">${n}/5</span></div><p class="note" style="text-align:left">${LL("World's largest fire pump station. Five phases, a finale at the end.",'Dünyanın en büyük yangın pompa istasyonu. Beş aşama, sonunda büyük final.')}</p><div class="rdd">${dots}</div>
+   <p style="margin:4px 0"><b>${LL('Phase ','Aşama ')}${n+1}: ${LL(MEGA[n][0],MEGA[n][1])}</b> · ${mmS(MEGA[n][3])}</p>`+(c?`<div class="prog"><i style="width:${Math.min(100,(1-left/MEGA[n][3])*100)}%"></i></div><p class="note" style="text-align:left">${LL('Under construction · ','İnşaat sürüyor · ')}${mmss(left)}</p>`:`<button data-mega="go" ${S.money<MEGA[n][2]?'disabled':''}>${LL('Start','Başlat')} · ${fmtM(MEGA[n][2])}</button>`);}
+$('megaBox').addEventListener('click',e=>{const x=e.target.closest('[data-mega]');if(!x||x.disabled)return;if(x.dataset.mega==='end'){megaFinale(true);return;}const n=S.mega||0;if(n>=5||S.megaCur||S.money<MEGA[n][2])return;
+  const go=()=>{if(S.money<MEGA[n][2])return;S.money-=MEGA[n][2];S.megaCur={j:n,end:Date.now()+MEGA[n][3]*1000};sfx('build',30);megaSig='';megaUI();updateUI();save();};
+  if(n===0)gApprove(LL('Megaproject','Megaproje'),LL("The world's largest fire pump station. Erol has wanted this since our first pump. Approved.",'Dünyanın en büyük yangın pompa istasyonu. Erol bunu ilk pompamızdan beri istiyor. Onaylıyorum.'),go);else go();});
+function megaTick(){const c=S.megaCur;if(!c||Date.now()<c.end)return;S.mega=Math.max(S.mega||0,c.j+1);S.megaCur=null;megaSig='';sfx('badge',[20,40,20]);
+  const L=[['Rıza: "The foundations are so deep we found my lost wrench."','Rıza: "Temel o kadar derin ki kayıp anahtarımı bulduk."'],['Selin: "The pump hall is ready. It echoes. Mr. Erol is testing the echo."','Selin: "Pompa dairesi hazır. Yankı yapıyor. Erol Bey yankıyı test ediyor."'],['Kaan: "Twelve giant pumps installed. I named them. Mr. Erol renamed them all Erol."','Kaan: "On iki dev pompa yerinde. İsim verdim. Erol Bey hepsinin adını Erol yaptı."'],['Selin: "World record flow! The test bench needed a test bench."','Selin: "Dünya rekoru debi! Test standına test standı lazım oldu."']];
+  if(S.mega>=5){albMs('mega');megaFinale(false);}else modal(LL('Megaproject phase done','Megaproje aşaması tamam'),'',LL('Onward','Devam'),'<div class="rl"><div><b>'+LL(MEGA[c.j][0],MEGA[c.j][1])+' ✓</b></div><div>'+LL(L[c.j][0],L[c.j][1])+'</div></div>');save();}
+function megaFinale(replay){const i=STORY.length-1;if(!replay&&!S.story.includes(i))S.story.push(i);playStory(i);sfx('fanfare');}
+Object.assign(TRD,{'The Grand Opening':'Büyük Açılış',"Ladies and gentlemen, welcome to the world's largest fire pump station!":'Hanımefendiler, beyefendiler, dünyanın en büyük yangın pompa istasyonuna hoş geldiniz!',"Twelve giant pumps, one world record, and not a single napkin contract.":'On iki dev pompa, bir dünya rekoru ve tek bir peçete sözleşmesi bile yok.',"I remember when we had two machines and one was the coffee maker.":'İki makinemiz vardı, biri çay makinesiydi, hatırlıyorum.',"Flow, pressure, certificates: all perfect. I checked twice.":'Debi, basınç, sertifikalar: hepsi kusursuz. İki kez kontrol ettim.',"Every signature is legal. Even Mr. Erol's.":"Bütün imzalar yasal. Erol Bey'inki bile.","Ms. Gülgün... my love... we really built this, didn't we?":'Gülgün Hanım... hayatım... bunu gerçekten biz kurduk, değil mi?',"We did, Erol. Together. From one pump a week to this.":'Kurduk Erol. Birlikte. Haftada bir pompadan buraya.',"The end? No! Keep growing. But first, cake. Begüm, is cake legal?":'Son mu? Hayır! Büyümeye devam. Ama önce pasta. Begüm, pasta yasal mı?',"Megaproject":'Megaproje'});
+MSI.mega='🏆';
 let bSig='',detOpen=false;const oOpen={};
 const kv=(l,v,c)=>`<div><small>${l}</small><b${c?` class="${c}"`:''}>${v}</b></div>`;
 function comps(){return `<div class="steps"><span>⚙</span><span>Electric main pump: <b>our production</b></span><span>⛽</span><span>Diesel backup pump: <b>external supply</b></span><span>◎</span><span>Jockey pump: <b>from stock</b></span></div>`;}
@@ -1542,7 +1810,7 @@ function renderBoard(){const o=S.order,h=[];
       <p class="note" style="text-align:left">Standard pump sales pause while an order runs. Upgrades shorten the remaining time.</p></div>`);}
   const lawN=lawOn()?'<p class="note law">'+LL('Begüm back in <span class="lawc"></span> · this offer stays on the board','Begüm <span class="lawc"></span> sonra döner · Bu teklif panoda kalacak')+'</p>':'';
   S.offers.forEach(f=>{
-    if(f.kind==='hotel'){const X=isH(f)?null:TTX(f.tt);const pl=['A','B'].map(k=>{const t=tPlan(f,k);return `<div class="strat"><b>${X?(k==='A'?LL('Buy from stock, short deadline','Stoktan al, kısa termin'):LL('Wait for '+X.extW,cap(X.extW)+' beklenir')):k==='A'?'Ready set, short deadline':'Wait for diesel supply'}</b><p>${X?(k==='A'?LL('Buy stocked '+X.extW+'. Fast, lower profit.','Stoktaki '+X.extW+' alınır. Hızlı, kâr düşük.'):LL(cap(X.extW)+' arrive in '+secs(t.wait)+'. Slower, higher profit.',cap(X.extW)+' '+Math.round(t.wait)+' sn içinde gelir. Yavaş, kâr yüksek.')):k==='A'?'Buy a stocked diesel unit. Fast, lower profit.':'Diesel engine arrives in '+secs(t.wait)+'. Slower, higher profit.'}</p>
+    if(f.kind==='hotel'){const X=isH(f)?null:TTX(f.tt);const pl=(chOn('nodsl')?['B']:['A','B']).map(k=>{const t=tPlan(f,k);return `<div class="strat"><b>${X?(k==='A'?LL('Buy from stock, short deadline','Stoktan al, kısa termin'):LL('Wait for '+X.extW,cap(X.extW)+' beklenir')):k==='A'?'Ready set, short deadline':'Wait for diesel supply'}</b><p>${X?(k==='A'?LL('Buy stocked '+X.extW+'. Fast, lower profit.','Stoktaki '+X.extW+' alınır. Hızlı, kâr düşük.'):LL(cap(X.extW)+' arrive in '+secs(t.wait)+'. Slower, higher profit.',cap(X.extW)+' '+Math.round(t.wait)+' sn içinde gelir. Yavaş, kâr yüksek.')):k==='A'?'Buy a stocked diesel unit. Fast, lower profit.':'Diesel engine arrives in '+secs(t.wait)+'. Slower, higher profit.'}</p>
         <div class="kv">${kv('Net profit',fmtM(t.net),'pos')}${kv('Deadline',secs(t.d))}${kv('Finish (no taps)',secs(t.est),t.est<=t.d?'pos':'neg')}</div>
         <button data-tnd="${f.id}:${k}" ${o||S.money<t.cost?'disabled':''}>${o?'Finish your current order first':S.money<t.cost?'Need '+fmtM(t.cost)+' for materials':'Choose this plan'}</button></div>`}).join('');
       const cps=X?`<div class="steps">${X.comps.map(c=>`<span>${c[0]}</span><span>${c[1]}: <b>${c[2]}</b></span>`).join('')}</div>`:comps();
@@ -1616,6 +1884,7 @@ const STORY=[
  {t:'Ringing the Bell',c:()=>S.ipo>=1,l:[[N,"I rang the stock exchange bell! Then I rang it again. They asked me to stop."],[N,"We are a public company now. Every decision is watched. So I will make fewer decisions."],[7,"That is... actually wise, Mr. Erol."]]},
  {t:"The World's Best Boss?",c:()=>stageIdx()>=4,l:[[N,"Pumps on five continents. And maybe, just maybe, a statue of me."],[7,"No statues without a permit, Mr. Erol."],[6,"I already 3D-printed one. Small, though."],[N,"The real treasure was the team we built along the way. And the money. Mostly the team!"],[N,"The end? No! Keep growing. I'll be in my office. Napping. Strategically."]]},
  {t:'The Real Boss',c:()=>S.gq1,l:[[N,"Team, a small announcement. I am the general manager."],[GU,"And I am the owner. Good morning, everyone."],[N,"...Good morning, Ms. Gülgün. My love. Ms. Gülgün."],[0,"Ms. Gülgün is the boss? Since when?"],[GU,"Since day one, Rıza. Erol just has the bigger office."]]}];
+STORY.push({t:'The Grand Opening',c:()=>false,l:[[N,"Ladies and gentlemen, welcome to the world's largest fire pump station!"],[GU,"Twelve giant pumps, one world record, and not a single napkin contract."],[0,"I remember when we had two machines and one was the coffee maker."],[1,"Flow, pressure, certificates: all perfect. I checked twice."],[7,"Every signature is legal. Even Mr. Erol's."],[N,"Ms. Gülgün... my love... we really built this, didn't we?"],[GU,"We did, Erol. Together. From one pump a week to this."],[N,"The end? No! Keep growing. But first, cake. Begüm, is cake legal?"],[7,"Yes, Mr. Erol."]]});
 let stOn=null;
 function avatar(w){return w===GU?gSvg(64,104):w===N?`<svg viewBox="-50 -158 100 163">${erol()}</svg>`:face(EMPS[w].f,64);}
 function showLine(){const c=STORY[stOn.i],ln=c.l[stOn.j];$('sCh').textContent='Chapter '+(stOn.i+1);$('sT').textContent=c.t;
