@@ -833,10 +833,10 @@ let selinWait=0,sbT=0,tPass=false,erX='',erT=0;
 function setExpr(x,ms){erX=x;const n=$('nec');if(n){n.classList.remove('xh','xs');if(x)n.classList.add(x);}clearTimeout(erT);if(x&&ms)erT=setTimeout(()=>setExpr('',0),ms);}
 /* character portraits (img/*.webp); fall back to the SVG face if an image fails to load */
 function por(w,h,sz){return '<img class="por" src="img/'+w+(h?'_h':'')+'.webp" width="'+sz+'" height="'+sz+'" alt="" data-w="'+w+'">';}
-function porFb(el){el.querySelectorAll('img.por').forEach(i=>i.addEventListener('error',()=>{const sz=+i.width||64;i.outerHTML=face(EMPS[i.dataset.w==='riza'?0:1].f,Math.round(sz*.75));},{once:true}));}
+function porFb(el){el.querySelectorAll('img.por').forEach(i=>i.addEventListener('error',()=>{const sz=+i.width||64;i.outerHTML=face(EMPS[{riza:0,selin:1,begum:7}[i.dataset.w]].f,Math.round(sz*.75));},{once:true}));}
 function porSet(id,w,h,sz,extra){const el=$(id),k=w+(h?1:0);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=por(w,h,sz)+(extra||'');porFb(el);}
-function porSay(t){const m=/^(Selin|Rıza):/.exec(t||''),b=$('bpor');if(!m){b.innerHTML='';b.style.display='none';return;}
-  const w=m[1]==='Selin'?'selin':'riza',h=/!|Aynen|Exactly|Tamamdır|All good/.test(t);b.innerHTML=por(w,h,64);porFb(b);b.style.display='';}
+function porSay(t){const m=/^(?:(Selin|Rıza):|(Begüm):|(?:Avukatımız )?Loveyar (Begüm))/.exec(t||''),b=$('bpor');if(!m){b.innerHTML='';b.style.display='none';return;}
+  const w=m[2]||m[3]?'begum':m[1]==='Selin'?'selin':'riza',h=/!|Aynen|Exactly|Tamamdır|All good/.test(t);b.innerHTML=por(w,h,64);porFb(b);b.style.display='';}
 function selinShow(line,ms,h){porSet('sfig','selin',h,64);
   $('sbub').textContent=line||'';$('selin').classList.add('on');clearTimeout(sbT);if(ms)sbT=setTimeout(()=>{$('sbub').textContent='';},ms);}
 function selinChat(){S.selinT=0;$('selin').classList.remove('on');$('sbub').textContent='';
