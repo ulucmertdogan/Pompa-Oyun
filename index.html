@@ -61,7 +61,7 @@ h1{font-size:clamp(22px,6.5vw,30px);line-height:1;margin:0;color:var(--red);font
 .bubble::after{content:"";position:absolute;right:-9px;bottom:16px;border:9px solid transparent;border-left-color:#fff;border-right:0}
 .bubble.on{display:block;animation:pop .25s ease-out}
 .bubble.ch{left:3%;right:3%;top:4%;max-width:none;max-height:92%;overflow:auto;font-size:13px;line-height:1.35;padding:9px 11px}.bubble.ch::after{display:none}.bubble.ch .bch button{min-height:34px;font-size:13px;padding:0 12px}
-.bch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#bpor{float:left;margin:-2px 8px 2px -2px;width:64px;height:64px}#bpor img,#bpor svg{display:block}.por{display:block;object-fit:contain;filter:drop-shadow(0 2px 0 #0002)}.bch button{margin-top:0}.bch button.ghost{background:#efe6dc;color:#3a2a20;box-shadow:0 3px 0 #d8c9b8}#btxt{white-space:pre-line}
+.bch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bch button{margin-top:0}.bch button.ghost{background:#efe6dc;color:#3a2a20;box-shadow:0 3px 0 #d8c9b8}#btxt{white-space:pre-line}
 .skyb.hid{opacity:0}.skyb.rise{animation:skyR 2.2s ease-out both}@keyframes skyR{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
 .beacon{animation:bcn 1.8s ease-in-out infinite}@keyframes bcn{50%{opacity:.35}}
 .upfx rect{animation:upF .7s ease-out forwards}@keyframes upF{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
@@ -259,7 +259,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 .evTag{position:absolute;right:10px;top:10px;z-index:3;pointer-events:none;background:#ffffffd9;color:#3a2a20;font:800 11px Nunito,sans-serif;padding:3px 9px;border-radius:99px;box-shadow:0 2px 0 #0002}.evTag:empty{display:none}.evTag.ev{background:#e0342b;color:#fff}
 .mega{border:2px solid #d4a017}
 @media(prefers-reduced-motion:reduce){.seas{display:none}}
-.subt{display:flex;gap:6px;background:var(--line);border-radius:12px;padding:4px}.subt button{flex:1 1 0;position:relative;min-height:36px;font-size:13px;padding:0 6px;background:transparent;color:var(--mute);box-shadow:none}.subt button.on{background:var(--card);color:var(--ink)}.subt button i{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.pl{font-size:13px;line-height:1.5}.subt{display:flex;gap:6px;background:var(--line);border-radius:12px;padding:4px}.subt button{flex:1 1 0;position:relative;min-height:36px;font-size:13px;padding:0 6px;background:transparent;color:var(--mute);box-shadow:none}.subt button.on{background:var(--card);color:var(--ink)}.subt button i{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 @media(max-width:899px){body:not([data-sec="i"]) #news{display:none!important}}@media(min-width:900px){body:not(.tabI) #news{display:none!important}}
 </style>
 </head>
@@ -277,7 +277,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
   <div class="scene" id="scene" aria-label="Tap the factory to build pumps">
     <svg viewBox="0 0 360 215" id="bg" aria-hidden="true"></svg><svg viewBox="0 0 360 215" id="svg"></svg>
     <div class="boostTag" id="boostTag"></div><button class="camB" id="camB" aria-label="Camera">⤢ All</button>
-    <div class="bubble" id="bubble"><div id="bpor" style="display:none"></div><div id="btxt"></div><button id="bbtn">OK</button><button id="bbtn2" class="ghost" style="display:none"></button><div class="bch" id="bch" style="display:none"></div></div>
+    <div class="bubble" id="bubble"><div id="btxt"></div><button id="bbtn">OK</button><button id="bbtn2" class="ghost" style="display:none"></button><div class="bch" id="bch" style="display:none"></div></div>
     <button class="selin" id="selin" aria-label="Selin"><div class="rbub" id="sbub"></div><div id="sfig"></div></button>
     <div class="tip" id="tip"></div>
     <div class="riza" id="riza"><div class="rbub" id="rbub"></div><div id="rfig"></div></div>
@@ -349,7 +349,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 </div></div>
 
 <script>
-const VER='2026.11.30-13';
+const VER='2026.12.01-1';
 {
 const $=id=>document.getElementById(id);
 let LANG='en';try{LANG=localStorage.getItem('pompaLang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');}catch(e){}
@@ -793,10 +793,10 @@ function jump(){const g=$('nec');if(!g)return;g.classList.remove('jump');void g.
 let bubbleFn=null,bubbleTimer=0;
 let bubbleFn2=null,bchoice=false,bchK='';
 function closeB(){if(erX==='xs')setExpr('',0);$('bubble').classList.remove('on','ch');bchK='';$('bch').style.display='none';$('bch').innerHTML='';$('bbtn').style.display='';bchoice=false;bubbleFn=null;bubbleFn2=null;}
-function sayC(t,opts){$('btxt').textContent=t;porSay(t);$('bbtn').style.display='none';$('bbtn2').style.display='none';const c=$('bch');c.innerHTML='';
+function sayC(t,opts){$('btxt').textContent=t;$('bbtn').style.display='none';$('bbtn2').style.display='none';const c=$('bch');c.innerHTML='';
   opts.forEach(([l,fn,gh])=>{const b=document.createElement('button');b.textContent=l;if(gh)b.className='ghost';b.addEventListener('click',e=>{e.stopPropagation();closeB();sfx(gh?'tap':'buy');const r=fn&&fn();if(r)floatText(r,60,40);renderList();bSig='';updBoard();save();});c.appendChild(b);});
   c.style.display='';bubbleFn=null;bubbleFn2=null;bubbleTimer=25;bchoice=true;$('bubble').classList.add('on','ch');jump();}
-function say(t,b,fn,b2,fn2){$('bubble').classList.remove('ch');bchK='';$('bch').style.display='none';$('bch').innerHTML='';$('bbtn').style.display='';bchoice=false;$('btxt').textContent=t;porSay(t);$('bbtn').textContent=b;bubbleFn=fn;bubbleFn2=fn2||null;$('bbtn2').style.display=b2?'':'none';$('bbtn2').textContent=b2||'';bubbleTimer=fn2?20:fn?14:6;$('bubble').classList.add('on');jump();}
+function say(t,b,fn,b2,fn2){$('bubble').classList.remove('ch');bchK='';$('bch').style.display='none';$('bch').innerHTML='';$('bbtn').style.display='';bchoice=false;$('btxt').textContent=t;$('bbtn').textContent=b;bubbleFn=fn;bubbleFn2=fn2||null;$('bbtn2').style.display=b2?'':'none';$('bbtn2').textContent=b2||'';bubbleTimer=fn2?20:fn?14:6;$('bubble').classList.add('on');jump();}
 $('bubble').addEventListener('click',e=>e.stopPropagation());
 $('bbtn').addEventListener('click',e=>{e.stopPropagation();const fn=bubbleFn;bubbleFn=null;$('bubble').classList.remove('on');
   if(fn){sfx('buy');const r=fn();if(r)floatText(r,60,40);renderList();save();}bubbleFn2=null;});
@@ -831,13 +831,7 @@ $('scene').addEventListener('wheel',e=>{if(camAll||!camZoomable())return;const d
 /* ---------- Selin ---------- */
 let selinWait=0,sbT=0,tPass=false,erX='',erT=0;
 function setExpr(x,ms){erX=x;const n=$('nec');if(n){n.classList.remove('xh','xs');if(x)n.classList.add(x);}clearTimeout(erT);if(x&&ms)erT=setTimeout(()=>setExpr('',0),ms);}
-/* character portraits (img/*.webp); fall back to the SVG face if an image fails to load */
-function por(w,h,sz){return '<img class="por" src="img/'+w+(h?'_h':'')+'.webp" width="'+sz+'" height="'+sz+'" alt="" data-w="'+w+'">';}
-function porFb(el){el.querySelectorAll('img.por').forEach(i=>i.addEventListener('error',()=>{const sz=+i.width||64;i.outerHTML=face(EMPS[{riza:0,selin:1,begum:7}[i.dataset.w]].f,Math.round(sz*.75));},{once:true}));}
-function porSet(id,w,h,sz,extra){const el=$(id),k=w+(h?1:0);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=por(w,h,sz)+(extra||'');porFb(el);}
-function porSay(t){const m=/^(?:(Selin|Rıza):|(Begüm):|(?:Avukatımız )?Loveyar (Begüm))/.exec(t||''),b=$('bpor');if(!m){b.innerHTML='';b.style.display='none';return;}
-  const w=m[2]||m[3]?'begum':m[1]==='Selin'?'selin':'riza',h=/!|Aynen|Exactly|Tamamdır|All good/.test(t);b.innerHTML=por(w,h,64);porFb(b);b.style.display='';}
-function selinShow(line,ms,h){porSet('sfig','selin',h,64);
+function selinShow(line,ms){if(!$('sfig').innerHTML)$('sfig').innerHTML=face(EMPS[1].f,46)+'<svg viewBox="0 0 22 28" width="20" height="26" style="margin-left:-8px"><rect x="2" y="3" width="18" height="24" rx="2" fill="#c98d4a"/><rect x="5" y="7" width="12" height="17" fill="#fff"/><rect x="8" y="1" width="6" height="4" rx="1" fill="#777"/><path d="M7 11 h8 M7 15 h8 M7 19 h5" stroke="#9aa3a0" stroke-width="1.2"/></svg>';
   $('sbub').textContent=line||'';$('selin').classList.add('on');clearTimeout(sbT);if(ms)sbT=setTimeout(()=>{$('sbub').textContent='';},ms);}
 function selinChat(){S.selinT=0;$('selin').classList.remove('on');$('sbub').textContent='';
   const A=(t)=>()=>{say(t,LL('Got it','Anladım'),null);return null;};
@@ -888,9 +882,9 @@ function rizaMaint(o){const r=rate();if(r<=.001)return;const rem=o.need-o.done,p
   sayC(LL('Rıza: "There is a faint cavitation sound on the assembly line, boss. A quick service and the line opens up."\nPay '+fmtM(cost)+' · estimated delivery '+mmss(e1)+' → '+mmss(e2),'Rıza: "Montaj hattında hafif kavitasyon sesi var usta. Kısa bir bakım yaparsak bant açılır."\n'+fmtM(cost)+' öde · tahmini teslimat '+mmss(e1)+' → '+mmss(e2)),
     (bchK='m',0)||[[LL('Service it','Bakım yap'),()=>{if(S.order!==o||S.money<cost)return null;S.money-=cost;o.done+=(o.need-o.done)*.25;sfx('build');return LL('Serviced','Bakım yapıldı');}],[LL('Pass','Pas'),null,true]]);}
 let cof=null,rzT=0;
-function rizaShow(line,ms,h){const z=$('riza');porSet('rfig','riza',h,64,'<svg viewBox="0 0 60 16" width="58" height="16" style="margin-top:-4px"><rect x="2" y="9" width="56" height="4" rx="2" fill="#9aa3a0"/><path d="M12 9 h9 v-6 h-9z M27 9 h9 v-6 h-9z M42 9 h9 v-6 h-9z" fill="#fff" stroke="#7b4a2b" stroke-width="1"/></svg>');
+function rizaShow(line,ms){const z=$('riza');if(!$('rfig').innerHTML)$('rfig').innerHTML=face(EMPS[0].f,46)+'<svg viewBox="0 0 60 16" width="58" height="16" style="margin-top:-4px"><rect x="2" y="9" width="56" height="4" rx="2" fill="#9aa3a0"/><path d="M12 9 h9 v-6 h-9z M27 9 h9 v-6 h-9z M42 9 h9 v-6 h-9z" fill="#fff" stroke="#7b4a2b" stroke-width="1"/></svg>';
   $('rbub').textContent=line||'';z.classList.add('on');clearTimeout(rzT);if(ms)rzT=setTimeout(()=>{z.classList.remove('on');$('rbub').textContent='';},ms);}
-function coffeeStart(fromCup){if(cof||!S.emp[0])return false;cof={n:0,t:20};rizaShow(LL('Coffee break, boss! I will help with a few.','Kahve molası usta! Birkaç tanesine ben de el atayım.'),0,1);if(!fromCup)sfx('pop');return true;}
+function coffeeStart(fromCup){if(cof||!S.emp[0])return false;cof={n:0,t:20};rizaShow(LL('Coffee break, boss! I will help with a few.','Kahve molası usta! Birkaç tanesine ben de el atayım.'));if(!fromCup)sfx('pop');return true;}
 function cofTap(xp,yp){cof.n++;cof.t=Math.max(cof.t,8);produce(tapPow(),true);setTimeout(()=>floatText('+Rıza',Math.min(80,xp+8),yp+6),120);const z=$('riza');z.classList.remove('bob');void z.offsetWidth;z.classList.add('bob');
   if(cof.n>=3){cof=null;rizaShow(LL('Boss, the coffee is getting cold.','Usta, kahve soğuyor.'),2600);}}
 const TTN={hotel:['hotel','otel'],muni:['water network','su şebekesi'],hosp:['hospital','hastane'],dc:['data center','veri merkezi'],air:['airport','havalimanı']};
@@ -986,7 +980,7 @@ function maxN(i){const b=S.money-matReserve(),c1=cost(i,1);if(b<c1)return 0;retu
 function nOf(i){return mult==='max'?Math.max(1,maxN(i)):mult;}
 function buyLab(i){if(mult!=='max')return fmtM(cost(i,mult));const n=maxN(i);return n<1?fmtM(cost(i,1)):'×'+n+' · '+fmtM(cost(i,n));}
 function resUI(){const e=$('resN');if(!e)return;const on=mult==='max'&&tab==='d'&&dSub==='dep';e.style.display=on?'':'none';if(!on)return;const r=matReserve(),t=r>0?LL('Max keeps '+fmtM(r)+' aside for order materials','En fazla: sipariş malzemesi için '+fmtM(r)+' ayrıldı'):LL('Max spends what you have, nothing is needed for orders right now','En fazla: şu an siparişe para gerekmiyor, hepsi kullanılır');if(e.textContent!==t)e.textContent=t;}
-function renderList(){document.body.classList.toggle('tabI',tab==='i');{const sb=$('subBar');if(sb){const h=tab==='d'?subBar('d'):tab==='e'?subBar('e'):'';if(sb.innerHTML!==h)sb.innerHTML=h;}}
+function renderList(){document.body.classList.toggle('tabI',tab==='i');{const sb=$('subBar');if(sb){const h=tab==='d'?subBar('d'):tab==='e'?subBar('e'):tab==='i'?subBar('i'):'';if(sb.innerHTML!==h)sb.innerHTML=h;}}
   if(tab==='d'){const bi=balInfo();$('list').innerHTML=(dSub!=='dep'?(dSub==='camp'?campHtml():rdHtml()+certHtml()):balHtml(bi)+DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
     const lock=i>0&&S.lv[i-1]===0&&l===0;
     return `<div class="item${lock?' locked':''}" data-di="${i}"><div class="badge" style="background:${d.col}">${l}</div>
@@ -1124,17 +1118,19 @@ function renderMarket(){mkInit();const st=stageIdx(),listed=S.ipo>0;
   if(!listed)h+=`<p>Not listed yet. Go public to sell 25% of the company for cash. Nothing resets. Shareholders then get part of your profits.</p><button data-ipo="1" ${st>=2?'':'disabled'}>${st>=2?'Go public (+'+fmtM(stakeVal()*25)+')':'Reach Regional Plant first'}</button>`;
   else h+=`<div class="fin"><span>Your stake</span><span id="mOwn"></span><span>Price of 1%</span><span id="mStake"></span><span>Market mood</span><span id="mSent"></span></div>
     <div class="bt" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button data-own="-5" id="bSell">Sell 5%</button><button data-own="5" id="bBuy">Buy back 5%</button></div><p>You keep control above 51%. Buy back when the mood is low, sell when it is high.</p>`;
-  h+=`</div><div class="ipo"><h3 style="margin:0;font-size:17px">Finances</h3><div class="fin" id="fin"></div></div><h3 class="sec">Stock market <small>fictional companies</small></h3>`;
+  h+=`</div><div class="ipo"><h3 style="margin:0;font-size:17px">Finances</h3><div class="fin" id="fin"></div></div>`;
+  subFix();if(iSub==='riv'){h=rivHtml();$('list').innerHTML=h;rivUI();return;}
+  if(iSub==='stk'){h=`<p class="note" style="text-align:left;margin:2px 4px 8px">${LL('Buy when the price is low, sell when it is high. Dividend stocks also pay you every minute.','Fiyat düşükken al, yükselince sat. Temettülü hisseler ayrıca her dakika para öder.')}</p>`;
   h+=mkList().map(k=>`<div class="stk"><div><h3>${stkN(k)}</h3><span class="tk">${k.t}</span> <span class="px" id="p_${k.t}"></span><div class="sct">${LL(k.sec[0],k.sec[1])}${k.dy?' · <b>'+LL('Dividend '+(k.dy*100).toFixed(2)+'%/min','Temettü %'+(k.dy*100).toFixed(2).replace('.',',')+'/dk')+'</b>':''}</div></div><div id="s_${k.t}"></div><div class="hl" id="h_${k.t}"></div>
-    <div class="bt"><button data-sb="${k.t}:.1">Buy 10%</button><button data-sb="${k.t}:.5">Buy 50%</button><button data-ss="${k.t}">Sell all</button></div></div>`).join('');
-  h+=rivHtml();$('list').innerHTML=h;mkUI();rivUI();}
-function mkUI(){if(!$('fin'))return;const pct=x=>Math.round(x*100)+'%';
-  $('fin').innerHTML=`<span>Sales</span><span>${fmtM(income())}/s</span><span>Upkeep${(S.costMul||1)!==1?' ('+(S.costMul>1?'+':'−')+Math.round(Math.abs(S.costMul-1)*100)+'%)':''}</span><span class="neg">${fmtM(-upkeep())}/s</span><span>Salaries</span><span class="neg">${fmtM(-salaries())}/s</span>`+
+    <div class="bt"><button data-sb="${k.t}:.1">Buy 10%</button><button data-sb="${k.t}:.5">Buy 50%</button><button data-ss="${k.t}">Sell all</button></div></div>`).join('');}
+  $('list').innerHTML=h;mkUI();}
+function mkUI(){const pct=x=>Math.round(x*100)+'%';
+  if($('fin'))$('fin').innerHTML=`<span>Sales</span><span>${fmtM(income())}/s</span><span>Upkeep${(S.costMul||1)!==1?' ('+(S.costMul>1?'+':'−')+Math.round(Math.abs(S.costMul-1)*100)+'%)':''}</span><span class="neg">${fmtM(-upkeep())}/s</span><span>Salaries</span><span class="neg">${fmtM(-salaries())}/s</span>`+
     (divRate()>0?`<span>${LL('Stock dividends','Hisse temettüleri')}</span><span class="pos">+${fmtM(divRate())}/s</span>`:'')+(S.ipo>0?`<span>Shareholder dividends</span><span class="neg">${fmtM(-dividends())}/s</span>`:'')+(S.money<0?`<span>Bank loan interest</span><span class="neg">2.4%/min</span>`:'')+`<span class="tot">Net</span><span class="tot ${netInc()<0?'neg':'pos'}">${fmtM(netInc())}/s</span>`;
   if($('mOwn')){$('mOwn').textContent=pct(S.own);$('mStake').textContent=fmtM(stakeVal());$('mSent').textContent=(S.sent>=1?'▲ ':'▼ ')+pct(S.sent);$('mSent').className=S.sent>=1?'pos':'neg';
     $('bSell').disabled=S.own<=.56;$('bBuy').disabled=S.own>=1||S.money<stakeVal()*5;}
   mkList().forEach(k=>{if(!$('p_'+k.t))return;const p=S.px[k.t],h=S.hist[k.t];$('p_'+k.t).textContent=fmtM(p);$('s_'+k.t).innerHTML=spark(h);
-    const sh=S.hold[k.t]||0,val=sh*p,pl=val-(S.basis[k.t]||0);$('h_'+k.t).innerHTML=sh>0?`Holding ${fmtM(val)} · <span class="${pl>=0?'pos':'neg'}">${pl>=0?'+':''}${fmtM(pl)}</span>`:'No shares';
+    const sh=S.hold[k.t]||0,val=sh*p,pl=val-(S.basis[k.t]||0);$('h_'+k.t).innerHTML=sh>0?plLine((S.basis[k.t]||0)/sh,p,val,pl):LL('No shares','Hissen yok');
     document.querySelectorAll(`[data-sb^="${k.t}:"]`).forEach(b=>b.disabled=S.money<=0);const sb=document.querySelector(`[data-ss="${k.t}"]`);if(sb)sb.disabled=!(sh>0);});}
 function doIPO(){if(S.ipo>0||stageIdx()<2)return;const c=stakeVal()*25;S.ipo=1;albMs('ipo');S.own=.75;gain(c);sfx('win',[40,60,40]);
   modal('Pumpz is public!','You sold 25% of the company for '+fmtM(c)+'. Shareholders now receive part of the profits. Mr. Erol: "I rang the bell. Twice."','Great');renderList();updateUI();save();}
@@ -1216,7 +1212,7 @@ function orderTick(dt){modTick(dt);
     rcpt={id:Date.now(),c:o.c,coll:pay,mat:o.paid||0,pen:o.rev*pen,q:DELQ[Math.random()*DELQ.length|0]};setTimeout(()=>{rcpt=null;bSig='';updBoard();},12000);
     S.order=null;if(bchK==='m')closeB();drawScene();shipFx('deliver',o.p);setExpr('xh',4000);S.boardT=Math.min(S.boardT,4);renderList();save();}}
 function hotelDone(){const o=S.order,pen=latePen(o),pay=o.rev*(1-pen);gain(pay);if(!pen)S.done++;S.refs=(S.refs||0)+1;S.order=null;if(bchK==='m')closeB();S.nextTender=(360+Math.random()*180)*(evNow()&&evNow().k==='fsw'?.6:1);tPass=true;drawnStage=-1;drawScene();shipFx('fanfare',ttOf(o).p);setExpr('xh',5000);setTimeout(()=>{tPass=false;drawnStage=-1;drawScene();},4500);
-  if(!S.tst1&&S.emp[1]){S.tst1=1;setTimeout(()=>{selinShow(LL('Pressure settled. All good.','Basınç oturdu. Tamamdır.'),2600,1);setTimeout(()=>{if(!(S.selinT>0))$('selin').classList.remove('on');},2800);},500);}
+  if(!S.tst1&&S.emp[1]){S.tst1=1;setTimeout(()=>{selinShow(LL('Pressure settled. All good.','Basınç oturdu. Tamamdır.'),2600);setTimeout(()=>{if(!(S.selinT>0))$('selin').classList.remove('on');},2800);},500);}
   if(!S.ref2&&isH(o)){S.ref2=1;S.offers.unshift(mkTender(false,true));}
   if(!S.map)S.map=[];const nr=o.city!=null&&!S.map.includes(o.city);if(nr)S.map.push(o.city);
   deliveryNews(o.tt);albTender(o);
@@ -1297,10 +1293,12 @@ function bidOpen(f,k){if(!f||!f.op||f.bid||!BIDS[k])return;const base=tRev(f),ro
     sfx('fail');setExpr('xs',4000);mapSig='';
     modal(LL('Bids opened','Teklifler açıldı'),'',LL('Next time','Bir dahakine'),tb+'<p class="note" style="text-align:left">'+LL(rivN(r)+' won this one. No penalty, the next tender is on its way.',rivN(r)+' bu ihaleyi aldı. Ceza yok, sıradaki ihale yolda.')+'<br>'+LL('Mr. Erol: ','Erol Bey: ')+LL(r.q[0],r.q[1])+'</p>');}
   bSig='';renderBoard();updateUI();save();}
-function rivInit(){if(!S.rown)S.rown={};if(!S.acqC)S.acqC=[];if(!S.acqB)S.acqB=[];if(!S.px)S.px={};if(!S.hist)S.hist={};rivAll().forEach(r=>{if(!S.px[r.t])S.px[r.t]=100;if(!S.hist[r.t])S.hist[r.t]=[S.px[r.t]];});}
+function rivInit(){if(!S.rown)S.rown={};if(!S.rbas)S.rbas={};if(!S.acqC)S.acqC=[];if(!S.acqB)S.acqB=[];if(!S.px)S.px={};if(!S.hist)S.hist={};rivAll().forEach(r=>{if(!S.px[r.t])S.px[r.t]=100;if(!S.hist[r.t])S.hist[r.t]=[S.px[r.t]];});}
 function rivTick(){rivInit();rivAll().forEach(r=>{if(S.acqC.includes(r.t))return;const g=(Math.random()+Math.random()+Math.random()-1.5)*1.4;let p=S.px[r.t]*Math.exp(.02*g);p+=(100-p)*.006;S.px[r.t]=Math.max(20,p);const h=S.hist[r.t];h.push(p);if(h.length>40)h.shift();});}
 const rivVal=r=>Math.max(2e4,baseRate()*price()*1500)*r.vm*(S.px[r.t]||100)/100;
 const premium=r=>rivVal(r)*.25*(S.emp[7]?.5:1);
+function plLine(buy,now,val,pl){const c=buy>0?now/buy-1:pl/Math.max(1,val),up=c>-.0005,pc=Math.abs(c*100).toFixed(1),ps=LANG==='tr'?'%'+pc.replace('.',','):pc+'%';
+  return (buy>0?`<div class="pl">${LL('Bought','Alış')} ${fmtM(buy)} → ${LL('now','şimdi')} ${fmtM(now)} <b class="${up?'pos':'neg'}">${up?'▲':'▼'} ${ps}</b></div>`:'')+`<div class="pl">${LL('Value','Değer')} ${fmtM(val)} · ${LL(up?'Profit':'Loss',up?'Kâr':'Zarar')} <b class="${up?'pos':'neg'}">${up?'+':'−'}${fmtM(Math.abs(pl))}</b></div>`;}
 function rivHtml(){rivInit();const L=rivAll();if(!L.length)return '';
   let h=`<h3 class="sec">${LL('Rival pump companies','Rakip pompa firmaları')} <small>${LL('reach 51% to take over',"%51'e ulaş, satın al")}</small></h3>`;
   h+=L.map(r=>{const t=r.t;if(S.acqC.includes(t))return `<div class="stk acq"><div><h3>✓ ${rivN(r)}</h3><span class="tk">${t}</span><div class="sct">${LL('Ours now · factory joined the campus · +10% production','Artık bizim · fabrikası kampüse katıldı · +%10 üretim')}</div></div></div>`;
@@ -1310,16 +1308,16 @@ function rivHtml(){rivInit();const L=rivAll();if(!L.length)return '';
   if(S.acqB.length)h+=`<div class="ipo"><h3 style="margin:0;font-size:17px">${LL('Takeover badges','Satın alma rozetleri')}</h3><div class="stories">${S.acqB.map(b=>{const r=RIVM[b.slice(0,3)];return r?`<span class="chip">🏅 ${rivN(r)}</span>`:'';}).join('')}</div></div>`;
   return h;}
 function rivUI(){rivAll().forEach(r=>{const t=r.t,e=$('rp_'+t);if(!e)return;const v=rivVal(r),own=S.rown[t]||0;e.textContent=LL('1% = ','%1 = ')+fmtM(v/100);$('rs_'+t).innerHTML=spark(S.hist[t]);
-  $('rh_'+t).innerHTML=own>0?LL('Stake value ','Pay değeri ')+fmtM(own*v):LL('No stake yet','Henüz payın yok');
+  if(own>0&&!S.rbas[t])S.rbas[t]=own*v;$('rh_'+t).innerHTML=own>0?plLine(S.rbas[t]/(own*100),v/100,own*v,own*v-S.rbas[t]).replace(/(Alış|Bought) /,'$1 %1 = '.replace('%1 = ',LANG==='tr'?'%1 = ':'1% = ')):LL('No stake yet','Henüz payın yok');
   document.querySelectorAll(`[data-rb^="${t}:"]`).forEach(b=>{const f=Math.min(+b.dataset.rb.split(':')[1],.51-own);b.disabled=f<=1e-9||S.money<f*v;});
   const s=document.querySelector(`[data-rs="${t}"]`);if(s)s.disabled=!(own>0);const a=document.querySelector(`[data-acq="${t}"]`);if(a){a.disabled=S.money<premium(r);a.textContent=LL('Take over','Satın al')+' · '+fmtM(premium(r));}});}
 function rivClick(b){const d=b.dataset;
-  if(d.rb){const [t,s]=d.rb.split(':'),r=RIVM[t],own=S.rown[t]||0,f=Math.min(+s,.51-own),c=f*rivVal(r);if(f<=1e-9||S.money<c)return true;S.money-=c;S.rown[t]=Math.round((own+f)*100)/100;sfx('buy');
+  if(d.rb){const [t,s]=d.rb.split(':'),r=RIVM[t],own=S.rown[t]||0,f=Math.min(+s,.51-own),c=f*rivVal(r);if(f<=1e-9||S.money<c)return true;S.money-=c;S.rbas[t]=(S.rbas[t]||0)+c;S.rown[t]=Math.round((own+f)*100)/100;sfx('buy');
     if(S.rown[t]>=.51){toast(LL('51% reached! You can take over ','%51 oldu! Artık satın alabilirsin: ')+rivN(r));renderList();}else{const o=b.closest('.stk').querySelector('.sct b');if(o)o.textContent=LANG==='tr'?'%'+Math.round(S.rown[t]*100):Math.round(S.rown[t]*100)+'%';rivUI();}save();return true;}
-  if(d.rs){const t=d.rs,r=RIVM[t],own=S.rown[t]||0;if(own<=0)return true;const v=own*rivVal(r);S.money+=v;S.rown[t]=0;sfx('buy');toast(LL('Stake sold: +','Pay satıldı: +')+fmtM(v));renderList();save();return true;}
+  if(d.rs){const t=d.rs,r=RIVM[t],own=S.rown[t]||0;if(own<=0)return true;const v=own*rivVal(r);S.money+=v;S.rown[t]=0;S.rbas[t]=0;sfx('buy');toast(LL('Stake sold: +','Pay satıldı: +')+fmtM(v));renderList();save();return true;}
   if(d.acq){const r=RIVM[d.acq],c=premium(r);if((S.rown[r.t]||0)<.51||S.money<c)return true;gApprove(LL('Take over ','Satın alma: ')+rivN(r),LL('The numbers work. Approved. Erol, no fireworks this time.','Rakamlar tutuyor, onaylıyorum. Erol, bu sefer havai fişek yok.'),()=>{const c2=premium(r);if((S.rown[r.t]||0)>=.51&&S.money>=c2)acquire(r,c2);});return true;}
   return false;}
-function acquire(r,c){S.money-=c;albMs('acq');S.rown[r.t]=0;S.acqC.push(r.t);const bk=r.t+(S.cn||0);if(!S.acqB.includes(bk))S.acqB.push(bk);
+function acquire(r,c){S.money-=c;albMs('acq');S.rown[r.t]=0;if(S.rbas)S.rbas[r.t]=0;S.acqC.push(r.t);const bk=r.t+(S.cn||0);if(!S.acqB.includes(bk))S.acqB.push(bk);
   S.offers.forEach(f=>{if(f.op&&!f.bid&&f.rv){f.rv=f.rv.filter(x=>x!==r.t);if(!f.rv.length)f.op=0;else f.ch=bidChance(f);}});
   sfx('fanfare');setExpr('xh',6000);drawnStage=-1;drawScene();camFocusX=1000+(S.acqC.length-1)*74+31;camFocusT=performance.now()+6000;camHold=0;camUpdate(true);
   modal(LL('Pumpz bought '+rivN(r)+'!','Pumpz, '+rivN(r)+"'yı satın aldı!"),'',LL('Welcome aboard','Aramıza hoş geldiniz'),'<div class="rl"><div>'+LL('Their factory joined our campus: +10% production in this country','Fabrikaları kampüsümüze katıldı: bu ülkede kalıcı +%10 üretim')+'</div><div>🏅 '+LL('Badge earned: '+rivN(r),'Rozet kazanıldı: '+rivN(r))+'</div><div>'+LL('They can no longer bid in tenders.','Artık ihalelere teklif veremezler.')+'</div>'+(S.emp[7]?'<div>'+LL('Begüm negotiated the takeover premium down by half.','Begüm satın alma primini yarıya indirdi.')+'</div>':'')+'<div>'+LL('Mr. Erol: "I always said we would merge. I just never said who would swallow whom."','Erol Bey: "Hep birleşeceğiz derdim. Kimin kimi yutacağını söylememiştim."')+'</div></div>');
@@ -1585,7 +1583,7 @@ function skUI(){const box=$('skills');if(!box)return;const L=SKILLS.filter(s=>S.
   L.forEach(s=>{const b=box.querySelector(`[data-sk="${s.k}"]`);if(!b)return;const left=skLeft(s.k),pc=left>0?(1-left/s.cd)*100:100;const ok=skCan(s);$('skr_'+s.k).style.background=left<=0&&!ok?'var(--line)':`conic-gradient(#2f9e5b ${pc}%, var(--line) 0)`;
     const t=left>0?mmss(left):s.k==='s'&&!skCan(s)?LL('no test','test yok'):LL('ready','hazır');if($('skt_'+s.k).textContent!==t)$('skt_'+s.k).textContent=t;b.disabled=!skCan(s);b.classList.toggle('rdy',skCan(s));});}
 function skUse(k){const s=SKILLS.find(x=>x.k===k);if(!s||!skCan(s))return;if(!S.sk)S.sk={};S.sk[k]=Date.now()+s.cd*1000;
-  if(k==='r'){boostUp(3,30);rizaShow(LL('Full speed, boys!','Hadi gençler, tam gaz!'),2600,1);}
+  if(k==='r'){boostUp(3,30);rizaShow(LL('Full speed, boys!','Hadi gençler, tam gaz!'),2600);}
   else if(k==='s'){const o=S.order;if(o.stage!=='test'){o.stage='test';o.td=testDur();}o.test=0.05;sfx('pop');}
   else if(k==='b'){S.campT=60;toast(LL('Burak: "Campaign! Prices ×2 for 60 s"','Burak: "Kampanya! 60 sn fiyatlar ×2"'));}
   sfx('win',15);updateUI();save();}
@@ -1698,12 +1696,18 @@ const ALBX={sky:'<rect x="34" y="8" width="20" height="56" fill="#6b8fb0"/>'+[0,
  tun:'<path d="M16 64 v-16 a28 22 0 0 1 56 0 v16z" fill="#8a7a6a"/><path d="M26 64 v-12 a18 14 0 0 1 36 0 v12z" fill="#2b2b38"/><rect x="40" y="58" width="8" height="2" fill="#ffd23d"/>',
  ref:'<rect x="56" y="14" width="6" height="50" fill="#9aa3a0"/><path d="M57 14 q2 -6 6 -8" stroke="#e0342b" stroke-width="2" fill="none"/><rect x="18" y="40" width="16" height="24" rx="4" fill="#d8d2c4"/><rect x="36" y="46" width="16" height="18" rx="4" fill="#d8d2c4"/>'};
 /* ---------- Tur C: line balance + campus ---------- */
-function balInfo(){const op=[0,1,2,3,4].filter(i=>S.lv[i]>0);if(op.length<2)return {r:0,b:0,w:-1,n:op.length};let mn=Infinity,mx=0,w=-1;op.forEach(i=>{if(S.lv[i]<mn){mn=S.lv[i];w=i;}if(S.lv[i]>mx)mx=S.lv[i];});
-  const r=mn/mx,b=.25*Math.min(1,Math.max(0,(r-.2)/.6));return {r,b,w:r<.8?w:-1,n:op.length};}
+const BALM=[[300,.25],[200,.2],[100,.15],[50,.1],[25,.05]];
+function balInfo(){const L=[0,1,2,3,4].map(i=>S.lv[i]||0),op=[0,1,2,3,4].filter(i=>L[i]>0);let mn=Infinity,mx=0,w=-1;op.forEach(i=>{if(L[i]<mn){mn=L[i];w=i;}if(L[i]>mx)mx=L[i];});
+  const low=Math.min(...L),wl=L.indexOf(low),m=BALM.find(x=>low>=x[0]),b=m?m[1]:0,nx=[25,50,100,200,300].find(x=>low<x),r=op.length>=2?mn/mx:0;
+  return {r,b,w:op.length>=2&&r<.8?w:-1,n:op.length,low,wl,nx,all:op.length===5};}
 function balMul(){return 1+balInfo().b;}
 const dName=i=>LANG==='tr'?(TRD[DEPTS[i].n]||DEPTS[i].n):DEPTS[i].n;
-function balHtml(bi){if(bi.n<2)return '';const pc=Math.round(bi.r*100),bp=Math.round(bi.b*100);
-  return `<div class="ipo bal"><div class="mrow"><b>${LL('Line balance','Hat dengesi')}</b><span>${LANG==='tr'?'%'+pc:pc+'%'} · ${LL('bonus','bonus')} <b class="pos">+${LANG==='tr'?'%'+bp:bp+'%'}</b></span></div><div class="prog"><i style="width:${pc}%;background:${bi.r>=.8?'#2f9e5b':'var(--yel)'}"></i></div><p>${bi.w>=0?LL('Bottleneck: ','Darboğaz: ')+'<b>'+dName(bi.w)+'</b>. '+LL('Raise its level to balance the line. Full bonus (+25%) at 80% balance.','Seviyesini yükselt, hat dengelensin. %80 dengede tam bonus (+%25).'):LL('The line is balanced. Full bonus!','Hat dengede. Tam bonus!')}</p></div>`;}
+function balHtml(bi){if(bi.n<2)return '';const f=x=>LANG==='tr'?'%'+x:x+'%',bp=Math.round(bi.b*100);
+  const prev=[0,25,50,100,200,300].filter(x=>x<=bi.low).pop(),pc=bi.nx?Math.round((bi.low-prev)/(bi.nx-prev)*100):100,nb=bi.nx?Math.round(BALM.find(x=>x[0]===bi.nx)[1]*100):0;
+  let t;if(!bi.all)t=LL('Open all 5 production departments. The bonus grows as your weakest department levels up (25, 50, 100, 200, 300).','5 üretim bölümünün hepsini aç. Bonus en zayıf bölümün seviyesiyle büyür (25, 50, 100, 200, 300).')+' '+LL('Next to open: ','Sıradaki: ')+'<b>'+dName(bi.wl)+'</b>';
+  else if(bi.nx)t=LL('Weakest: ','En zayıf: ')+'<b>'+dName(bi.wl)+'</b> ('+LL('Lv ','Sv ')+bi.low+'). '+LL('At level '+bi.nx+' the bonus becomes +'+nb+'%.',bi.nx+'. seviyede bonus +%'+nb+' olur.')+' '+LL('Upgrading never lowers production.','Hiçbir yükseltme üretimi düşürmez.');
+  else t=LL('Every department is level 300+. Full bonus!','Bütün bölümler 300+ seviyede. Tam bonus!');
+  return `<div class="ipo bal"><div class="mrow"><b>${LL('Line balance','Hat dengesi')}</b><span>${LL('bonus','bonus')} <b class="pos">+${f(bp)}</b>${bi.nx&&bi.all?' → +'+f(nb):''}</span></div><div class="prog"><i style="width:${pc}%;background:${bi.nx?'var(--yel)':'#2f9e5b'}"></i></div><p>${t}</p></div>`;}
 function crates(bi,W){if(bi.w<0)return '';const i=bi.w,x=i===0?16+W-34:DX[i][0]+6,n=bi.r<.35?4:bi.r<.6?3:2;let s='';for(let k=0;k<n;k++){const cx=x+(k%2)*13,cy=158-Math.floor(k/2)*11;s+=`<rect x="${cx}" y="${cy}" width="12" height="11" rx="1" fill="#c98d4a" stroke="#8a5a2b" stroke-width="1"/><path d="M${cx} ${cy+5.5} h12" stroke="#8a5a2b" stroke-width="1"/>`;}return s;}
 let balWT=60;
 function balTick(dt){balWT-=dt;if(balWT>0)return;balWT=60;const bi=balInfo();if(bi.w<0||bi.r>=.5){if(bi.w<0)S.balWarn=-1;return;}if(S.balWarn===bi.w||!S.emp[0]||!slotFree())return;S.balWarn=bi.w;slotTake();
@@ -1811,12 +1815,12 @@ function megaFinale(replay){const i=STORY.length-1;if(!replay&&!S.story.includes
 Object.assign(TRD,{'The Grand Opening':'Büyük Açılış',"Ladies and gentlemen, welcome to the world's largest fire pump station!":'Hanımefendiler, beyefendiler, dünyanın en büyük yangın pompa istasyonuna hoş geldiniz!',"Twelve giant pumps, one world record, and not a single napkin contract.":'On iki dev pompa, bir dünya rekoru ve tek bir peçete sözleşmesi bile yok.',"I remember when we had two machines and one was the coffee maker.":'İki makinemiz vardı, biri çay makinesiydi, hatırlıyorum.',"Flow, pressure, certificates: all perfect. I checked twice.":'Debi, basınç, sertifikalar: hepsi kusursuz. İki kez kontrol ettim.',"Every signature is legal. Even Mr. Erol's.":"Bütün imzalar yasal. Erol Bey'inki bile.","Ms. Gülgün... my love... we really built this, didn't we?":'Gülgün Hanım... hayatım... bunu gerçekten biz kurduk, değil mi?',"We did, Erol. Together. From one pump a week to this.":'Kurduk Erol. Birlikte. Haftada bir pompadan buraya.',"The end? No! Keep growing. But first, cake. Begüm, is cake legal?":'Son mu? Hayır! Büyümeye devam. Ama önce pasta. Begüm, pasta yasal mı?',"Megaproject":'Megaproje'});
 MSI.mega='🏆';
 /* ---------- Tidy-up: sub tabs, one-at-a-time scene, toast queue, intros ---------- */
-let dSub='dep',eSub='emp';
-function subOk(kind,k){if(kind==='d'){if(k==='camp')return campOn();if(k==='rd')return has('staff')&&(S.emp[4]||S.prod[2]||(S.cert||0)>0);return true;}if(k==='off')return has('staff')&&['hr','log','pur'].some(x=>offOn(x));return true;}
-function subFix(){if(!subOk('d',dSub))dSub='dep';if(!subOk('e',eSub))eSub='emp';}
-function subBar(kind){subFix();const L=(kind==='d'?[['dep','Departments','Bölümler'],['camp','Campus','Kampüs'],['rd','R&D','Ar-Ge']]:[['emp','Staff','Çalışanlar'],['off','Offices','Ofisler']]).filter(x=>subOk(kind,x[0]));if(L.length<2)return '';const cur=kind==='d'?dSub:eSub;
+let dSub='dep',eSub='emp',iSub='pmpz';
+function subOk(kind,k){if(kind==='i'){if(k==='riv'){rivInit();return rivAll().length>0;}return true;}if(kind==='d'){if(k==='camp')return campOn();if(k==='rd')return has('staff')&&(S.emp[4]||S.prod[2]||(S.cert||0)>0);return true;}if(k==='off')return has('staff')&&['hr','log','pur'].some(x=>offOn(x));return true;}
+function subFix(){if(!subOk('i',iSub))iSub='pmpz';if(!subOk('d',dSub))dSub='dep';if(!subOk('e',eSub))eSub='emp';}
+function subBar(kind){subFix();const L=(kind==='i'?[['pmpz','Pumpz','Pumpz'],['stk','Stocks','Hisseler'],['riv','Rivals','Rakipler']]:kind==='d'?[['dep','Departments','Bölümler'],['camp','Campus','Kampüs'],['rd','R&D','Ar-Ge']]:[['emp','Staff','Çalışanlar'],['off','Offices','Ofisler']]).filter(x=>subOk(kind,x[0]));if(L.length<2)return '';const cur=kind==='i'?iSub:kind==='d'?dSub:eSub;
   return `<div class="subt">${L.map(x=>`<button class="${cur===x[0]?'on':''}" data-sub="${kind}:${x[0]}">${LL(x[1],x[2])}${(S.newSub||{})[kind+':'+x[0]]?'<i></i>':''}</button>`).join('')}</div>`;}
-function subClick(v){const [k,x]=v.split(':');if(k==='d')dSub=x;else eSub=x;if(S.newSub)S.newSub[v]=0;sfx('tap');renderList();}
+function subClick(v){const [k,x]=v.split(':');if(k==='i')iSub=x;else if(k==='d')dSub=x;else eSub=x;if(S.newSub)S.newSub[v]=0;sfx('tap');renderList();}
 /* one character/event at a time */
 let sceneLock=0;
 function slotFree(){return Date.now()>=sceneLock&&freeScene()&&!$('bubble').classList.contains('on')&&!['gvis','gp','riza','selin'].some(id=>$(id)&&$(id).classList.contains('on'));}
