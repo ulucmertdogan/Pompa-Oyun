@@ -61,7 +61,7 @@ h1{font-size:clamp(22px,6.5vw,30px);line-height:1;margin:0;color:var(--red);font
 .bubble::after{content:"";position:absolute;right:-9px;bottom:16px;border:9px solid transparent;border-left-color:#fff;border-right:0}
 .bubble.on{display:block;animation:pop .25s ease-out}
 .bubble.ch{left:3%;right:3%;top:4%;max-width:none;max-height:92%;overflow:auto;font-size:13px;line-height:1.35;padding:9px 11px}.bubble.ch::after{display:none}.bubble.ch .bch button{min-height:34px;font-size:13px;padding:0 12px}
-.bch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bch button{margin-top:0}.bch button.ghost{background:#efe6dc;color:#3a2a20;box-shadow:0 3px 0 #d8c9b8}#btxt{white-space:pre-line}
+.bch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#bpor{float:left;margin:-2px 8px 2px -2px;width:64px;height:64px}#bpor img,#bpor svg{display:block}.por{display:block;object-fit:contain;filter:drop-shadow(0 2px 0 #0002)}.bch button{margin-top:0}.bch button.ghost{background:#efe6dc;color:#3a2a20;box-shadow:0 3px 0 #d8c9b8}#btxt{white-space:pre-line}
 .skyb.hid{opacity:0}.skyb.rise{animation:skyR 2.2s ease-out both}@keyframes skyR{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
 .beacon{animation:bcn 1.8s ease-in-out infinite}@keyframes bcn{50%{opacity:.35}}
 .upfx rect{animation:upF .7s ease-out forwards}@keyframes upF{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
@@ -277,7 +277,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
   <div class="scene" id="scene" aria-label="Tap the factory to build pumps">
     <svg viewBox="0 0 360 215" id="bg" aria-hidden="true"></svg><svg viewBox="0 0 360 215" id="svg"></svg>
     <div class="boostTag" id="boostTag"></div><button class="camB" id="camB" aria-label="Camera">⤢ All</button>
-    <div class="bubble" id="bubble"><div id="btxt"></div><button id="bbtn">OK</button><button id="bbtn2" class="ghost" style="display:none"></button><div class="bch" id="bch" style="display:none"></div></div>
+    <div class="bubble" id="bubble"><div id="bpor" style="display:none"></div><div id="btxt"></div><button id="bbtn">OK</button><button id="bbtn2" class="ghost" style="display:none"></button><div class="bch" id="bch" style="display:none"></div></div>
     <button class="selin" id="selin" aria-label="Selin"><div class="rbub" id="sbub"></div><div id="sfig"></div></button>
     <div class="tip" id="tip"></div>
     <div class="riza" id="riza"><div class="rbub" id="rbub"></div><div id="rfig"></div></div>
@@ -793,10 +793,10 @@ function jump(){const g=$('nec');if(!g)return;g.classList.remove('jump');void g.
 let bubbleFn=null,bubbleTimer=0;
 let bubbleFn2=null,bchoice=false,bchK='';
 function closeB(){if(erX==='xs')setExpr('',0);$('bubble').classList.remove('on','ch');bchK='';$('bch').style.display='none';$('bch').innerHTML='';$('bbtn').style.display='';bchoice=false;bubbleFn=null;bubbleFn2=null;}
-function sayC(t,opts){$('btxt').textContent=t;$('bbtn').style.display='none';$('bbtn2').style.display='none';const c=$('bch');c.innerHTML='';
+function sayC(t,opts){$('btxt').textContent=t;porSay(t);$('bbtn').style.display='none';$('bbtn2').style.display='none';const c=$('bch');c.innerHTML='';
   opts.forEach(([l,fn,gh])=>{const b=document.createElement('button');b.textContent=l;if(gh)b.className='ghost';b.addEventListener('click',e=>{e.stopPropagation();closeB();sfx(gh?'tap':'buy');const r=fn&&fn();if(r)floatText(r,60,40);renderList();bSig='';updBoard();save();});c.appendChild(b);});
   c.style.display='';bubbleFn=null;bubbleFn2=null;bubbleTimer=25;bchoice=true;$('bubble').classList.add('on','ch');jump();}
-function say(t,b,fn,b2,fn2){$('bubble').classList.remove('ch');bchK='';$('bch').style.display='none';$('bch').innerHTML='';$('bbtn').style.display='';bchoice=false;$('btxt').textContent=t;$('bbtn').textContent=b;bubbleFn=fn;bubbleFn2=fn2||null;$('bbtn2').style.display=b2?'':'none';$('bbtn2').textContent=b2||'';bubbleTimer=fn2?20:fn?14:6;$('bubble').classList.add('on');jump();}
+function say(t,b,fn,b2,fn2){$('bubble').classList.remove('ch');bchK='';$('bch').style.display='none';$('bch').innerHTML='';$('bbtn').style.display='';bchoice=false;$('btxt').textContent=t;porSay(t);$('bbtn').textContent=b;bubbleFn=fn;bubbleFn2=fn2||null;$('bbtn2').style.display=b2?'':'none';$('bbtn2').textContent=b2||'';bubbleTimer=fn2?20:fn?14:6;$('bubble').classList.add('on');jump();}
 $('bubble').addEventListener('click',e=>e.stopPropagation());
 $('bbtn').addEventListener('click',e=>{e.stopPropagation();const fn=bubbleFn;bubbleFn=null;$('bubble').classList.remove('on');
   if(fn){sfx('buy');const r=fn();if(r)floatText(r,60,40);renderList();save();}bubbleFn2=null;});
@@ -831,7 +831,13 @@ $('scene').addEventListener('wheel',e=>{if(camAll||!camZoomable())return;const d
 /* ---------- Selin ---------- */
 let selinWait=0,sbT=0,tPass=false,erX='',erT=0;
 function setExpr(x,ms){erX=x;const n=$('nec');if(n){n.classList.remove('xh','xs');if(x)n.classList.add(x);}clearTimeout(erT);if(x&&ms)erT=setTimeout(()=>setExpr('',0),ms);}
-function selinShow(line,ms){if(!$('sfig').innerHTML)$('sfig').innerHTML=face(EMPS[1].f,46)+'<svg viewBox="0 0 22 28" width="20" height="26" style="margin-left:-8px"><rect x="2" y="3" width="18" height="24" rx="2" fill="#c98d4a"/><rect x="5" y="7" width="12" height="17" fill="#fff"/><rect x="8" y="1" width="6" height="4" rx="1" fill="#777"/><path d="M7 11 h8 M7 15 h8 M7 19 h5" stroke="#9aa3a0" stroke-width="1.2"/></svg>';
+/* character portraits (img/*.webp); fall back to the SVG face if an image fails to load */
+function por(w,h,sz){return '<img class="por" src="img/'+w+(h?'_h':'')+'.webp" width="'+sz+'" height="'+sz+'" alt="" data-w="'+w+'">';}
+function porFb(el){el.querySelectorAll('img.por').forEach(i=>i.addEventListener('error',()=>{const sz=+i.width||64;i.outerHTML=face(EMPS[i.dataset.w==='riza'?0:1].f,Math.round(sz*.75));},{once:true}));}
+function porSet(id,w,h,sz,extra){const el=$(id),k=w+(h?1:0);if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=por(w,h,sz)+(extra||'');porFb(el);}
+function porSay(t){const m=/^(Selin|Rıza):/.exec(t||''),b=$('bpor');if(!m){b.innerHTML='';b.style.display='none';return;}
+  const w=m[1]==='Selin'?'selin':'riza',h=/!|Aynen|Exactly|Tamamdır|All good/.test(t);b.innerHTML=por(w,h,64);porFb(b);b.style.display='';}
+function selinShow(line,ms,h){porSet('sfig','selin',h,64);
   $('sbub').textContent=line||'';$('selin').classList.add('on');clearTimeout(sbT);if(ms)sbT=setTimeout(()=>{$('sbub').textContent='';},ms);}
 function selinChat(){S.selinT=0;$('selin').classList.remove('on');$('sbub').textContent='';
   const A=(t)=>()=>{say(t,LL('Got it','Anladım'),null);return null;};
@@ -882,9 +888,9 @@ function rizaMaint(o){const r=rate();if(r<=.001)return;const rem=o.need-o.done,p
   sayC(LL('Rıza: "There is a faint cavitation sound on the assembly line, boss. A quick service and the line opens up."\nPay '+fmtM(cost)+' · estimated delivery '+mmss(e1)+' → '+mmss(e2),'Rıza: "Montaj hattında hafif kavitasyon sesi var usta. Kısa bir bakım yaparsak bant açılır."\n'+fmtM(cost)+' öde · tahmini teslimat '+mmss(e1)+' → '+mmss(e2)),
     (bchK='m',0)||[[LL('Service it','Bakım yap'),()=>{if(S.order!==o||S.money<cost)return null;S.money-=cost;o.done+=(o.need-o.done)*.25;sfx('build');return LL('Serviced','Bakım yapıldı');}],[LL('Pass','Pas'),null,true]]);}
 let cof=null,rzT=0;
-function rizaShow(line,ms){const z=$('riza');if(!$('rfig').innerHTML)$('rfig').innerHTML=face(EMPS[0].f,46)+'<svg viewBox="0 0 60 16" width="58" height="16" style="margin-top:-4px"><rect x="2" y="9" width="56" height="4" rx="2" fill="#9aa3a0"/><path d="M12 9 h9 v-6 h-9z M27 9 h9 v-6 h-9z M42 9 h9 v-6 h-9z" fill="#fff" stroke="#7b4a2b" stroke-width="1"/></svg>';
+function rizaShow(line,ms,h){const z=$('riza');porSet('rfig','riza',h,64,'<svg viewBox="0 0 60 16" width="58" height="16" style="margin-top:-4px"><rect x="2" y="9" width="56" height="4" rx="2" fill="#9aa3a0"/><path d="M12 9 h9 v-6 h-9z M27 9 h9 v-6 h-9z M42 9 h9 v-6 h-9z" fill="#fff" stroke="#7b4a2b" stroke-width="1"/></svg>');
   $('rbub').textContent=line||'';z.classList.add('on');clearTimeout(rzT);if(ms)rzT=setTimeout(()=>{z.classList.remove('on');$('rbub').textContent='';},ms);}
-function coffeeStart(fromCup){if(cof||!S.emp[0])return false;cof={n:0,t:20};rizaShow(LL('Coffee break, boss! I will help with a few.','Kahve molası usta! Birkaç tanesine ben de el atayım.'));if(!fromCup)sfx('pop');return true;}
+function coffeeStart(fromCup){if(cof||!S.emp[0])return false;cof={n:0,t:20};rizaShow(LL('Coffee break, boss! I will help with a few.','Kahve molası usta! Birkaç tanesine ben de el atayım.'),0,1);if(!fromCup)sfx('pop');return true;}
 function cofTap(xp,yp){cof.n++;cof.t=Math.max(cof.t,8);produce(tapPow(),true);setTimeout(()=>floatText('+Rıza',Math.min(80,xp+8),yp+6),120);const z=$('riza');z.classList.remove('bob');void z.offsetWidth;z.classList.add('bob');
   if(cof.n>=3){cof=null;rizaShow(LL('Boss, the coffee is getting cold.','Usta, kahve soğuyor.'),2600);}}
 const TTN={hotel:['hotel','otel'],muni:['water network','su şebekesi'],hosp:['hospital','hastane'],dc:['data center','veri merkezi'],air:['airport','havalimanı']};
@@ -1210,7 +1216,7 @@ function orderTick(dt){modTick(dt);
     rcpt={id:Date.now(),c:o.c,coll:pay,mat:o.paid||0,pen:o.rev*pen,q:DELQ[Math.random()*DELQ.length|0]};setTimeout(()=>{rcpt=null;bSig='';updBoard();},12000);
     S.order=null;if(bchK==='m')closeB();drawScene();shipFx('deliver',o.p);setExpr('xh',4000);S.boardT=Math.min(S.boardT,4);renderList();save();}}
 function hotelDone(){const o=S.order,pen=latePen(o),pay=o.rev*(1-pen);gain(pay);if(!pen)S.done++;S.refs=(S.refs||0)+1;S.order=null;if(bchK==='m')closeB();S.nextTender=(360+Math.random()*180)*(evNow()&&evNow().k==='fsw'?.6:1);tPass=true;drawnStage=-1;drawScene();shipFx('fanfare',ttOf(o).p);setExpr('xh',5000);setTimeout(()=>{tPass=false;drawnStage=-1;drawScene();},4500);
-  if(!S.tst1&&S.emp[1]){S.tst1=1;setTimeout(()=>{selinShow(LL('Pressure settled. All good.','Basınç oturdu. Tamamdır.'),2600);setTimeout(()=>{if(!(S.selinT>0))$('selin').classList.remove('on');},2800);},500);}
+  if(!S.tst1&&S.emp[1]){S.tst1=1;setTimeout(()=>{selinShow(LL('Pressure settled. All good.','Basınç oturdu. Tamamdır.'),2600,1);setTimeout(()=>{if(!(S.selinT>0))$('selin').classList.remove('on');},2800);},500);}
   if(!S.ref2&&isH(o)){S.ref2=1;S.offers.unshift(mkTender(false,true));}
   if(!S.map)S.map=[];const nr=o.city!=null&&!S.map.includes(o.city);if(nr)S.map.push(o.city);
   deliveryNews(o.tt);albTender(o);
@@ -1579,7 +1585,7 @@ function skUI(){const box=$('skills');if(!box)return;const L=SKILLS.filter(s=>S.
   L.forEach(s=>{const b=box.querySelector(`[data-sk="${s.k}"]`);if(!b)return;const left=skLeft(s.k),pc=left>0?(1-left/s.cd)*100:100;const ok=skCan(s);$('skr_'+s.k).style.background=left<=0&&!ok?'var(--line)':`conic-gradient(#2f9e5b ${pc}%, var(--line) 0)`;
     const t=left>0?mmss(left):s.k==='s'&&!skCan(s)?LL('no test','test yok'):LL('ready','hazır');if($('skt_'+s.k).textContent!==t)$('skt_'+s.k).textContent=t;b.disabled=!skCan(s);b.classList.toggle('rdy',skCan(s));});}
 function skUse(k){const s=SKILLS.find(x=>x.k===k);if(!s||!skCan(s))return;if(!S.sk)S.sk={};S.sk[k]=Date.now()+s.cd*1000;
-  if(k==='r'){boostUp(3,30);rizaShow(LL('Full speed, boys!','Hadi gençler, tam gaz!'),2600);}
+  if(k==='r'){boostUp(3,30);rizaShow(LL('Full speed, boys!','Hadi gençler, tam gaz!'),2600,1);}
   else if(k==='s'){const o=S.order;if(o.stage!=='test'){o.stage='test';o.td=testDur();}o.test=0.05;sfx('pop');}
   else if(k==='b'){S.campT=60;toast(LL('Burak: "Campaign! Prices ×2 for 60 s"','Burak: "Kampanya! 60 sn fiyatlar ×2"'));}
   sfx('win',15);updateUI();save();}

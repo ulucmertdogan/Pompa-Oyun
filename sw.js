@@ -1,7 +1,8 @@
 // Pumpz: offline support. Network first, cached copy when offline.
 // This file rarely needs to change; game updates are detected inside index.html.
-const CACHE = 'pumpz-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'pumpz-v2';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon.png', './icon-192.png', './icon-512.png',
+  './img/riza.webp', './img/riza_h.webp', './img/selin.webp', './img/selin_h.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
