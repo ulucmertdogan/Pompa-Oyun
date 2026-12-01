@@ -259,7 +259,46 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 .evTag{position:absolute;right:10px;top:10px;z-index:3;pointer-events:none;background:#ffffffd9;color:#3a2a20;font:800 11px Nunito,sans-serif;padding:3px 9px;border-radius:99px;box-shadow:0 2px 0 #0002}.evTag:empty{display:none}.evTag.ev{background:#e0342b;color:#fff}
 .mega{border:2px solid #d4a017}
 @media(prefers-reduced-motion:reduce){.seas{display:none}}
-.pl{font-size:13px;line-height:1.5}.subt{display:flex;gap:6px;background:var(--line);border-radius:12px;padding:4px}.subt button{flex:1 1 0;position:relative;min-height:36px;font-size:13px;padding:0 6px;background:transparent;color:var(--mute);box-shadow:none}.subt button.on{background:var(--card);color:var(--ink)}.subt button i{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.pl{font-size:13px;line-height:1.5}.sn{position:relative;height:262px;margin:0 -4px 10px;border-radius:18px;overflow:hidden;background:#4f4238;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.sn .snw{position:absolute;left:0;right:0;top:0;height:84px;background:var(--wc)}.sn .snw:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(0,0,0,.18)}
+.sn .snf{position:absolute;left:0;right:0;top:84px;bottom:0;background:repeating-linear-gradient(90deg,#574a40 0 60px,#52453b 60px 120px)}
+.sn .snsx{position:absolute;left:0;right:0;top:0;height:172px}.sn .snsc{width:100%;height:172px}
+.snpt{position:absolute;left:138px;right:8px;bottom:46px;height:32px;background:#2b2019;border-radius:8px;display:flex;align-items:center;gap:7px;padding:0 9px;color:#fff;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.snpt>span{width:11px;height:11px;border-radius:3px;flex:none}.snpt small{margin-left:auto;font-size:12px;color:#ffd98a}.snpt .brk{font-style:normal;font-size:11px;background:var(--red);border-radius:6px;padding:1px 5px}
+.sncy{position:absolute;left:138px;right:8px;bottom:8px;height:32px;background:#1d1510;border-radius:16px;overflow:hidden;display:flex;align-items:center;border:2px solid #120c08;color:#fff}
+.sncy i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#8ee06a,#3fae3a);border-radius:14px}
+.sncy u{position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#3fae3a;border:2px solid #fff;display:grid;place-items:center;font-size:13px;text-decoration:none;z-index:1}
+.sncy.auto u{animation:snspin 1.6s linear infinite}@keyframes snspin{to{transform:rotate(360deg)}}
+.sncy b{position:relative;margin-left:34px;font-size:13px;text-shadow:0 1px 2px #000}.sncy em{position:relative;margin-left:auto;margin-right:10px;font-style:normal;font-weight:900;font-size:14px;text-shadow:0 1px 2px #000}
+.snup{position:absolute;left:8px;bottom:8px;width:122px;border-radius:16px;background:linear-gradient(#5fd0ff,#2b9ad8);border:3px solid #fff;box-shadow:0 4px 0 #1a6a99;color:#fff;padding:3px 5px 5px;text-align:center;min-height:0}
+.snup:disabled{background:linear-gradient(#8aa,#677);box-shadow:0 4px 0 #455;opacity:1}
+.snup b{display:block;font-size:22px;line-height:1.05}.snup span{display:block;font-size:12.5px;font-weight:900;background:rgba(0,0,0,.18);border-radius:8px;margin-top:2px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snms{position:absolute;left:12px;bottom:88px;width:114px;height:21px;border-radius:12px;background:#1d1510;border:2px solid #fff;overflow:hidden;text-align:center;color:#fff;font-weight:900;font-size:11.5px;line-height:17px}
+.snms i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#7de0ff,#2b9ad8)}.snms span{position:relative}
+.snpl{position:absolute;right:8px;bottom:84px;z-index:2;display:none;flex-direction:column;align-items:center;background:none!important;box-shadow:none!important;padding:0;min-height:0}
+.snpl.on{display:flex;animation:snpop .4s}.snpl b{margin-top:-6px;background:#18410f;color:#fff;font-size:13px;border-radius:8px;padding:1px 8px;border:2px solid #4cba3b}
+@keyframes snpop{50%{transform:scale(1.08)}}
+.snhr{position:absolute;right:8px;top:8px;background:var(--yel)!important;color:#2b1d14!important;border-radius:12px;padding:5px 9px;font-weight:900;font-size:11.5px;box-shadow:0 3px 0 #b88310!important;text-align:center;line-height:1.2;min-height:0}
+.snhr:disabled{opacity:.6}
+.snpv{position:absolute;left:10px;top:8px;color:#fff;font-size:12px;font-weight:800;text-shadow:0 1px 2px #000}
+.sn.off{height:120px}.snlk{position:absolute;inset:0;background:rgba(30,20,14,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:0 14px}
+.snlk h3{margin:0;font-size:18px}.snlk p{margin:0;font-size:12.5px;color:#e8d6c4}
+.snop{background:linear-gradient(#ffd46e,#ffb020)!important;color:#2b1d14!important;border:3px solid #fff;border-radius:14px;padding:6px 18px;font-weight:900;box-shadow:0 4px 0 #a86a00!important}
+.snfly{position:fixed;z-index:60;pointer-events:none;font-weight:900;color:#7dff7a;text-shadow:0 2px 0 #18410f;font-size:20px;animation:snfly 1s forwards}@keyframes snfly{to{transform:translateY(-70px);opacity:0}}
+.snwk{animation:snwork .7s ease-in-out infinite}@keyframes snwork{50%{transform:translateY(-3px)}}
+.snsp{animation:snspark 1s linear infinite}@keyframes snspark{50%{opacity:.4}}
+.epb{border:2px solid #1f6f6a}
+.eph{display:flex;align-items:center;gap:10px}.eph svg{flex:none}.eph b{display:block;font-size:16px}.eph span{font-size:12.5px;color:var(--mute)}.eph .epn{margin-left:auto;font-weight:800;color:var(--ink);font-size:14px}
+.epch{display:flex;align-items:center;gap:3px;margin:8px 0;background:var(--line);border-radius:14px;padding:3px}
+.epch i{flex:1;aspect-ratio:1;max-width:24px;border-radius:50%;background:#8d8178;border:2px solid #6e635b;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;font-weight:900}
+.epch i.ok{background:#6fd04f;border-color:#2f8a2a}.epch i.cur{background:#fff;border-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}
+.epch b{margin-left:auto;width:26px;height:26px;border-radius:50%;background:radial-gradient(#3fb3a9,#1f6f6a);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.epg{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.epc{background:#2f3e6e;color:#fff;border-radius:14px;padding:8px 9px;display:flex;flex-direction:column;gap:5px;justify-content:space-between}
+.epc p{margin:0;font-size:13.5px;font-weight:700;line-height:1.25}.epc small{font-size:11px;opacity:.85}
+.epc.nx{background:#6b7391;opacity:.8}.epc.empty{align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.epbar{position:relative;height:16px;border-radius:9px;background:#14193a;overflow:hidden;text-align:center}.epbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#7de0ff,#2b9ad8)}.epbar em{position:relative;font-style:normal;font-size:11px;font-weight:900;line-height:16px}
+.subt{display:flex;gap:6px;background:var(--line);border-radius:12px;padding:4px}.subt button{flex:1 1 0;position:relative;min-height:36px;font-size:13px;padding:0 6px;background:transparent;color:var(--mute);box-shadow:none}.subt button.on{background:var(--card);color:var(--ink)}.subt button i{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 @media(max-width:899px){body:not([data-sec="i"]) #news{display:none!important}}@media(min-width:900px){body:not(.tabI) #news{display:none!important}}
 </style>
 </head>
@@ -302,6 +341,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
   <div class="guide sec-o" id="guide"></div>
   <div class="board sec-o" id="board"><div class="bh"><b>Orders</b><span class="sm" id="refs"></span></div><div id="active"></div><div id="offers"></div></div>
 
+  <div class="board sec-o epb" id="epBox" style="display:none"></div>
   <div class="board sec-o gqb" id="gqBox" style="display:none"></div>
   <div class="board sec-o" id="mapBox" style="display:none"><div class="bh"><b id="mapT"></b><span class="sm" id="mapSum"></span></div><svg viewBox="0 0 340 200" id="mapSvg" class="mapSvg"></svg><p class="note" id="mapNote" style="text-align:left"></p><div id="dlBox"></div></div>
   <div class="board sec-o rumb" id="rumBox" style="display:none"></div>
@@ -349,7 +389,7 @@ html,body{overscroll-behavior:none}html{touch-action:manipulation;-webkit-text-s
 </div></div>
 
 <script>
-const VER='2026.12.01-1';
+const VER='2026.12.01-3';
 {
 const $=id=>document.getElementById(id);
 let LANG='en';try{LANG=localStorage.getItem('pompaLang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');}catch(e){}
@@ -545,7 +585,7 @@ const expenses=()=>upkeep()+salaries();
 const netInc=()=>income()*divMul()-expenses();
 const valuation=()=>Math.max(1000,(baseRate()*price()*divMul()-expenses())*3600)*(S.sent||1);
 const offRate=()=>S.emp[3]?1:.5;
-const mile=l=>2**[25,50,100,200,300].filter(x=>l>=x).length;
+const mile=l=>2.09**[25,50,100,200,300].filter(x=>l>=x).length;
 const nextMile=l=>[25,50,100,200,300].find(x=>l<x)||null;
 const deptRate=i=>S.lv[i]*DEPTS[i].r*mile(S.lv[i])*(S.brk&&S.brk.i===i?.5:1);
 const baseRate=()=>DEPTS.reduce((s,_,i)=>s+deptRate(i),0)*effMul('prod')*achMul();
@@ -626,7 +666,7 @@ $('musB').addEventListener('click',()=>{S.mus=!S.mus;optsUI();if(S.mus){ac();mus
 document.addEventListener('pointerdown',()=>{if(S.mus&&!musT&&!musSrc){ac();music(true);}if(S.amb&&!ambNodes){amb(true);}},{once:false});
 $('ambB').addEventListener('click',()=>{S.amb=!S.amb;optsUI();amb(S.amb);save();});
 function gain(m){S.money+=m;S.life+=m;S.earned+=m;}
-function produce(p,tap){S.pumps+=p;if(ordBusy()){S.order.done+=p;if(tap)S.order.tw=(S.order.tw||0)+p;}else gain(p*price()*divMul());}
+function produce(p,tap){S.pumps+=p;if(ordBusy()){S.order.done+=p;if(tap)S.order.tw=(S.order.tw||0)+p;}else if(tap)gain(p*price()*divMul());else{const v=p*price()*divMul(),tot=DEPTS.reduce((a,_,i)=>a+deptRate(i),0);if(tot<=0){gain(v);return;}const P=stPile();S.life+=v;S.earned+=v;DEPTS.forEach((_,i)=>{const r=deptRate(i);if(r<=0)return;const x=v*r/tot;if(stAuto(i))S.money+=x;else P[i]+=x;});}}
 function boost(x,sec){S.bx=x;S.bt=sec;}
 
 /* ---------- drawing ---------- */
@@ -946,7 +986,7 @@ function abroadUI(){const ok=abEl();$('abroad').style.display=ok?'':'none';if(!o
   $('abP').textContent=LL('Open a factory abroad. Departments, products and cash start over. Badges, staff, costumes, decorations, stocks and won regions come with you. Production ×3 forever.','Yurt dışında fabrika aç. Bölümler, ürünler ve para sıfırdan başlar. Rozetler, ekip, kostümler, süsler, hisseler ve kazanılan bölgeler seninle gelir. Üretim kalıcı ×3.');
   $('abB').textContent=S.order?LL('Finish the current order first','Önce mevcut siparişi bitir'):abArm?LL('Sure? Tap again to move','Emin misin? Taşınmak için tekrar dokun'):LL('Open a factory in ','Şu ülkede fabrika aç: ')+nx;}
 $('abB').addEventListener('click',()=>{if(!abOK())return;if(!abArm){gApprove(LL('New factory: ','Yeni fabrika: ')+ctryN((S.cn||0)+1),LL('A new country? Approved, if Erol can find his passport.','Yeni bir ülke mi? Erol pasaportunu bulursa onaylıyorum.'),()=>{abArm=true;$('abB').click();});return;}abArm=false;
-  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN','gpN','catN','qzOk','qzA','cert','certCur','chDone','mega','megaCur','evSeen','seaSeen','fswD','intro','optCat','optGp'];
+  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN','gpN','catN','qzOk','qzA','cert','certCur','chDone','mega','megaCur','evSeen','seaSeen','fswD','intro','optCat','optGp','pileTip','ep'];
   const n=fresh();K.forEach(k=>{if(S[k]!==undefined)n[k]=S[k];});let chWon=null;if(S.ch&&!(S.chDone||[]).includes(S.ch)){n.chDone=(S.chDone||[]).concat(S.ch);chWon=S.ch;}n.ch=S.chNext||null;n.chNext=null;n.cn=(S.cn||0)+1;n.mapTot=(S.mapTot||0)+(S.map||[]).length;n.map=[];n.tenderShown=1;n.nextTender=120;n.money=1000;n.mor=S.mor||80;
   S=n;albMs('ab'+S.cn);if(chWon){albMs('ch_'+chWon);setTimeout(()=>modal(LL('Challenge complete!','Meydan okuma tamam!'),LL(CHL[chWon].n[0],CHL[chWon].n[1])+' · '+LL(CHL[chWon].r[0],CHL[chWon].r[1]),LL('Hooray','Yaşasın')),1200);}chSig='';dlSig='';fillBoard();bSig='';mapSig='';applyUnl();renderTasks();morUI();drawnStage=-1;lastStage=0;lastOpen='';drawScene();renderList();updateUI();save();sfx('fanfare');abroadUI();
   modal(LL('Welcome to '+ctryN(S.cn)+'!',ctryN(S.cn)+"'a hoş geldin!"),LL('Production ×'+3**S.cn+' forever. Your badges, team and stocks came along.','Üretim kalıcı ×'+3**S.cn+'. Rozetlerin, ekibin ve hisselerin de seninle geldi.')+' '+LL('Mr. Erol: "New country, same genius. Metin, does the Wi-Fi work here?"','Erol Bey: "Yeni ülke, aynı deha. Metin, burada Wi-Fi çekiyor mu?"'),'Hooray');});
@@ -981,7 +1021,7 @@ function nOf(i){return mult==='max'?Math.max(1,maxN(i)):mult;}
 function buyLab(i){if(mult!=='max')return fmtM(cost(i,mult));const n=maxN(i);return n<1?fmtM(cost(i,1)):'×'+n+' · '+fmtM(cost(i,n));}
 function resUI(){const e=$('resN');if(!e)return;const on=mult==='max'&&tab==='d'&&dSub==='dep';e.style.display=on?'':'none';if(!on)return;const r=matReserve(),t=r>0?LL('Max keeps '+fmtM(r)+' aside for order materials','En fazla: sipariş malzemesi için '+fmtM(r)+' ayrıldı'):LL('Max spends what you have, nothing is needed for orders right now','En fazla: şu an siparişe para gerekmiyor, hepsi kullanılır');if(e.textContent!==t)e.textContent=t;}
 function renderList(){document.body.classList.toggle('tabI',tab==='i');{const sb=$('subBar');if(sb){const h=tab==='d'?subBar('d'):tab==='e'?subBar('e'):tab==='i'?subBar('i'):'';if(sb.innerHTML!==h)sb.innerHTML=h;}}
-  if(tab==='d'){const bi=balInfo();$('list').innerHTML=(dSub!=='dep'?(dSub==='camp'?campHtml():rdHtml()+certHtml()):balHtml(bi)+DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
+  if(tab==='d'){const bi=balInfo();$('list').innerHTML=(dSub!=='dep'?(dSub==='camp'?campHtml():rdHtml()+certHtml()):stHtml());if(0)(DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
     const lock=i>0&&S.lv[i-1]===0&&l===0;
     return `<div class="item${lock?' locked':''}" data-di="${i}"><div class="badge" style="background:${d.col}">${l}</div>
     <div><h3>${d.n}${bi.w===i?' <span class="tag r">'+LL('Bottleneck','Darboğaz')+'</span>':''}</h3><p>${S.brk&&S.brk.i===i?'<span class="brk">Broken</span> · ':''}${ordBusy()&&!lock?(()=>{const w=S.order.need-S.order.done,r1=rate();const nn=nOf(i);S.lv[i]+=nn;const r2=rate();S.lv[i]-=nn;return '<span class="pv">'+'Finish: '+(r1>.001?secs(w/r1):'—')+' → '+secs(w/r2)+'</span><br>';})():''}${l?fmt(deptRate(i)*effMul('prod')*achMul())+' work/s':d.d}${nm&&l?` · ×2 at level ${nm}`:''}</p>${nm?`<div class="mini"><i style="width:${(l-prev)/(nm-prev)*100}%"></i></div>`:''}</div>
@@ -996,7 +1036,7 @@ function renderList(){document.body.classList.toggle('tabI',tab==='i');{const sb
   else{$('list').innerHTML=(eSub==='off'?offHtml():EMPS.map((e,i)=>[e,i]).sort((a,b)=>a[0].c-b[0].c).map(([e,i])=>`<div class="item"><div>${face(e.f,48)}</div><div><h3>${e.n}</h3><p>${e.d}</p></div>
     ${S.emp[i]?trnBtn(i):`<button data-hire="${i}">${fmtM(empCost(i))}</button>`}</div>`).join(''));}
   updateButtons();modUI(true);}
-function updateButtons(){const mx=mult==='max';document.querySelectorAll('[data-buy]').forEach(b=>{const i=+b.dataset.buy;if(mx&&!b.dataset.lock){const t=buyLab(i);if(b.textContent!==t)b.textContent=t;}b.disabled=!!b.dataset.lock||(mx?maxN(i)<1:S.money<cost(i,mult));});modUI(false);
+function updateButtons(){const mx=mult==='max';document.querySelectorAll('[data-buy]').forEach(b=>{const i=+b.dataset.buy;if(b.classList.contains('snup')){const sp=b.lastChild,t=buyLab(i),n=b.firstChild,nt='+'+nOf(i);if(sp.textContent!==t)sp.textContent=t;if(n.textContent!==nt)n.textContent=nt;}else if(b.classList.contains('snop')){}else if(mx&&!b.dataset.lock){const t=buyLab(i);if(b.textContent!==t)b.textContent=t;}b.disabled=!!b.dataset.lock||(mx?maxN(i)<1:S.money<cost(i,mult));});modUI(false);
   document.querySelectorAll('[data-hire]').forEach(b=>{b.disabled=S.money<empCost(+b.dataset.hire);});
   document.querySelectorAll('[data-deco]').forEach(b=>{b.disabled=S.money<DECO[+b.dataset.deco].c;});
   document.querySelectorAll('[data-prod]').forEach(b=>{b.disabled=!!b.dataset.lock||S.money<PRODUCTS[+b.dataset.prod].c;});}
@@ -1004,6 +1044,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   if(b.dataset.rd){rdStart(b.dataset.rd);return;}
   if(b.dataset.cert){certStart();return;}
   if(b.dataset.camp){campBuy(b.dataset.camp);return;}
+  if(b.dataset.pile!==undefined){stCollect(+b.dataset.pile,b);return;}
   if(b.dataset.buy!==undefined){const i=+b.dataset.buy,n=nOf(i),c=cost(i,n);if(mult==='max'&&maxN(i)<1)return;if(S.money>=c){S.money-=c;const was=S.lv[i];S.lv[i]+=n;S.lb+=n;if(S.done>=1)S.ug=1;drawScene();bldFlash(i);if(was===0)sfx('build',20);
     if(was===0&&i===0)say('Our first department is open! Now we build pumps even while I nap.','Great',null);
     else if(nextMile(was)!==nextMile(S.lv[i]))say(DEPTS[i].n+' sped up! Production doubled. All part of my plan, of course.','Of course',null);}}
@@ -1050,12 +1091,12 @@ $('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(
   q.got=true;S.tdone++;const g=Math.max(1000,income()*120);gain(g);sfx('win',[30,50,30]);toast('Task complete! +'+fmtM(g));
   if(!S.q.all&&S.q.l.every(x=>x.got)){S.q.all=true;S.inv++;modal('All tasks done!','You earned a bonus investor: +10% production forever. Mr. Erol: "I always said you were my best employee. Today, at least."','Great');}
   updateTasks();updateUI();save();});
-const UNL=[['staff',()=>S.life>=1500,'New: Staff! Hire people to boost the factory.'],['tasks',()=>S.life>=3000,'New: Daily tasks! Finish all 3 for a bonus investor.'],
+const UNL=[['staff',()=>S.life>=1500,'New: Staff! Hire people to boost the factory.'],['tasks',()=>S.life>=3000,'New: Ms. Gülgün\'s targets! Finish the chain for +10% production forever.'],
   ['mor',()=>S.life>=8000,'New: Team morale! Happy staff build 25% faster.'],['prod',()=>S.life>=15000,'New: Products! Fancier pumps sell for more.'],
   ['fair',()=>S.life>=40000,'New: Trade fairs! One opens every few minutes.'],['style',()=>S.life>=20000,'New: Style! Dress up Mr. Erol and decorate the yard.'],['ipo',()=>S.life>=5e4,'New: Stock market! Trade shares and follow the news.']];
 const has=k=>(S.un||[]).includes(k);
 function applyUnl(){const vis={e:'staff',p:'prod',i:'ipo',s:'style'};document.querySelectorAll('.tabs button').forEach(b=>{const k=vis[b.dataset.tab];b.style.display=!k||has(k)?'':'none';});
-  $('tasksBox').style.display=has('tasks')?'':'none';$('news').classList.toggle('on',has('ipo'));if(has('ipo')&&!$('newsTx').textContent)$('newsTx').textContent='The market is open. News will appear here.';$('morBox').style.display=has('mor')?'':'none';}
+  $('tasksBox').style.display='none';$('news').classList.toggle('on',has('ipo'));if(has('ipo')&&!$('newsTx').textContent)$('newsTx').textContent='The market is open. News will appear here.';$('morBox').style.display=has('mor')?'':'none';}
 function unlocks(loud){if(!S.un)S.un=[];let ch=false;UNL.forEach(u=>{if(!has(u[0])&&u[1]()){S.un.push(u[0]);if(u[0]==='fair'&&S.nextFair<60)S.nextFair=60;if(u[0]==='ipo')newsT=3;if(u[0]==='mor')S.mor=100;ch=true;if(loud){say(u[2]+' Mr. Erol: "My idea, of course."','Nice',null);sfx('badge');}}});if(ch){applyUnl();save();}}
 const STK=[{t:'FRX',n:'Ferrox Steel',sec:['Steel','Çelik'],v:.018,dy:.0008},{t:'VLT',n:'Voltana Motors',sec:['Motors','Motorlar'],v:.022},{t:'VLV',n:'Valvio Valves',sec:['Valves','Vanalar'],v:.02,dy:.001},{t:'YPK',n:'Yapıkent Construction',sec:['Construction','İnşaat'],v:.026},
  {t:'TRB',n:'Turbo Diesel',tr:'Turbo Dizel',sec:['Diesel engines','Dizel motorlar'],v:.024,st:2},
@@ -1232,9 +1273,9 @@ function hotelDone(){const o=S.order,pen=latePen(o),pay=o.rev*(1-pen);gain(pay);
    rivals & M&A · Gülgün · R&D · offices · album · golden pump/skills/cat ·
    quiz/new tenders/UL-FM · line balance/campus · dealers/challenges ·
    seasons/events/megaproject · tidy (sub tabs, scene slot, toasts, intros) */
-function modTick(dt){gTick(dt);rdTick();offTick(dt);if(S.campT>0)S.campT-=dt;gpTick(dt);qzTick(dt);certTick();balTick(dt);seaTick(dt);megaTick();introTick(dt);}
+function modTick(dt){epTick();epUI();gTick(dt);rdTick();offTick(dt);if(S.campT>0)S.campT-=dt;gpTick(dt);qzTick(dt);certTick();balTick(dt);seaTick(dt);megaTick();introTick(dt);}
 let modT=0;
-function modUI(force){const n=performance.now();if(!force&&n-modT<250)return;modT=n;resUI();rdUI();kaanUI();offButtons();skUI();certUI();campBtns();dlUI();chUI();megaUI();}
+function modUI(force){stUI();const n=performance.now();if(!force&&n-modT<250)return;modT=n;resUI();rdUI();kaanUI();offButtons();skUI();certUI();campBtns();dlUI();chUI();megaUI();}
 /* ---------- Rival pump companies, open tenders, M&A ---------- */
 const RIVS=[[
  {t:'CRK',n:'Fortune Wheel Pumps',tr:'Çarkıfelek Pompa',pr:.84,tc:.42,vm:.6,col:'#d4a017',q:['"Fortune Wheel again! Their price is a lottery and somehow they always win it."','"Yine Çarkıfelek! Fiyatları piyango, nasılsa hep onlara çıkıyor."']},
@@ -1376,7 +1417,7 @@ function gqNew(){const ks=Object.keys(GQ).filter(k=>(!GQ[k].ok||GQ[k].ok())&&k!=
 function gqProg(){const g=S.gq;if(!g)return 0;return Math.max(0,GQ[g.k].m()-g.base);}
 let gqSig='';
 function gTick(dt){if(!gqOn())return;
-  if(!S.gq){S.gqWait=(S.gqWait||0)-dt;if(S.gqWait<=0)gqNew();}
+  if(!S.gq){}
   else if(!S.gq.ok){S.gq.left-=dt;if(gqProg()>=S.gq.need){S.gq.ok=1;sfx('badge');toast(LL('Quarterly target met! Collect your bonus.','Çeyrek hedefi tuttu! Primini al.'));}
     else if(S.gq.left<=0){S.gq=null;S.gqWait=180;toast(LL(GN()+': "No worries. Next quarter."',GN()+': "Olsun. Bir sonraki çeyrek."'));}}
   if(!stOn&&!gameOn&&!$('modal').classList.contains('on')&&!$('bubble').classList.contains('on')&&!(S.order&&S.order.stage==='test')){S.gvT=(S.gvT==null?900+Math.random()*600:S.gvT)-dt;if(S.gvT<=0){if(!slotFree())S.gvT=20;else{S.gvT=1500+Math.random()*900;slotTake();gVisit();}}}
@@ -1700,7 +1741,7 @@ const BALM=[[300,.25],[200,.2],[100,.15],[50,.1],[25,.05]];
 function balInfo(){const L=[0,1,2,3,4].map(i=>S.lv[i]||0),op=[0,1,2,3,4].filter(i=>L[i]>0);let mn=Infinity,mx=0,w=-1;op.forEach(i=>{if(L[i]<mn){mn=L[i];w=i;}if(L[i]>mx)mx=L[i];});
   const low=Math.min(...L),wl=L.indexOf(low),m=BALM.find(x=>low>=x[0]),b=m?m[1]:0,nx=[25,50,100,200,300].find(x=>low<x),r=op.length>=2?mn/mx:0;
   return {r,b,w:op.length>=2&&r<.8?w:-1,n:op.length,low,wl,nx,all:op.length===5};}
-function balMul(){return 1+balInfo().b;}
+function balMul(){return 1;}
 const dName=i=>LANG==='tr'?(TRD[DEPTS[i].n]||DEPTS[i].n):DEPTS[i].n;
 function balHtml(bi){if(bi.n<2)return '';const f=x=>LANG==='tr'?'%'+x:x+'%',bp=Math.round(bi.b*100);
   const prev=[0,25,50,100,200,300].filter(x=>x<=bi.low).pop(),pc=bi.nx?Math.round((bi.low-prev)/(bi.nx-prev)*100):100,nb=bi.nx?Math.round(BALM.find(x=>x[0]===bi.nx)[1]*100):0;
@@ -1708,9 +1749,9 @@ function balHtml(bi){if(bi.n<2)return '';const f=x=>LANG==='tr'?'%'+x:x+'%',bp=M
   else if(bi.nx)t=LL('Weakest: ','En zayıf: ')+'<b>'+dName(bi.wl)+'</b> ('+LL('Lv ','Sv ')+bi.low+'). '+LL('At level '+bi.nx+' the bonus becomes +'+nb+'%.',bi.nx+'. seviyede bonus +%'+nb+' olur.')+' '+LL('Upgrading never lowers production.','Hiçbir yükseltme üretimi düşürmez.');
   else t=LL('Every department is level 300+. Full bonus!','Bütün bölümler 300+ seviyede. Tam bonus!');
   return `<div class="ipo bal"><div class="mrow"><b>${LL('Line balance','Hat dengesi')}</b><span>${LL('bonus','bonus')} <b class="pos">+${f(bp)}</b>${bi.nx&&bi.all?' → +'+f(nb):''}</span></div><div class="prog"><i style="width:${pc}%;background:${bi.nx?'var(--yel)':'#2f9e5b'}"></i></div><p>${t}</p></div>`;}
-function crates(bi,W){if(bi.w<0)return '';const i=bi.w,x=i===0?16+W-34:DX[i][0]+6,n=bi.r<.35?4:bi.r<.6?3:2;let s='';for(let k=0;k<n;k++){const cx=x+(k%2)*13,cy=158-Math.floor(k/2)*11;s+=`<rect x="${cx}" y="${cy}" width="12" height="11" rx="1" fill="#c98d4a" stroke="#8a5a2b" stroke-width="1"/><path d="M${cx} ${cy+5.5} h12" stroke="#8a5a2b" stroke-width="1"/>`;}return s;}
+function crates(bi,W){return '';if(bi.w<0)return '';const i=bi.w,x=i===0?16+W-34:DX[i][0]+6,n=bi.r<.35?4:bi.r<.6?3:2;let s='';for(let k=0;k<n;k++){const cx=x+(k%2)*13,cy=158-Math.floor(k/2)*11;s+=`<rect x="${cx}" y="${cy}" width="12" height="11" rx="1" fill="#c98d4a" stroke="#8a5a2b" stroke-width="1"/><path d="M${cx} ${cy+5.5} h12" stroke="#8a5a2b" stroke-width="1"/>`;}return s;}
 let balWT=60;
-function balTick(dt){balWT-=dt;if(balWT>0)return;balWT=60;const bi=balInfo();if(bi.w<0||bi.r>=.5){if(bi.w<0)S.balWarn=-1;return;}if(S.balWarn===bi.w||!S.emp[0]||!slotFree())return;S.balWarn=bi.w;slotTake();
+function balTick(dt){return;balWT-=dt;if(balWT>0)return;balWT=60;const bi=balInfo();if(bi.w<0||bi.r>=.5){if(bi.w<0)S.balWarn=-1;return;}if(S.balWarn===bi.w||!S.emp[0]||!slotFree())return;S.balWarn=bi.w;slotTake();
   rizaShow(LL(dName(bi.w)+' is the bottleneck! Parts are piling up.',dName(bi.w)+' tıkandı! Kasalar birikiyor.'),3600);}
 /* campus */
 const CAMP={kan:{n:['Canteen','Kantin'],ic:'🍲',c:5e5,st:1,d:['Morale drops 8% slower per level','Seviye başına moral %8 daha yavaş düşer'],col:'#e0342b'},
@@ -1849,6 +1890,104 @@ function introTick(dt){introT-=dt;if(introT>0)return;introT=8;if(!S.intro)S.intr
   slotTake();S.intro.push(it.k);if(!S.newDot)S.newDot={};if(it.sec&&it.sec!==sec)S.newDot[it.sec]=1;if(it.sub){if(!S.newSub)S.newSub={};S.newSub[it.sub]=1;}
   say(it.who+': "'+LL(it.t[0],it.t[1])+'"',LL('Got it','Anladım'),null);sfx('badge');navUI();save();}
 $('subBar').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)subClick(b.dataset.sub);});
+/* ---- factory line stations (Office-style) ---- */
+const ST_EMP=[0,6,4,1,2,5],ST_T=[1.2,3,6,12,30,90],ST_WALL=['#7a3a2e','#8a5a2a','#7d6522','#2f5e44','#2a4766','#4b2c63'],ST_X=[150,160,165,160,175,155];
+const stHas=(l,a)=>l>=a;
+function stPile(){if(!S.pile||S.pile.length!==6)S.pile=[0,0,0,0,0,0];return S.pile;}
+const stAuto=i=>!!S.emp[ST_EMP[i]];
+function stMoney(i){return deptRate(i)*effMul('prod')*achMul()*(boosting()?S.bx:1)*morMul()*price()*divMul();}
+function stCycT(i){return ST_T[i]/mile(S.lv[i])**.5;}
+function stPerson(k){const e=EMPS[k],hd=face(e.f,44).replace('<circle cy="-3" r="23" fill="#ffe6b8"/>',''),coat=['#e0342b','#2f9e5b','#2b6cb0','#7b3fa0','#d4a017','#7b3fa0','#f08a24','#3b2416'][k];
+  return `<g class="snwk"><rect x="-17" y="-8" width="34" height="40" rx="12" fill="${coat}"/><rect x="-5" y="-8" width="10" height="16" fill="#fff" opacity=".85"/><circle cx="-19" cy="18" r="6" fill="${e.f.s}"/><circle cx="19" cy="18" r="6" fill="${e.f.s}"/><g transform="translate(-22,-52)">${hd}</g></g>`;}
+function stBills(){return `<svg viewBox="0 0 110 70" width="96" height="61">${[0,1,2,3,4].map(k=>`<g transform="translate(6,${48-k*9})"><rect width="98" height="20" rx="3" fill="${k%2?'#3fae3a':'#4cc043'}" stroke="#1f6b1a" stroke-width="2"/><circle cx="49" cy="10" r="6" fill="#d9ffcf"/><text x="49" y="14" font-size="10" font-weight="900" text-anchor="middle" fill="#1f6b1a">₺</text></g>`).join('')}</svg>`;}
+function stScene(i){const l=S.lv[i];return `<svg class="snsc" viewBox="0 0 390 190" preserveAspectRatio="xMidYMax meet">${stProps(i,l)}${stAuto(i)?`<g transform="translate(${ST_X[i]},150)">${stPerson(ST_EMP[i])}</g>`:''}</svg>`;}
+function stHtml(){stPile();return DEPTS.map((d,i)=>{const l=S.lv[i],lock=i>0&&S.lv[i-1]===0&&l===0,k=ST_EMP[i],en=LANG==='tr'?(TRD[EMPS[k].n]||EMPS[k].n):EMPS[k].n,nm=nextMile(l),pv=[0,25,50,100,200,300].filter(x=>x<=l).pop();
+  if(l===0)return `<div class="sn off" data-di="${i}" style="--wc:${ST_WALL[i]}"><div class="snw"></div><div class="snf"></div><div class="snlk"><h3>${dName(i)}</h3><p>${LANG==='tr'?(TRD[d.d]||d.d):d.d}</p><button class="snop" data-buy="${i}" ${lock?'data-lock="1"':''}>${lock?LL('Open ','Önce ')+dName(i-1)+LL(' first',''):LL('Open · ','Aç · ')+fmtM(cost(i,1))}</button></div></div>`;
+  return `<div class="sn" data-di="${i}" style="--wc:${ST_WALL[i]}"><div class="snw"></div><div class="snf"></div><div class="snsx" id="snsc${i}">${stScene(i)}</div>
+  ${stAuto(i)?'':`<button class="snhr" data-hire="${k}">${en} · ${LL('auto-collect','otomatik topla')}<br>${fmtM(empCost(k))}</button>`}
+  <div class="snpv" id="snpv${i}"></div>
+  <div class="snms"><i style="width:${nm?(l-pv)/(nm-pv)*100:100}%"></i><span>${nm?l+'/'+nm:LL('max speed','tam hız')}</span></div>
+  <button class="snup" data-buy="${i}"><b>+${nOf(i)}</b><span>${buyLab(i)}</span></button>
+  <button class="snpl" data-pile="${i}" id="snpl${i}">${stBills()}<b></b></button>
+  <div class="snpt"><span style="background:${d.col}"></span>${dName(i)}${S.brk&&S.brk.i===i?' <em class="brk">'+LL('Broken','Arızalı')+'</em>':''}<small>${LL('Lv ','Sv ')+l}</small></div>
+  <div class="sncy" id="sncy${i}"><i></i><u>⟳</u><b></b><em></em></div></div>`;}).join('');}
+let stSig='';
+function stUI(){if(tab!=='d'||dSub!=='dep')return;stPile();if(!S.pileTip&&S.pile.some(x=>x>1)){S.pileTip=1;toast(LL('Money is piling up at the station. Tap it to collect! Staff collect it for you.','Para istasyonda birikiyor. Dokun, kasaya geçsin! Çalışanını alırsan o toplar.'));}const t=performance.now()/1000,busy=ordBusy();
+  DEPTS.forEach((d,i)=>{if(S.lv[i]<1)return;const cy=$('sncy'+i);if(!cy)return;const T=stCycT(i),f=(t%T)/T,m=stMoney(i);
+    cy.classList.toggle('auto',stAuto(i));cy.querySelector('i').style.width=(busy?100:T<.3?100:f*100)+'%';cy.querySelector('b').textContent=busy?LL('for the order','siparişe çalışıyor'):T<.3?LL('fast!','hızlı!'):Math.max(1,Math.ceil((1-f)*T))+LL(' s',' sn');cy.querySelector('em').textContent=busy?'':fmtM(m*T);
+    const pl=$('snpl'+i),v=S.pile[i];pl.classList.toggle('on',v>0.5);if(v>0.5){const s=fmtM(v),b=pl.querySelector('b');if(b.textContent!==s)b.textContent=s;}
+    const pv=$('snpv'+i);let h='';if(busy){const o=S.order,w=o.need-o.done,r1=rate(),nn=nOf(i);S.lv[i]+=nn;const r2=rate();S.lv[i]-=nn;h=LL('Finish ','Bitiş ')+(r1>.001?secs(w/r1):'—')+' → '+secs(w/r2);}if(pv.textContent!==h)pv.textContent=h;});
+  const sig=DEPTS.map((_,i)=>S.lv[i]+':'+stAuto(i)+':'+[10,25,50].filter(x=>S.lv[i]>=x).length).join()+mult+LANG;if(sig!==stSig){stSig=sig;DEPTS.forEach((_,i)=>{const e=$('snsc'+i);if(e)e.innerHTML=stScene(i);});}}
+function stCollect(i,b){stPile();const v=S.pile[i];if(v<=0)return;S.pile[i]=0;S.colN=(S.colN||0)+1;S.money+=v;sfx('buy');if(b){const r=b.getBoundingClientRect();stFly('+'+fmtM(v),r.left+r.width/2,r.top);}updateUI&&updateUI();save();}
+function stFly(t,x,y){const d=document.createElement('div');d.className='snfly';d.textContent=t;d.style.left=(x-40)+'px';d.style.top=(y-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000);}
+function stProps(i,l){const L=[];
+ if(i===0){L.push(`<g transform="translate(40,150)"><rect x="-26" y="-56" width="52" height="56" rx="6" fill="#5c5c5c"/><rect x="-18" y="-40" width="36" height="22" rx="4" fill="#ff7a1a" class="snsp"/><rect x="-30" y="-62" width="60" height="8" rx="3" fill="#3d3d3d"/></g>`);
+  if(stHas(l,10))L.push(`<g transform="translate(96,160)"><path d="M-14 -24 h28 l-4 24 h-20z" fill="#7a7a7a"/><ellipse cy="-24" rx="14" ry="4" fill="#ffb020" class="snsp"/></g>`);
+  if(stHas(l,25))L.push(`<g transform="translate(300,74)"><rect x="-60" y="-4" width="120" height="8" fill="#f0c419"/><rect x="-4" y="4" width="3" height="30" fill="#333"/><path d="M-10 34 h20 l-4 8 h-12z" fill="#666"/></g>`);
+  if(stHas(l,50))L.push(`<g transform="translate(250,168)"><rect x="-22" y="-18" width="44" height="18" rx="3" fill="#8a6a4a"/><circle cx="-8" cy="-9" r="6" fill="#3d4a44"/><circle cx="8" cy="-9" r="6" fill="#3d4a44"/></g>`);}
+ if(i===1){L.push(`<g transform="translate(50,150)"><rect x="-34" y="-30" width="68" height="30" rx="4" fill="#5f6b73"/><rect x="-30" y="-46" width="18" height="16" fill="#47525a"/><rect x="-12" y="-40" width="34" height="6" rx="3" fill="#c9d2d8"/><circle cx="24" cy="-37" r="4" fill="#ffb020"/></g>`);
+  if(stHas(l,10))L.push(`<g transform="translate(250,160)"><rect x="-20" y="-58" width="40" height="58" rx="5" fill="#2f7fbf"/><rect x="-14" y="-50" width="28" height="18" rx="3" fill="#bfe6ff"/><rect x="-10" y="-26" width="20" height="4" fill="#ffd46e"/></g>`);
+  if(stHas(l,25))L.push(`<g transform="translate(300,160)"><rect x="-18" y="-26" width="36" height="26" fill="#6e5a46"/>${[0,1,2].map(k=>`<circle cx="${-9+k*9}" cy="-30" r="5" fill="#9aa6ad"/>`).join('')}</g>`);
+  if(stHas(l,50))L.push(`<g transform="translate(350,140)"><rect x="-14" y="-40" width="28" height="40" rx="4" fill="#e9e4da"/><rect x="-10" y="-34" width="20" height="12" fill="#2b9ad8"/></g>`);}
+ if(i===2){L.push(`<g transform="translate(60,160)"><rect x="-56" y="-26" width="112" height="10" rx="3" fill="#3d3d3d"/>${[-36,-12,12,36].map(x=>`<circle cx="${x}" cy="-16" r="5" fill="#777"/>`).join('')}<g transform="translate(-16,-58)"><rect width="30" height="24" rx="6" fill="#2f9e5b"/><rect x="30" y="6" width="18" height="12" rx="3" fill="#4a4f55"/></g></g>`);
+  if(stHas(l,10))L.push(`<g transform="translate(250,160)"><rect x="-26" y="-34" width="52" height="34" rx="3" fill="#8a6a4a"/><rect x="-20" y="-46" width="16" height="12" fill="#4a4f55"/><rect x="2" y="-44" width="18" height="10" rx="2" fill="#e0342b"/></g>`);
+  if(stHas(l,25))L.push(`<g transform="translate(320,72)"><rect x="-2" y="0" width="4" height="40" fill="#333"/><path d="M-12 40 h24 v10 h-24z" fill="#f0c419"/></g>`);
+  if(stHas(l,50))L.push(`<g transform="translate(350,162)"><rect x="-16" y="-20" width="32" height="20" fill="#c9a26b"/><rect x="-16" y="-40" width="32" height="20" fill="#d9b27b"/></g>`);}
+ if(i===3){L.push(`<g transform="translate(56,160)"><rect x="-40" y="-60" width="34" height="60" rx="8" fill="#3d7fbf"/><rect x="-36" y="-50" width="26" height="8" fill="#bfe6ff" opacity=".7"/><rect x="0" y="-22" width="44" height="22" rx="4" fill="#2f9e5b"/><circle cx="26" cy="-38" r="12" fill="#fff" stroke="#333" stroke-width="3"/><path d="M26 -38 l6 -6" stroke="#e0342b" stroke-width="2.5"/></g>`);
+  if(stHas(l,10))L.push(`<g transform="translate(250,160)"><rect x="-22" y="-62" width="44" height="62" rx="4" fill="#d8d2c8"/>${[0,1,2].map(k=>`<circle cx="${-10+k*10}" cy="-48" r="3" fill="${['#2f9e5b','#ffc23d','#e0342b'][k]}" class="snsp"/>`).join('')}<rect x="-14" y="-36" width="28" height="18" fill="#1d1510"/><path d="M-12 -24 l6 -6 l6 4 l6 -8 l6 4" stroke="#7dff7a" fill="none" stroke-width="1.5"/></g>`);
+  if(stHas(l,25))L.push(`<g transform="translate(320,160)"><rect x="-10" y="-80" width="8" height="80" fill="#6b7280"/><rect x="-30" y="-80" width="48" height="6" fill="#6b7280"/></g>`);
+  if(stHas(l,50))L.push(`<g transform="translate(360,150)"><path d="M0 0 q-6 -16 0 -30 q6 14 0 30" fill="#2b9ad8" opacity=".7"/></g>`);}
+ if(i===4){L.push(`<g transform="translate(70,160)"><rect x="-60" y="-50" width="76" height="44" rx="4" fill="#e9e4da"/><text x="-22" y="-22" font-size="13" font-weight="900" fill="#2f9e5b" text-anchor="middle">PUMPZ</text><rect x="16" y="-38" width="34" height="32" rx="5" fill="#2b6cb0"/><rect x="24" y="-32" width="16" height="12" fill="#bfe6ff"/><circle cx="-40" cy="-4" r="8" fill="#222"/><circle cx="34" cy="-4" r="8" fill="#222"/></g>`);
+  if(stHas(l,10))L.push(`<g transform="translate(250,162)"><rect x="-24" y="-8" width="48" height="8" fill="#a77b4f"/><rect x="-20" y="-30" width="18" height="22" fill="#c9a26b"/><rect x="2" y="-30" width="18" height="22" fill="#d9b27b"/></g>`);
+  if(stHas(l,25))L.push(`<g transform="translate(320,162)"><rect x="-16" y="-30" width="22" height="22" rx="3" fill="#f0c419"/><rect x="6" y="-48" width="4" height="40" fill="#333"/><circle cx="-10" cy="-4" r="6" fill="#222"/><circle cx="4" cy="-4" r="6" fill="#222"/></g>`);}
+ if(i===5){L.push(`<g transform="translate(56,150)"><circle cy="-30" r="30" fill="#2b9ad8"/><path d="M-20 -48 q10 6 6 16 q-8 4 -4 12 M8 -54 q12 8 4 20 q8 6 14 2 M-6 -6 q8 -8 18 -2" stroke="#2f9e5b" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="-4" y="0" width="8" height="12" fill="#6b5340"/><rect x="-18" y="10" width="36" height="6" rx="2" fill="#6b5340"/></g>`);
+  if(stHas(l,10))L.push(`<g transform="translate(250,160)"><rect x="-30" y="-26" width="60" height="26" rx="3" fill="#8a6a4a"/><rect x="-16" y="-44" width="30" height="18" rx="2" fill="#333"/><rect x="-13" y="-41" width="24" height="12" fill="#7dd3fc"/></g>`);
+  if(stHas(l,25))L.push(`<g transform="translate(320,150)">${['#e0342b','#2f9e5b','#2b6cb0'].map((c,k)=>`<g transform="translate(${k*16-16},0)"><rect y="-60" width="2" height="60" fill="#333"/><rect x="2" y="-60" width="12" height="9" fill="${c}"/></g>`).join('')}</g>`);}
+ return L.join('');}
+
+/* ---- Ms. Gülgün's episode chain ---- */
+const EPN=11;
+const epOn=()=>(S.done||0)>=1||S.lv[0]>=10;
+const epDN=i=>dName(i),epEN=k=>LANG==='tr'?(TRD[EMPS[k].n]||EMPS[k].n):EMPS[k].n;
+const campSum=()=>typeof CAMP==='undefined'?0:Object.keys(CAMP).reduce((a,k)=>a+cLv(k),0);
+const EPT={
+ lv:{ok:()=>DEPTS.some((_,i)=>S.lv[i]>0),mk:()=>{const o=DEPTS.map((_,i)=>i).filter(i=>S.lv[i]>0),i=o[Math.random()*o.length|0],l=S.lv[i],nm=nextMile(l);return {i,v:nm&&nm-l<=40?nm:l+20};},abs:1,m:t=>S.lv[t.i],tx:t=>LL(DEPTS[t.i].n+' to level '+t.v,epDN(t.i)+' '+t.v+'. seviye')},
+ open:{ok:()=>DEPTS.some((_,i)=>S.lv[i]===0&&(i===0||S.lv[i-1]>0)&&cost(i,1)<=Math.max(S.money,income()*900)),mk:()=>({i:DEPTS.findIndex((_,i)=>S.lv[i]===0&&(i===0||S.lv[i-1]>0)),v:1}),abs:1,m:t=>Math.min(1,S.lv[t.i]),tx:t=>LL('Open '+DEPTS[t.i].n,epDN(t.i)+' istasyonunu aç')},
+ hire:{ok:()=>ST_EMP.some((k,i)=>S.lv[i]>0&&!S.emp[k]&&empCost(k)<=Math.max(S.money*2,income()*1200)),mk:()=>{const c=ST_EMP.map((k,i)=>[k,i]).filter(([k,i])=>S.lv[i]>0&&!S.emp[k]&&empCost(k)<=Math.max(S.money*2,income()*1200));const [e]=c[Math.random()*c.length|0];return {e,v:1};},abs:1,m:t=>S.emp[t.e]?1:0,tx:t=>LL('Hire '+EMPS[t.e].n,epEN(t.e)+' ekibe katılsın')},
+ earn:{ok:()=>true,n:()=>{const v=Math.max(2000,income()*300),p=10**Math.floor(Math.log10(v));return Math.ceil(v/p)*p;},m:()=>S.life||0,mon:1,tx:t=>LL('Earn '+fmtM(t.n),fmtM(t.n)+' kazan')},
+ coll:{ok:()=>DEPTS.some((_,i)=>S.lv[i]>0&&!stAuto(i)),n:()=>[5,8,10][Math.random()*3|0],m:()=>S.colN||0,tx:t=>LL('Collect money from stations '+t.n+' times','İstasyonlardan '+t.n+' kez para topla')},
+ lb:{ok:()=>true,n:()=>[15,20,30][Math.random()*3|0],m:()=>S.lb||0,tx:t=>LL('Buy '+t.n+' station levels',t.n+' istasyon seviyesi al')},
+ del:{ok:()=>true,n:()=>1+(Math.random()*2|0),m:()=>S.done||0,tx:t=>LL('Deliver '+t.n+' order'+(t.n>1?'s':'')+' on time',t.n+' siparişi zamanında teslim et')},
+ tnd:{ok:()=>stageIdx()>=1&&S.tenderShown,n:()=>1,m:()=>S.refs||0,tx:()=>LL('Deliver a tender','Bir ihale teslim et')},
+ win:{ok:()=>stageIdx()>=1&&S.tenderShown,n:()=>1,m:()=>S.tWon||0,tx:()=>LL('Win an open tender','Bir açık ihale kazan')},
+ trd:{ok:()=>has('ipo'),n:()=>1,m:()=>S.trades||0,tx:()=>LL('Sell a stock with profit','Bir hisseyi kârla sat')},
+ fair:{ok:()=>has('fair'),n:()=>1,m:()=>S.fairs||0,tx:()=>LL('Join a trade fair','Bir fuara katıl')},
+ camp:{ok:()=>typeof campOn==='function'&&campOn(),n:()=>1,m:()=>campSum(),tx:()=>LL('Build or upgrade a campus building','Kampüste bir bina yap ya da büyüt')}};
+function epGen(){const L=[],cnt={};let last='';for(let j=0;j<EPN;j++){const ks=Object.keys(EPT).filter(k=>k!==last&&(cnt[k]||0)<(k==='lv'?3:k==='open'||k==='hire'?1:2)&&EPT[k].ok());const pref=j===0&&EPT.lv.ok()?'lv':ks[Math.random()*ks.length|0]||'earn';const k=pref;cnt[k]=(cnt[k]||0)+1;last=k;const q=EPT[k];L.push(Object.assign({k},q.abs?q.mk():{}));}
+  S.epL=L;S.epI=0;epAct();}
+function epAct(){const t=S.epL&&S.epL[S.epI];if(!t)return;const q=EPT[t.k];if(!q.abs){t.n=q.n();t.b=q.m(t);}}
+function epVal(t){const q=EPT[t.k];if(q.abs)return [Math.min(q.m(t),t.v),t.v];return [Math.max(0,Math.min(t.n,q.m(t)-t.b)),t.n];}
+const epRew=()=>Math.max(500,income()*120);
+function epTick(){if(!epOn())return;if(!S.ep)S.ep=1;if(!S.epL||!S.epL.length)epGen();if(S.gq)S.gq=null;
+  const t=S.epL[S.epI];if(!t)return;const [a,b]=epVal(t);if(a<b)return;
+  const r=epRew();gain(r);S.tdone=(S.tdone||0)+1;S.epI++;sfx('badge');epSig='';
+  if(S.epI>=EPN){const e=S.ep;S.ep=e+1;S.inv=(S.inv||0)+1;S.epL=null;sfx('win',[30,50,30]);
+    const Lq=[['You hit every target. Erol is telling everyone it was his plan.','Hedeflerin hepsini tutturdun. Erol herkese kendi planıymış gibi anlatıyor.'],['A fine episode. Let\'s keep this pace.','Güzel bir bölüm oldu. Bu tempoyu koruyalım.'],['Well done. Now, the next chapter.','Aferin. Şimdi sıradaki bölüm.']][Math.random()*3|0];
+    modal(LL('Episode '+e+' complete!','Bölüm '+e+' tamam!'),LL('Ms. Gülgün: "'+Lq[0]+'" Reward: +10% production forever. Episode '+(e+1)+' begins.','Gülgün Hanım: "'+Lq[1]+'" Ödül: kalıcı +%10 üretim. Bölüm '+(e+1)+' başlıyor.'),LL('Thank you, Ms. Gülgün','Teşekkürler, Gülgün Hanım'),null,'g');}
+  else{epAct();toast(LL('Target done! +','Hedef tamam! +')+fmtM(r));}
+  save();}
+let epSig='';
+function epUI(){const b=$('epBox');if(!b)return;const on=epOn()&&S.epL&&S.epL.length;if(!on){if(b.style.display!=='none')b.style.display='none';return;}if(b.style.display==='none')b.style.display='';
+  const t=S.epL[S.epI],nx=S.epL[S.epI+1],[a,c]=t?epVal(t):[0,1],q=t&&EPT[t.k];
+  const sig=[S.ep,S.epI,a,c,LANG].join('|');if(sig===epSig)return;epSig=sig;
+  const card=(x,cur)=>{if(!x)return `<div class="epc nx empty">${LL('Last target!','Son hedef!')}</div>`;const Q=EPT[x.k],tx=Q.abs?Q.tx(x):Q.tx(Object.assign({},x,{n:x.n||Q.n()}));
+    if(!cur)return `<div class="epc nx"><small>${LL('Next','Sıradaki')}</small><p>${tx}</p></div>`;
+    return `<div class="epc"><p>${tx}</p><div class="epbar"><i style="width:${Math.min(100,a/c*100)}%"></i><em>${Q.mon?fmtM(a)+' / '+fmtM(c):a+' / '+c}</em></div><small>${LL('Reward ','Ödül ')}${fmtM(epRew())}</small></div>`;};
+  b.innerHTML=`<div class="eph">${gSvg(34,54)}<div><b>${LL('Episode ','Bölüm ')+S.ep}</b><span>${LL("Ms. Gülgün's targets","Gülgün Hanım'ın hedefleri")}</span></div><span class="epn">${S.epI}/${EPN}</span></div>
+  <div class="epch">${S.epL.map((_,k)=>`<i class="${k<S.epI?'ok':k===S.epI?'cur':''}">${k<S.epI?'✓':''}</i>`).join('')}<b title="+10%">★</b></div>
+  <div class="epg">${card(t,1)}${card(nx,0)}</div>`;}
+Object.assign(TRD,{"New: Ms. Gülgün's targets! Finish the chain for +10% production forever.":"Yeni: Gülgün Hanım'ın hedefleri! Zinciri bitir, kalıcı +%10 üretim kazan."});
+
 let bSig='',detOpen=false;const oOpen={};
 const kv=(l,v,c)=>`<div><small>${l}</small><b${c?` class="${c}"`:''}>${v}</b></div>`;
 function comps(){return `<div class="steps"><span>⚙</span><span>Electric main pump: <b>our production</b></span><span>⛽</span><span>Diesel backup pump: <b>external supply</b></span><span>◎</span><span>Jockey pump: <b>from stock</b></span></div>`;}
@@ -1963,7 +2102,7 @@ function updateUI(){$('money').textContent=fmtM(S.money);$('moneyBox').classList
   orderUI();updateButtons();}
 
 function tick(){const now=performance.now(),dt=Math.min(1,(now-lastT)/1000);lastT=now;
-  produce(rate()*dt);S.money-=expenses()*dt;
+  produce(rate()*dt);S.money-=expenses()*dt;if(S.money<0&&S.pile){for(let i=0;i<6&&S.money<0;i++){const k=Math.min(S.pile[i]||0,-S.money);S.pile[i]-=k;S.money+=k;}}
   if(S.money<0){S.money+=S.money*.0004*dt;S.wasDebt=1;const lim=Math.max(3000,income()*900);
     if(S.money<-lim)S.money=-lim;}
   else if(S.wasDebt){S.wasDebt=0;S.surv=1;toast('Out of debt! The bank loan is paid off.');}
