@@ -1,7 +1,7 @@
 // Pumpz: offline support. Network first, cached copy when offline.
 // This file rarely needs to change; game updates are detected inside index.html.
-const CACHE = 'pumpz-v3';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.png', './icon-192.png', './icon-512.png',
+const CACHE = 'pumpz-v4';
+const FILES = ['./', './index.html', './style.css', './game.js', './manifest.webmanifest', './icon.png', './icon-192.png', './icon-512.png',
   './img/riza.webp', './img/riza_h.webp', './img/selin.webp', './img/selin_h.webp',
   './img/begum.webp', './img/begum_h.webp'];
 
