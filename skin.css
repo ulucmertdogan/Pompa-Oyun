@@ -1,0 +1,39 @@
+/* ---- Skin: warm cartoon look (outlines, chunky buttons, own icons). Visual only. ---- */
+:root{--ol:light-dark(#3b2a1e,#000);--ol2:light-dark(#3b2a1e2e,#0008);--cream:light-dark(#fff8ec,#2a201a)}
+body{background-color:var(--bg);background-image:radial-gradient(light-dark(#f3dfbf,#241a14) 1.2px,transparent 1.4px);background-size:18px 18px}
+h1{text-shadow:0 2px 0 light-dark(#ffffff,#000),0 3px 0 var(--ol2)}
+.big{text-shadow:0 3px 0 var(--ol2)}
+.prog{height:12px;border:2px solid var(--ol);background:var(--cream)}.prog i{background:repeating-linear-gradient(-45deg,#ffc23d 0 8px,#ffb020 8px 16px)}
+.scene{border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol)}
+.board,.item,.hrow,.nxt,.ipo,.stk,.sk,.guide,.dcard,.qcard,.offer,#morBox,.mor{border:2.5px solid var(--ol)!important;box-shadow:0 4px 0 var(--ol)!important}
+.board,.item,.hrow,.ipo,.stk,.sk{background:linear-gradient(var(--card),var(--cream))}
+.nxt{background:linear-gradient(light-dark(#e9fff7,#14302a),var(--card))}.nxt.hot{background:linear-gradient(light-dark(#fff0ec,#3a1c18),var(--card))}
+.nxt .nxI{border:2px solid var(--ol)}
+button{border:2.5px solid var(--ol);background:linear-gradient(#ff6a5c,#e0342b 55%,#c4241c);box-shadow:inset 0 3px 0 #ffffff55,0 4px 0 var(--ol);text-shadow:0 1px 0 #0003}
+.hrow,.sk,.nxt,.mult button,.subt button,.tabs button,.bnav button,.snpl,.pillC{text-shadow:none}
+button:active{transform:translateY(3px);box-shadow:inset 0 3px 0 #ffffff55,0 1px 0 var(--ol)}
+button:disabled{background:light-dark(#e6dccd,#3a2e25);color:var(--mute);border-color:light-dark(#b9a68e,#4a3a2e);box-shadow:0 3px 0 light-dark(#b9a68e,#000);text-shadow:none}
+button.ghost,.ghost{background:linear-gradient(#fff6e8,#f0dcc2);color:#3a2a20;box-shadow:inset 0 3px 0 #fff9,0 4px 0 var(--ol);text-shadow:none}
+.mult button{border:2.5px solid var(--ol);background:var(--cream);box-shadow:0 3px 0 var(--ol);text-shadow:none}
+.mult button.on{background:linear-gradient(#ffd46e,#ffb020);color:#2b1d14;box-shadow:inset 0 3px 0 #fff8,0 3px 0 var(--ol)}
+.subt,.tabs{border:2.5px solid var(--ol);background:var(--cream);box-shadow:0 3px 0 var(--ol)}
+.subt button,.tabs button{border:0;text-shadow:none;box-shadow:none;background:transparent}
+.subt button.on,.tabs button.on{background:linear-gradient(#ffd46e,#ffb020);color:#2b1d14;border:2px solid var(--ol);box-shadow:0 2px 0 var(--ol)}
+.sk{flex-direction:column!important;gap:2px!important;padding:5px 4px!important}.sk svg{max-height:32px;width:auto}
+.hrow{min-height:56px}.hic svg{width:30px;height:30px}
+.bnav{border-top:3px solid var(--ol);box-shadow:none;background:var(--cream)}
+.bnav button{border:0;background:transparent;text-shadow:none;box-shadow:none;color:var(--mute)}
+.bnav button b{filter:none;opacity:1;line-height:0;margin:2px 0 3px}.bnav button b svg{width:30px;height:30px;transition:transform .2s}
+.bnav button:not(.on) b svg{filter:saturate(.35);opacity:.7}
+.bnav button.on{background:linear-gradient(#ffe39a,#ffc23d);color:#2b1d14;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol)}
+.bnav button.on b svg{transform:translateY(-2px) scale(1.08)}
+.bnav button i{border:2px solid var(--cream)}
+#list .sn{border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol)}
+.snup{border:3px solid var(--ol)!important;box-shadow:inset 0 3px 0 #fff6,0 4px 0 var(--ol)!important}
+.snpt,.sncy{border:2px solid #000a}
+.snhr,.snop,.sntap{border:2.5px solid var(--ol)!important;box-shadow:0 3px 0 var(--ol)!important;text-shadow:none}
+.pillC{border:3px solid var(--ol)!important;box-shadow:inset 0 3px 0 #fff6,0 4px 0 var(--ol)!important}
+.toast{border:2.5px solid #000;box-shadow:0 4px 0 #0006}
+.modal .box{border:3px solid var(--ol);box-shadow:0 6px 0 var(--ol)}
+#svg rect,#svg path,#svg polygon{stroke:#3b2a1e;stroke-width:.7;stroke-linejoin:round;paint-order:stroke}
+#svg [opacity],#svg .smoke,#svg .smoke *,#svg .cloud *,#svg text,#svg .walk *,#svg .drive text{stroke:none}
