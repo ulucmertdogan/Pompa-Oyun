@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Pumpz otomatik test paketi.
+
+Kullanım:  python3 tests/run_tests.py            (tüm testler + tempo botu, ~5 dk)
+           python3 tests/run_tests.py --hizli    (tempo botu hariç, ~1 dk)
+Gereken:   pip install playwright && playwright install chromium
+Oyunu yerel bir HTTP sunucusunda (GitHub Pages gibi ayrı dosyalarla) açar.
+Ekran görüntüleri tests/out/ klasörüne yazılır.
+"""
+import sys, os, re, threading, functools, http.server, socketserver, time, random
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'tests', 'out'); os.makedirs(OUT, exist_ok=True)
+FAST = '--hizli' in sys.argv
+CHROME = next((p for p in ['/usr/bin/google-chrome', '/usr/bin/chromium'] if os.path.exists(p)), None)
+HOOK = "setInterval(tick,100);\n"
+
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT))
+PORT = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start()
+URL = f'http://127.0.0.1:{PORT}/index.html'
+GAME = open(os.path.join(ROOT, 'game.js'), encoding='utf-8').read()
+assert GAME.count(HOOK) == 1, 'game.js içindeki test bağlantı noktası bulunamadı'
+VER = re.search(r"const VER='([^']+)'", open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()).group(1)
+
+results = []
+def check(name, ok, info=''):
+    results.append((name, bool(ok), info)); print(('  ✓ ' if ok else '  ✗ ') + name + (f'  [{info}]' if info else ''), flush=True)
+
+def open_page(p, extra='', init='', lang='tr', vp=(390, 844)):
+    b = p.chromium.launch(executable_path=CHROME) if CHROME else p.chromium.launch()
+    ctx = b.new_context(viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=2, accept_downloads=True)
+    pg = ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    js = GAME.replace(HOOK, HOOK + "window.__E=x=>eval(x);\n" + extra + "\n", 1)
+    pg.route(re.compile(r'.*/game\.js(\?.*)?$'), lambda r: r.fulfill(body=js, content_type='application/javascript'))
+    pg.route(re.compile(r'.*/sw\.js$'), lambda r: r.fulfill(body='', content_type='application/javascript'))
+    pg.add_init_script(f"if(!sessionStorage.getItem('pzT')){{sessionStorage.setItem('pzT','1');localStorage.clear();localStorage.setItem('pompaLang','{lang}');indexedDB.deleteDatabase('pumpz');}}" + init)
+    pg.goto(URL); pg.wait_for_timeout(1500)
+    return b, pg, errs
+
+def E(pg, x): return pg.evaluate('x=>__E(x)', x)
+CL = "mq.length=0;$('modal').classList.remove('on');$('story').classList.remove('on');stOn=null;if(typeof epSc!=='undefined')epSc=null;document.querySelectorAll('.toast').forEach(t=>t.classList.remove('on'))"
+MID = "S.life=5e6;S.money=2e6;S.lv=[60,30,26,12,3,0];S.emp=S.emp.map((x,i)=>i<3);S.done=4;S.refs=1;S.tenderShown=1;S.guideDone=1;S.pileTip=1;S.story=[0,1,2,3,4,5,6,7,8,9,10,11,12];S.un=['staff','prod','ipo','style','tasks','fair','mor'];applyUnl();"
+
+def settle(pg, n=3):
+    for _ in range(n): pg.wait_for_timeout(600); E(pg, CL)
+
+with sync_playwright() as p:
+    print(f'Pumpz {VER} test ediliyor…')
+    # 1 — açılış ve ilk dakikalar
+    print('1. Açılış ve ilk oyun')
+    b, pg, errs = open_page(p)
+    check('Sürüm game.js ile aynı', E(pg, 'VER') == VER, VER)
+    pg.wait_for_timeout(4500)
+    check('Açılış sahnesi kendiliğinden kapanıyor', E(pg, "$('splash').classList.contains('out')"))
+    settle(pg)
+    check('Ana ekran Fabrika', E(pg, 'sec') == 'd')
+    check('İlk adım: Döküm\'ü aç', 'Döküm' in E(pg, "$('nxT').textContent"), E(pg, "$('nxT').textContent"))
+    E(pg, "$('nxt').click()"); pg.wait_for_timeout(300); E(pg, "document.querySelector('[data-buy=\"0\"]').click()"); settle(pg, 1)
+    check('Döküm açıldı', E(pg, 'S.lv[0]') == 1)
+    for _ in range(15): pg.click('.sntap', force=True); pg.wait_for_timeout(40)
+    check('Döküm\'e dokunmak pompa üretiyor', E(pg, 'S.taps') >= 15)
+    settle(pg, 2); pg.screenshot(path=f'{OUT}/01_ilk_ekran.png')
+    E(pg, "setSec('o')"); pg.wait_for_timeout(300); E(pg, "document.querySelector('[data-oacc]').click()"); settle(pg, 1)
+    check('İlk sipariş kabul edildi', E(pg, '!!S.order'))
+    E(pg, "setSec('d')")
+    for _ in range(60):
+        if E(pg, '!S.order'): break
+        pg.click('.sntap', force=True); pg.wait_for_timeout(60)
+    settle(pg, 2)
+    check('İlk sipariş teslim edildi', E(pg, 'S.done') >= 1)
+    check('Sipariş parası istasyonda bekliyor', E(pg, 'stTot()') > 0, E(pg, 'fmtM(stTot())'))
+    m0 = E(pg, 'S.money'); E(pg, "$('pillC').click()")
+    check('"Topla" parayı kasaya geçiriyor', E(pg, 'S.money') > m0 and E(pg, 'stTot()') < 1)
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
+    # 2 — ekonomi kuralları
+    print('2. Ekonomi kuralları')
+    b, pg, errs = open_page(p); settle(pg)
+    bad = E(pg, "(()=>{let bad=0;for(let t=0;t<300;t++){S.lv=[0,1,2,3,4].map(()=>Math.floor(Math.random()*320)).concat([0]);const i=Math.floor(Math.random()*5);const a=rate();S.lv[i]++;if(rate()<a-1e-9)bad++;}return bad})()")
+    check('Hiçbir yükseltme üretimi düşürmüyor (300 durum)', bad == 0, f'{bad} hata')
+    E(pg, "S.life=1e12;S.money=5.2e19;S.lv=[289,253,260,240,220,150];S.emp=S.emp.map(()=>true);S.done=40;S.guideDone=1;S.story=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];")
+    E(pg, "S.epL=[{k:'lv',i:2,v:273}].concat(Array(10).fill(0).map(()=>({k:'earn'})));S.epI=0;epSig=''"); pg.wait_for_timeout(500)
+    t = E(pg, 'S.epL[0]')
+    ok = t['k'] != 'lv' or E(pg, f"cost({t['i']},{t['v']}-S.lv[{t['i']}])<=epBud()*3")
+    check('Gülgün seviye hedefi paraya göre makul', ok, str(t))
+    if t['k'] == 'lv': check('Seviye hedefi ödülü maliyetin en az %30\'u', E(pg, 'epRew(S.epL[0])>=S.epL[0].c*.3'))
+    E(pg, "S.sk={r:Date.now()+3e5};S.money=1e30;(()=>{const f=S.offers.find(o=>o.kind!=='hotel')||S.offers[0];S.order=Object.assign({},f,{done:0,t:40,paid:f.cost,need:f.need*1e9});S.order.done=S.order.need-rate()*44;})()")
+    h = E(pg, 'ordHelp(S.order,44)')
+    lv0 = E(pg, 'S.lv.slice()'); E(pg, f"stGo('{h[1]}')")
+    check('"Yetişmiyor" önerisi gerçekten yetiştiriyor', h[1][0] == 'm' and E(pg, '(S.order.need-S.order.done)/rate()<=S.order.t'), h[0][:60])
+    E(pg, 'S.order.t=-25'); check('Gecikmiş siparişte ceza söyleniyor', '%' in E(pg, 'ordHelp(S.order,30)[0]'))
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
+    # 3 — Gülgün zinciri ve sahne
+    print('3. Gülgün Hanım\'ın bölüm zinciri')
+    b, pg, errs = open_page(p); E(pg, MID); settle(pg)
+    check('Zincir oluştu (11 hedef)', E(pg, 'S.epL&&S.epL.length') == 11)
+    inv0 = E(pg, 'S.inv||0')
+    for _ in range(14):
+        E(pg, "(()=>{const t=S.epL&&S.epL[S.epI];if(!t)return;const q=EPT[t.k];if(q.abs){if(t.k==='hire')S.emp[t.e]=true;else S.lv[t.i]=Math.max(S.lv[t.i],t.v);}else{const key={earn:'life',coll:'colN',lb:'lb',del:'done',tnd:'refs',win:'tWon',trd:'trades',fair:'fairs'}[t.k];if(key)S[key]=(S[key]||0)+t.n;else if(t.k==='camp')t.b=-99;}})()")
+        pg.wait_for_timeout(220)
+        if E(pg, 'S.ep') > 1: break
+    check('Zincir bitince bölüm atlıyor ve +%10 veriyor', E(pg, 'S.ep') == 2 and E(pg, 'S.inv||0') == inv0 + 1)
+    check('Erol & Gülgün sahnesi açılıyor', E(pg, "$('story').classList.contains('on')"), E(pg, "$('sTx').textContent")[:50])
+    pg.screenshot(path=f'{OUT}/03_bolum_sahnesi.png')
+    for _ in range(6): E(pg, "$('sNext').click()")
+    check('Sahne kapanıyor', not E(pg, "$('story').classList.contains('on')"))
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
+    # 4 — yedekleme
+    print('4. Yedekleme')
+    b, pg, errs = open_page(p); E(pg, MID + "S.life=5e6;S.intro={};S.bkLast=Date.now()-8*864e5;save()")
+    for _ in range(8):
+        pg.wait_for_timeout(700); E(pg, "mq.length=0;$('modal').classList.remove('on');$('story').classList.remove('on');stOn=null")
+        if E(pg, "$('gm').classList.contains('on')"): break
+    check('Haftalık Gülgün yedek hatırlatması', E(pg, "$('gm').classList.contains('on')") and 'Yedek' in E(pg, "$('gmT').textContent"))
+    try:
+        with pg.expect_download(timeout=5000) as d: pg.click('#gmY')
+        txt = open(d.value.path()).read(); check('Yedek dosyası iniyor', len(txt) > 100, d.value.suggested_filename)
+    except Exception as e: check('Yedek dosyası iniyor', False, str(e)[:60])
+    E(pg, 'idbSave(true)'); pg.wait_for_timeout(500); life = E(pg, 'S.life')
+    pg.evaluate("localStorage.removeItem('pompaFab');sessionStorage.removeItem('pzRest')"); pg.reload(); pg.wait_for_timeout(3000)
+    check('Kayıt silinince ikinci kopyadan geri geliyor', E(pg, 'S.life') >= life * .99, E(pg, 'fmtM(S.life)'))
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
+    # 5 — ekran görüntüleri (açık ve koyu tema)
+    print('5. Ekran görüntüleri')
+    for theme in ['light', 'dark']:
+        b, pg, errs = open_page(p); E(pg, MID + f"document.documentElement.dataset.theme='{theme}';"); settle(pg)
+        for s in 'doeim':
+            E(pg, f"setSec('{s}')"); E(pg, 'renderList()'); settle(pg, 1); pg.evaluate('window.scrollTo(0,0)')
+            pg.screenshot(path=f'{OUT}/05_{theme}_{s}.png')
+        ov = pg.evaluate("[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&b.scrollWidth>b.clientWidth+4).map(b=>b.textContent.trim().slice(0,20))")
+        check(f'Taşan buton yazısı yok ({theme})', not ov, ', '.join(ov[:4]))
+        check(f'Sayfa hatası yok ({theme})', not errs, '; '.join(errs[:2])); b.close()
+
+    # 6 — tempo botu
+    if not FAST:
+        print('6. Tempo botu (hızlandırılmış ~1,7 saat oyun)')
+        bot = open(os.path.join(ROOT, 'tests', 'bot.js'), encoding='utf-8').read()
+        init = "if(!window.__VT){let vt=0;const d0=Date.now();window.__VT={adv:ms=>{vt+=ms}};performance.now=()=>vt+1000;Date.now=()=>d0+vt;}"
+        b, pg, errs = open_page(p, extra=bot, init=init, lang='en'); first = None; t0 = time.time()
+        while E(pg, '__BOT.T()') < 2 * 3600:
+            for t, e in E(pg, '__BOT.run(1200,1)'):
+                if 'ABROAD' in e and first is None: first = t
+                if 'stage' in e or 'ABROAD' in e: print(f'     {t//3600}:{t%3600//60:02d}  {e}')
+            if first: break
+        check('İlk ülkeye 1:15–1:50 arasında varılıyor', first and 4500 <= first <= 6600, f'{first//60 if first else "—"} dk')
+        check('Botta sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
+bad = [r for r in results if not r[1]]
+print(f'\n{len(results)-len(bad)}/{len(results)} test geçti.' + (' Başarısız: ' + ', '.join(r[0] for r in bad) if bad else ''))
+sys.exit(1 if bad else 0)
