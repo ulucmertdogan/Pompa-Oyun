@@ -194,15 +194,17 @@ const expenses=()=>upkeep()+salaries();
 const netInc=()=>income()*divMul()-expenses();
 const valuation=()=>Math.max(1000,(baseRate()*price()*divMul()-expenses())*3600)*(S.sent||1);
 const offRate=()=>S.emp[3]?1:.5;
-const mile=l=>2.09**[25,50,100,200,300].filter(x=>l>=x).length;
-const nextMile=l=>[25,50,100,200,300].find(x=>l<x)||null;
+const mile=l=>2.09**[25,50,100,200,300].filter(x=>l>=x).length*2**Math.max(0,Math.floor((l-300)/100));
+const nextMile=l=>[25,50,100,200,300].find(x=>l<x)||(Math.floor(l/100)+1)*100;
 const deptRate=i=>S.lv[i]*DEPTS[i].r*mile(S.lv[i])*(S.brk&&S.brk.i===i?.5:1);
 const baseRate=()=>DEPTS.reduce((s,_,i)=>s+deptRate(i),0)*effMul('prod')*achMul();
 const boosting=()=>S.bt>0;
 const morMul=()=>has('mor')&&S.mor>=80?1.25:1;
 const rate=()=>baseRate()*(boosting()?S.bx:1)*morMul();
 const income=()=>rate()*price();
-const cost=(i,n)=>DEPTS[i].c*1.17**S.lv[i]*(1.17**n-1)/.17;
+/* level price: +17% per level up to level 200, then +G2 per level */
+const CK=200,G2=1.10;
+const cost=(i,n)=>{const c=DEPTS[i].c,a=S.lv[i],e=a+n,m=Math.max(0,Math.min(e,CK)-a),s=Math.max(a,CK),k=e-s;let t=m>0?c*1.17**a*(1.17**m-1)/.17:0;if(k>0)t+=c*1.17**CK*G2**(s-CK)*(G2**k-1)/(G2-1);return t;};
 const stT=i=>STAGES[i][0]*12**(S.cn||0);const stageIdx=()=>STAGES.reduce((a,s,i)=>S.life>=stT(i)?i:a,0);
 
 let AC=null,mGain=null;
@@ -648,6 +650,7 @@ function nxtUI(){const o=S.order;let h,go=null,hot=false,pr=0;const N=(a,b)=>'<b
   else if(o&&!ok&&o.kind!=='hotel'||o&&!ok&&o.kind==='hotel'&&o.done<o.need){const r=ordHelp(o,est);h=r[0];go=r[1];hot=r[2];}
   else if(gt){h=N(' ',' ')+gt[1]+LL(" (Ms. Gülgün's target)"," (Gülgün Hanım'ın hedefi)");go=gt[0];hot=true;}
   else if(hireI){const [k,i]=hireI;h=N(' Hire '+EMPS[k].n+' · auto-collect',' '+EMPS[k].n.split(' ').pop()+' işe al · otomatik toplar');go='d'+i;hot=true;}
+  else if(abEl()&&cheap>Math.max(S.money*3,income()*600)){h=o?N(' Factory has peaked. Finish this order, then open a new country (×3 production)',' Fabrika zirvede. Bu siparişi bitir, sonra yeni ülkeye geç (üretim ×3)'):N(' Factory has peaked. Open a new country: production ×3',' Fabrika zirvede. Yeni ülkeye geç: üretim ×3');go='ab';hot=!o;}
   else if(bd&&S.money>=bd.c){h=N(' '+(bd.open?'Open ':'Upgrade ')+DEPTS[bd.i].n+' · '+fmtM(bd.c),' '+dName(bd.i)+(bd.open?' istasyonunu aç · ':' yükselt · ')+fmtM(bd.c));go='d'+bd.i;hot=true;}
   else if(o){h=LL('Order: finish ','Sipariş: bitiş ')+(isFinite(est)?'~'+mmss(est):'—')+LL(' · due ',' · termin ')+mmss(o.t)+' ✓';go='o';}
   else if(bd){h=LL('Saving for ','Biriktiriyorsun: ')+dName(bd.i)+' · '+fmtM(bd.c);go='d'+bd.i;pr=S.money/bd.c;}
@@ -670,7 +673,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.mult button').forEach(b=>b.addEventListener('click',()=>{mult=b.dataset.m==='max'?'max':+b.dataset.m;document.querySelectorAll('.mult button').forEach(x=>x.classList.toggle('on',x===b));renderList();}));
 
 function matReserve(){if(S.order)return 0;let r=0;(S.offers||[]).forEach(f=>{let c=0;if(f.kind==='hotel')c=tPlan(f,'B').cost;else if(S.prod[f.p])c=f.cost||0;if(c<=S.money&&c>r)r=c;});return r;}
-function maxN(i){const b=S.money-matReserve(),c1=cost(i,1);if(b<c1)return 0;return Math.max(1,Math.floor(Math.log(1+b*.17/(DEPTS[i].c*1.17**S.lv[i]))/Math.log(1.17)));}
+function maxN(i){const b=S.money-matReserve();if(b<cost(i,1))return 0;let lo=1,hi=2;while(hi<5000&&cost(i,hi)<=b)hi*=2;while(hi-lo>1){const m=(lo+hi)>>1;if(cost(i,m)<=b)lo=m;else hi=m;}return lo;}
 function nOf(i){return mult==='max'?Math.max(1,maxN(i)):mult;}
 function buyLab(i){if(mult!=='max')return fmtM(cost(i,mult));const n=maxN(i);return n<1?fmtM(cost(i,1)):'×'+n+' · '+fmtM(cost(i,n));}
 function resUI(){const e=$('resN');if(!e)return;const on=mult==='max'&&tab==='d'&&dSub==='dep';e.style.display=on?'':'none';if(!on)return;const r=matReserve(),t=r>0?LL('Max keeps '+fmtM(r)+' aside for order materials','En fazla: sipariş malzemesi için '+fmtM(r)+' ayrıldı'):LL('Max spends what you have, nothing is needed for orders right now','En fazla: şu an siparişe para gerekmiyor, hepsi kullanılır');if(e.textContent!==t)e.textContent=t;}
@@ -1572,7 +1575,7 @@ function stOffice(){const g=S.emp[3],b=S.emp[7];if(!g&&!b)return '';const nm=k=>
   ${g?desk(46,3,`<rect x="50" y="70" width="26" height="14" rx="2" fill="#e9e4da" stroke="#555" stroke-width="1"/><rect x="53" y="72" width="20" height="5" fill="#9fe0b0"/><g fill="#555">${[0,1,2,3].map(k=>`<rect x="${54+k*5}" y="79" width="3" height="3"/>`).join('')}</g><rect x="2" y="78" width="18" height="6" fill="#fff"/><rect x="4" y="75" width="18" height="6" fill="#f3f3f3"/>`):''}
   ${b?desk(250,7,`<rect x="52" y="68" width="10" height="16" fill="#7b2e22"/><rect x="62" y="70" width="9" height="14" fill="#2f3e6e"/><rect x="71" y="66" width="9" height="18" fill="#1f6f6a"/><rect x="2" y="80" width="26" height="4" fill="#fff"/><path d="M6 80 l14 -8" stroke="#2b1d14" stroke-width="2"/>`):''}
   </svg><div class="snpt ofp"><span style="background:#1f6f6a"></span>${LL('Office','Ofis')}<small>${[g?nm(3):'',b?nm(7):''].filter(Boolean).join(' · ')}</small></div></div>`;}
-function stHtml(){stPile();return stOffice()+DEPTS.map((d,i)=>{const l=S.lv[i],lock=i>0&&S.lv[i-1]===0&&l===0,k=ST_EMP[i],en=EMPS[k].n.split(' ').pop(),nm=nextMile(l),pv=[0,25,50,100,200,300].filter(x=>x<=l).pop();
+function stHtml(){stPile();return stOffice()+DEPTS.map((d,i)=>{const l=S.lv[i],lock=i>0&&S.lv[i-1]===0&&l===0,k=ST_EMP[i],en=EMPS[k].n.split(' ').pop(),nm=nextMile(l),pv=l>=300?Math.floor(l/100)*100:[0,25,50,100,200,300].filter(x=>x<=l).pop();
   if(l===0)return `<div class="sn off" data-di="${i}" style="--wc:${ST_WALL[i]}"><div class="snw"></div><div class="snf"></div><div class="snlk"><h3>${dName(i)}</h3><p>${LANG==='tr'?(TRD[d.d]||d.d):d.d}</p><button class="snop" data-buy="${i}" ${lock?'data-lock="1"':''}>${lock?LL('Open ','Önce ')+dName(i-1)+LL(' first',''):LL('Open · ','Aç · ')+fmtM(cost(i,1))}</button></div></div>`;
   return `<div class="sn" data-di="${i}" style="--wc:${ST_WALL[i]}"><div class="snw"></div><div class="snf"></div><div class="snsx" id="snsc${i}" ${i===0?'data-tapst="1"':''}>${stScene(i)}</div>${i===0?'<button class="sntap" data-tapst="1">👆 '+LL('Tap: build pump','Dokun: pompa üret')+'</button>':''}
   ${stAuto(i)?'':`<button class="snhr" data-hire="${k}">${en} · ${LL('auto-collect','otomatik topla')}<br>${fmtM(empCost(k))}</button>`}
@@ -1703,7 +1706,7 @@ Object.assign(TRD,{"New: Ms. Gülgün's targets! Finish the chain for +10% produ
 
 $('pillC').addEventListener('click',e=>stCollectAll(e.currentTarget));
 /* ---- one home screen: next step + order/target strip ---- */
-function stGo(g){if(g==='pile'){stCollectAll($('pillC'));return;}if(g==='sk'){skUse('r');return;}if(g[0]==='m'){const i=+g.slice(1);setSec('d');dSub='dep';renderList();const pm=mult;mult='max';const b=document.querySelector('#list .snup[data-buy="'+i+'"]');if(b)b.click();mult=pm;renderList();openDept(i);return;}if(g==='o'||g==='ep'){setSec('o');const el=$(g==='ep'?'epBox':'board');if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}return;}if(g[0]==='d'){openDept(+g.slice(1));return;}}
+function stGo(g){if(g==='pile'){stCollectAll($('pillC'));return;}if(g==='ab'){setSec('o');const el=$('abroad');if(el){el.scrollIntoView({block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}return;}if(g==='sk'){skUse('r');return;}if(g[0]==='m'){const i=+g.slice(1);setSec('d');dSub='dep';renderList();const pm=mult;mult='max';const b=document.querySelector('#list .snup[data-buy="'+i+'"]');if(b)b.click();mult=pm;renderList();openDept(i);return;}if(g==='o'||g==='ep'){setSec('o');const el=$(g==='ep'?'epBox':'board');if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}return;}if(g[0]==='d'){openDept(+g.slice(1));return;}}
 function htopUI(){const h=$('htop');if(!h)return;const vis=tab==='d'&&dSub==='dep';h.style.display=vis?'':'none';if(!vis)return;const o=S.order;let a='';
   if(o){const pr=Math.min(1,o.done/o.need),r=rate(),est=r>.001?(o.need-o.done)/r:Infinity,ok=o.t<0?false:est<=o.t;
     a=`<button class="hrow" data-go="o"><span class="hic">${ICN.box}</span><span class="htx"><b>${LANG==='tr'?(TRD[o.c]||o.c):o.c}</b><small>${o.kind==='hotel'&&o.stage==='test'?LL('Acceptance test','Kabul testi'):o.t<0?LL('Late!','Gecikti!'):LL('Finish ','Bitiş ')+(isFinite(est)?'~'+mmss(est):'—')+LL(' · Due ',' · Termin ')+mmss(o.t)+(ok?' ✓':' ⚠')}</small></span><span class="hbar"><i style="width:${(pr*100).toFixed(1)}%;background:${o.t<0||!ok?'var(--red)':'#2f9e5b'}"></i></span></button>`;}

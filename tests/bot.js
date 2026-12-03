@@ -26,7 +26,7 @@ function step(){
   if(has('ipo')){rivInit();for(const r of rivAct()){const own=S.rown[r.t]||0;if(own>=.51){const c=premium(r);if(S.money-reserve>c){acquire(r,c);L.push([T,'ACQUIRE '+r.t+' for '+fmtM(c)]);}}else{const c=.1*rivVal(r);if(S.money-reserve>c*2){S.money-=c;S.rown[r.t]=Math.min(.51,own+.1);}}}}
   if(S.emp[4]){const R=rdInit();if(!R.cur){for(const k of ['u','t','i']){const j=R.d[k]||0;if(j<5&&S.money-reserve>rdCost(k,j)){rdStart(k);L.push([T,'RD '+k+j]);break;}}}}
   if(certOn()&&!S.certCur&&(S.cert||0)<5&&S.money-reserve>CERT[S.cert||0][2]){certStart();L.push([T,'CERT '+(S.cert||0)]);}
-  if(abOK()){$('abB').click();if(gmOk)$('gmY').click();}
+  if(abOK()&&!(window.__NOAB&&(S.cn||0)>=window.__NOAB)){$('abB').click();if(gmOk)$('gmY').click();}
   if(bchoice){const bb=document.querySelector('#bch button');if(bb)bb.click();}
   if(S.gq&&S.gq.ok&&$('gqB'))$('gqB').click();if($('gvis').classList.contains('on')&&!$('gvis').dataset.r)$('gvis').click();$('gm').classList.remove('on');
   const st=stageIdx(),m=(S.map||[]).length,cn=S.cn||0;

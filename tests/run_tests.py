@@ -93,6 +93,11 @@ with sync_playwright() as p:
     lv0 = E(pg, 'S.lv.slice()'); E(pg, f"stGo('{h[1]}')")
     check('"Yetişmiyor" önerisi gerçekten yetiştiriyor', h[1][0] == 'm' and E(pg, '(S.order.need-S.order.done)/rate()<=S.order.t'), h[0][:60])
     E(pg, 'S.order.t=-25'); check('Gecikmiş siparişte ceza söyleniyor', '%' in E(pg, 'ordHelp(S.order,30)[0]'))
+    E(pg, "S.order=null;S.money=1e15;S.lv=[289,253,260,240,220,150];S.map=[0,1,2,3,4,5,6,7];S.life=1e30;S.offers=[]")
+    pg.wait_for_timeout(500)
+    check('Fabrika zirvedeyken yeni ülke öneriliyor', 'ülke' in E(pg, "$('nxT').textContent") or E(pg, 'stageIdx()') < 4, E(pg, "$('nxT').textContent")[:60])
+    check('300 sonrası her 100 seviyede ×2', E(pg, 'mile(400)/mile(399)') == 2 and E(pg, 'nextMile(310)') == 400)
+    check('İlk 200 seviyede fiyatlar değişmedi', abs(E(pg, '(()=>{const a=S.lv[1];S.lv[1]=150;const c=cost(1,10);S.lv[1]=a;return c/(1500*1.17**150*(1.17**10-1)/.17)})()') - 1) < 1e-9)
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
     # 3 — Gülgün zinciri ve sahne
