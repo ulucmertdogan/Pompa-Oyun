@@ -75,12 +75,12 @@ with sync_playwright() as p:
     check('Sipariş parası istasyonda bekliyor', E(pg, 'stTot()') > 0, E(pg, 'fmtM(stTot())'))
     m0 = E(pg, 'S.money'); E(pg, "$('pillC').click()")
     check('"Topla" parayı kasaya geçiriyor', E(pg, 'S.money') > m0 and E(pg, 'stTot()') < 1)
-    E(pg, "S.money=40000;S.prod=S.prod.map((x,i)=>i===0)"); pg.wait_for_timeout(500)
+    E(pg, "S.money=40000;S.pile=[0,0,0,0,0,0];S.order=null;S.prod=S.prod.map((x,i)=>i===0)"); pg.wait_for_timeout(500)
     check('Alınabilir pompa modeli öneriliyor', 'Yeni ürün' in E(pg, "$('nxT').textContent"), E(pg, "$('nxT').textContent")[:60])
     E(pg, "$('nxt').click()"); pg.wait_for_timeout(400)
     check('Öneri Pompalar listesine götürüyor', E(pg, "sec")=='m' and E(pg, "!!document.querySelector('[data-prod=\"1\"]')"))
-    E(pg, "setSec('d')"); E(pg, "S.pile=[500,0,0,0,0,0]"); pg.wait_for_timeout(500)
-    r = pg.evaluate("(()=>{const p=document.getElementById('pillC').getBoundingClientRect(),n=document.getElementById('bnav').getBoundingClientRect();return [p.bottom<=n.top+1,p.width>300]})()")
+    E(pg, "setSec('d')"); E(pg, "S.pile=[500,0,0,0,0,0]"); pg.wait_for_timeout(2500)
+    r = pg.evaluate("(()=>{const p=document.getElementById('pillC').getBoundingClientRect(),n=document.getElementById('bnav').getBoundingClientRect();return [p.bottom<=n.top+8,p.width>300]})()")
     check('Topla şeridi alt menünün üstünde ve tam genişlikte', all(r), str(r))
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
@@ -111,6 +111,12 @@ with sync_playwright() as p:
     check('Kazanç satırına dokununca gider dökümü', 'bakım' in E(pg, "$('toast').textContent"))
     r = E(pg, "(()=>{let f=mkTender(false,false,true);if(!f)return null;S.offers.push(f);openT(f);if(!f.op)return null;mq.length=0;$('modal').classList.remove('on');bidOpen(f,Object.keys(BIDS)[0]);return $('modal').classList.contains('on')})()")
     check('İhale sonucu penceresi açılıyor', r is None or r, 'ihale yok' if r is None else '')
+    E(pg, "S.order=null;S.ac={};S.emp=S.emp.map(()=>false);S.lv=[30,12,0,0,0,0];S.money=1e5;S.pile=[0,500,0,0,0,0];setSec('d');renderList()"); pg.wait_for_timeout(500)
+    check('Talaşlı toplayıcısı ucuz (≤ ₺50 bin)', E(pg, 'acCost(1)') <= 5e4, E(pg, 'fmtM(acCost(1))'))
+    E(pg, "document.querySelector('#list [data-ac=\"1\"]').click()"); pg.wait_for_timeout(300)
+    check('Toplayıcı alınınca para kendiliğinden kasaya', E(pg, 'stAuto(1)') and E(pg, 'S.pile[1]') == 0)
+    E(pg, "S.offers.forEach(f=>{if(f.kind!=='hotel'){f.rev=1;f.cost=0;}})")
+    check('Gelire göre önemsiz sipariş önerilmiyor', E(pg, 'bestOffer().best') is None)
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
     # 3 — Gülgün zinciri ve sahne

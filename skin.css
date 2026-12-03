@@ -49,3 +49,5 @@ body.hasPill main{padding-bottom:150px}
 .item.flash{animation:snflash 1s 2}
 
 #rate{cursor:pointer}#rate.neg{color:var(--red)}
+
+.item p.sta{color:#2f9e5b;font-weight:700;font-size:13px;margin-top:2px}
