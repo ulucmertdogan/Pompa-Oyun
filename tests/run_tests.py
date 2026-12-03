@@ -75,6 +75,13 @@ with sync_playwright() as p:
     check('Sipariş parası istasyonda bekliyor', E(pg, 'stTot()') > 0, E(pg, 'fmtM(stTot())'))
     m0 = E(pg, 'S.money'); E(pg, "$('pillC').click()")
     check('"Topla" parayı kasaya geçiriyor', E(pg, 'S.money') > m0 and E(pg, 'stTot()') < 1)
+    E(pg, "S.money=40000;S.prod=S.prod.map((x,i)=>i===0)"); pg.wait_for_timeout(500)
+    check('Alınabilir pompa modeli öneriliyor', 'Yeni ürün' in E(pg, "$('nxT').textContent"), E(pg, "$('nxT').textContent")[:60])
+    E(pg, "$('nxt').click()"); pg.wait_for_timeout(400)
+    check('Öneri Pompalar listesine götürüyor', E(pg, "sec")=='m' and E(pg, "!!document.querySelector('[data-prod=\"1\"]')"))
+    E(pg, "setSec('d')"); E(pg, "S.pile=[500,0,0,0,0,0]"); pg.wait_for_timeout(500)
+    r = pg.evaluate("(()=>{const p=document.getElementById('pillC').getBoundingClientRect(),n=document.getElementById('bnav').getBoundingClientRect();return [p.bottom<=n.top+1,p.width>300]})()")
+    check('Topla şeridi alt menünün üstünde ve tam genişlikte', all(r), str(r))
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
     # 2 — ekonomi kuralları
@@ -93,7 +100,7 @@ with sync_playwright() as p:
     lv0 = E(pg, 'S.lv.slice()'); E(pg, f"stGo('{h[1]}')")
     check('"Yetişmiyor" önerisi gerçekten yetiştiriyor', h[1][0] == 'm' and E(pg, '(S.order.need-S.order.done)/rate()<=S.order.t'), h[0][:60])
     E(pg, 'S.order.t=-25'); check('Gecikmiş siparişte ceza söyleniyor', '%' in E(pg, 'ordHelp(S.order,30)[0]'))
-    E(pg, "S.order=null;S.money=1e15;S.lv=[289,253,260,240,220,150];S.map=[0,1,2,3,4,5,6,7];S.life=1e30;S.offers=[]")
+    E(pg, "S.order=null;S.prod=S.prod.map(()=>true);S.money=1e15;S.lv=[289,253,260,240,220,150];S.map=[0,1,2,3,4,5,6,7];S.life=1e30;S.offers=[]")
     pg.wait_for_timeout(500)
     check('Fabrika zirvedeyken yeni ülke öneriliyor', 'ülke' in E(pg, "$('nxT').textContent") or E(pg, 'stageIdx()') < 4, E(pg, "$('nxT').textContent")[:60])
     check('300 sonrası her 100 seviyede ×2', E(pg, 'mile(400)/mile(399)') == 2 and E(pg, 'nextMile(310)') == 400)

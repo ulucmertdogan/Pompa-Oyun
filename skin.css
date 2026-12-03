@@ -37,3 +37,13 @@ button.ghost,.ghost{background:linear-gradient(#fff6e8,#f0dcc2);color:#3a2a20;bo
 .modal .box{border:3px solid var(--ol);box-shadow:0 6px 0 var(--ol)}
 #svg rect,#svg path,#svg polygon{stroke:#3b2a1e;stroke-width:.7;stroke-linejoin:round;paint-order:stroke}
 #svg [opacity],#svg .smoke,#svg .smoke *,#svg .cloud *,#svg text,#svg .walk *,#svg .drive text{stroke:none}
+
+/* Topla: full-width bar above the bottom menu; content gets room under it */
+.pillC{left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom) + 72px);justify-content:center;border-radius:16px;padding:8px 14px;flex-wrap:wrap;gap:4px 8px}
+.pillC small{flex-basis:100%;text-align:center;font-size:11.5px;font-weight:700;opacity:.9;margin-top:-2px}
+.pillC.first{animation:snpop .5s,pcPulse 1.4s .5s 4}@keyframes pcPulse{50%{box-shadow:inset 0 3px 0 #fff6,0 4px 0 var(--ol),0 0 0 7px #4cc04355}}
+body.hasPill main{padding-bottom:150px}
+@media(min-width:900px){.pillC{left:auto!important;right:16px!important;bottom:16px}body.hasPill main{padding-bottom:90px}}
+.snop[data-lock]{background:light-dark(#e6dccd,#3a2e25)!important;color:var(--mute)!important;box-shadow:0 3px 0 light-dark(#b9a68e,#000)!important;border-color:light-dark(#b9a68e,#4a3a2e)!important}
+.sntf{font-size:22px}
+.item.flash{animation:snflash 1s 2}
