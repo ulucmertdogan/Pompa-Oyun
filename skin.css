@@ -47,3 +47,5 @@ body.hasPill main{padding-bottom:150px}
 .snop[data-lock]{background:light-dark(#e6dccd,#3a2e25)!important;color:var(--mute)!important;box-shadow:0 3px 0 light-dark(#b9a68e,#000)!important;border-color:light-dark(#b9a68e,#4a3a2e)!important}
 .sntf{font-size:22px}
 .item.flash{animation:snflash 1s 2}
+
+#rate{cursor:pointer}#rate.neg{color:var(--red)}

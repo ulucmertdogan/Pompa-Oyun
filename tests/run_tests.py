@@ -105,6 +105,12 @@ with sync_playwright() as p:
     check('Fabrika zirvedeyken yeni ülke öneriliyor', 'ülke' in E(pg, "$('nxT').textContent") or E(pg, 'stageIdx()') < 4, E(pg, "$('nxT').textContent")[:60])
     check('300 sonrası her 100 seviyede ×2', E(pg, 'mile(400)/mile(399)') == 2 and E(pg, 'nextMile(310)') == 400)
     check('İlk 200 seviyede fiyatlar değişmedi', abs(E(pg, '(()=>{const a=S.lv[1];S.lv[1]=150;const c=cost(1,10);S.lv[1]=a;return c/(1500*1.17**150*(1.17**10-1)/.17)})()') - 1) < 1e-9)
+    E(pg, "S.order=null;S.lv=[60,30,26,12,3,0];S.emp=S.emp.map((x,i)=>i<3)"); pg.wait_for_timeout(400)
+    check('Üstte net kazanç yazıyor', 'net' in E(pg, "$('rate').textContent"), E(pg, "$('rate').textContent"))
+    E(pg, "tq.length=0;$('rate').click()"); pg.wait_for_timeout(600)
+    check('Kazanç satırına dokununca gider dökümü', 'bakım' in E(pg, "$('toast').textContent"))
+    r = E(pg, "(()=>{let f=mkTender(false,false,true);if(!f)return null;S.offers.push(f);openT(f);if(!f.op)return null;mq.length=0;$('modal').classList.remove('on');bidOpen(f,Object.keys(BIDS)[0]);return $('modal').classList.contains('on')})()")
+    check('İhale sonucu penceresi açılıyor', r is None or r, 'ihale yok' if r is None else '')
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
     # 3 — Gülgün zinciri ve sahne

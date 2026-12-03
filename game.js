@@ -1753,6 +1753,8 @@ const ICN={
 function skinIcons(){document.querySelectorAll('.bnav button').forEach(b=>{const k=b.dataset.sec,el=b.querySelector('b');if(ICN[k]&&el)el.innerHTML=ICN[k];});
 }
 skinIcons();
+function toastNow(t){const e=$('toast');e.textContent=t;e.classList.add('on');tqOn=true;clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.remove('on');setTimeout(tqNext,450);},4200);}
+$('rate').addEventListener('click',()=>{const inc=income()*divMul(),up=upkeep(),sl=salaries(),ob=S.order&&S.order.done<S.order.need;toastNow((ob?LL('During an order the line works for the order; sales pause. ','Sipariş sürerken hat siparişe çalışır, satış durur. '):'')+LL('Sales ','Satış ')+(ob?'0':'+'+fmtM(inc))+LL('/s · upkeep −','/sn · bakım −')+fmtM(up)+LL('/s · salaries −','/sn · maaş −')+fmtM(sl)+LL('/s','/sn'));});
 let bSig='',detOpen=false;const oOpen={};
 const kv=(l,v,c)=>`<div><small>${l}</small><b${c?` class="${c}"`:''}>${v}</b></div>`;
 function comps(){return `<div class="steps"><span>⚙</span><span>Electric main pump: <b>our production</b></span><span>⛽</span><span>Diesel backup pump: <b>external supply</b></span><span>◎</span><span>Jockey pump: <b>from stock</b></span></div>`;}
@@ -1873,7 +1875,7 @@ function daily(){questsCheck();const t=dstr(new Date());if(S.dy.d===t)return;con
 
 /* ---------- main loop ---------- */
 let lastT=performance.now(),saveAcc=0,lastStage=stageIdx();
-function updateUI(){$('money').textContent=fmtM(S.money);$('moneyBox').classList.toggle('debt',S.money<0);$('rate').textContent=fmt(rate())+' work/s · '+(S.order&&S.order.done<S.order.need?'on order':fmtM(netInc())+'/s');
+function updateUI(){$('money').textContent=fmtM(S.money);$('moneyBox').classList.toggle('debt',S.money<0);{const ob=S.order&&S.order.done<S.order.need,ex=expenses(),w=fmt(rate())+LL(' work/s',' iş/sn'),t=ob?(ex>0?w+' · '+LL('on order · costs −','siparişte · gider −')+fmtM(ex)+LL('/s','/sn'):w+' · '+LL('on order','siparişte')):w+' · '+LL('net ','net ')+fmtM(netInc())+LL('/s','/sn');const r=$('rate');if(r.textContent!==t)r.textContent=t;r.classList.toggle('neg',ob&&ex>0);}
   const st=stageIdx();$('stage').textContent=STAGES[st][1];
   if(st<STAGES.length-1){const a=stT(st),z=stT(st+1),p=Math.min(1,(S.life-a)/(z-a));$('prog').style.width=p*100+'%';$('plab').textContent='Next: '+STAGES[st+1][1];$('ppct').textContent=Math.floor(p*100)+'%';}
   else{$('prog').style.width='100%';$('plab').textContent='You made it to the top!';$('ppct').textContent='';}
