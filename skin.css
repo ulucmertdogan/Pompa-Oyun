@@ -51,3 +51,15 @@ body.hasPill main{padding-bottom:150px}
 #rate{cursor:pointer}#rate.neg{color:var(--red)}
 
 .item p.sta{color:#2f9e5b;font-weight:700;font-size:13px;margin-top:2px}
+
+.negBox{width:min(92vw,420px);background:var(--card);color:var(--ink);border:3px solid var(--ol);border-radius:20px;box-shadow:0 6px 0 var(--ol);padding:14px;display:flex;flex-direction:column;gap:12px}
+.negBox[hidden]{display:none}
+.nhd{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:var(--mute)}
+.npat{display:flex;align-items:center;gap:4px}.npat i{width:12px;height:12px;border-radius:50%;background:var(--line);border:2px solid var(--ol)}.npat i.on{background:#2f9e5b}
+.nwho{display:flex;gap:12px;align-items:flex-start}.nwho b{font-size:16px}.nface{flex:none;width:68px;height:68px;border-radius:50%;background:var(--cream);border:3px solid var(--ol);display:grid;place-items:center;overflow:hidden;transition:transform .2s}
+.nface.happy{background:#d9f7c9;transform:rotate(-6deg)}.nface.mad{background:#ffd5cf;animation:nshake .35s}@keyframes nshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.nsay{margin:6px 0 0;background:var(--cream);border:2px solid var(--ol);border-radius:4px 14px 14px 14px;padding:8px 10px;font-size:14.5px;line-height:1.35}
+.nreq{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px}.nreq>div{background:var(--cream);border:2px solid var(--ol);border-radius:12px;padding:6px 8px;display:flex;flex-direction:column}
+.nreq small{font-size:11px;color:var(--mute);font-weight:700}.nreq b{font-size:14px}.nreq em{font-style:normal;font-size:12px;font-weight:800;color:#2f9e5b}
+.nbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nbtn button{min-height:46px;font-size:14.5px}.nbtn button:first-child:last-child{grid-column:1/-1}
+.nreq em.neg{color:#c4472b}

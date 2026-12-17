@@ -75,7 +75,7 @@ with sync_playwright() as p:
     check('Sipariş parası istasyonda bekliyor', E(pg, 'stTot()') > 0, E(pg, 'fmtM(stTot())'))
     m0 = E(pg, 'S.money'); E(pg, "$('pillC').click()")
     check('"Topla" parayı kasaya geçiriyor', E(pg, 'S.money') > m0 and E(pg, 'stTot()') < 1)
-    E(pg, "S.money=40000;S.pile=[0,0,0,0,0,0];S.order=null;S.prod=S.prod.map((x,i)=>i===0)"); pg.wait_for_timeout(500)
+    E(pg, "S.money=40000;S.pile=[0,0,0,0,0,0];S.order=null;S.prod=S.prod.map((x,i)=>i===0)"); pg.wait_for_timeout(500); E(pg, "S.pile=[0,0,0,0,0,0];nxtUI()")
     check('Alınabilir pompa modeli öneriliyor', 'Yeni ürün' in E(pg, "$('nxT').textContent"), E(pg, "$('nxT').textContent")[:60])
     E(pg, "$('nxt').click()"); pg.wait_for_timeout(400)
     check('Öneri Pompalar listesine götürüyor', E(pg, "sec")=='m' and E(pg, "!!document.querySelector('[data-prod=\"1\"]')"))
@@ -133,6 +133,23 @@ with sync_playwright() as p:
     pg.screenshot(path=f'{OUT}/03_bolum_sahnesi.png')
     for _ in range(6): E(pg, "$('sNext').click()")
     check('Sahne kapanıyor', not E(pg, "$('story').classList.contains('on')"))
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
+    # 3b — fuar pazarlık masası
+    print('3b. Fuar pazarlık masası')
+    b, pg, errs = open_page(p); E(pg, MID); settle(pg)
+    E(pg, "$('game').classList.add('on');$('grid').style.display='none';$('negBox').hidden=false;window.__W=-1;negStart(3,w=>{window.__W=w;$('game').classList.remove('on');$('negBox').hidden=true})")
+    check('Pazarlık masası açılıyor', E(pg, "!$('negBox').hidden&&!!$('negBox').querySelector('.nface')"))
+    pg.screenshot(path=f'{OUT}/03b_pazarlik.png')
+    pm0 = E(pg, 'neg.f.pm'); cap = E(pg, 'neg.cap')
+    E(pg, "neg.cap=9;negAct('up')")
+    check('Fiyat artışı kabul edilince fiyat yükseliyor', abs(E(pg, 'neg.f.pm') - pm0 - .1) < 1e-6)
+    E(pg, "neg.cap=neg.f.pm;negAct('up');negAct('up');negAct('up');negAct('up')")
+    check('Sabır bitince müşteri cezasız kalkıyor', E(pg, "!!$('negBox').querySelector('[data-n=next]')") and E(pg, 'S.offers.filter(o=>o.fair).length') == 0)
+    E(pg, "negAct('next')"); r0 = E(pg, 'neg.f.rev'); E(pg, "negAct('ok');negAct('next');negAct('no')")
+    check('Anlaşma Siparişler\'e özel sipariş olarak düşüyor', E(pg, 'window.__W') == 1 and E(pg, 'S.offers.filter(o=>o.fair).length') == 1)
+    pg.wait_for_timeout(1500)
+    check('Fuar siparişi yenilemede silinmiyor', E(pg, 'S.offers.filter(o=>o.fair).length') == 1)
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
     # 4 — yedekleme

@@ -858,7 +858,7 @@ const DELQ=["Another delivery! Someone ring a bell. Not the stock exchange one, 
 function cargoSvg(p){return p===2||p===3?'<rect x="3" y="188" width="34" height="4" fill="#3d4a44"/><rect x="5" y="179" width="13" height="9" rx="2" fill="#d7263d"/><circle cx="25" cy="182" r="6" fill="#d7263d" stroke="#8e1626" stroke-width="1.4"/><rect x="23" y="172" width="4" height="5" fill="#d7263d"/>':p===4||p===5?'<rect x="3" y="183" width="34" height="9" rx="4.5" fill="#2f9e5b" stroke="#1f6e40" stroke-width="1.4"/><rect x="27" y="183" width="3" height="9" fill="#1f6e40"/>':'';}
 function shipFx(k,p){sfx(k||'ship');const g=document.getElementById('ship');if(g){const cg=g.querySelector('.cargo');if(cg)cg.innerHTML=cargoSvg(p);g.classList.remove('go');void g.getBBox();g.classList.add('go');}}
 const latePen=o=>o.t<0?Math.min(.5,Math.floor(-o.t/10)*.05):0;
-function calcOffer(o){o.uw=uWork(o.p,o.sc);o.need=o.q*o.uw;o.rev=o.need*price()*KM[o.p]*ordMul()*(o.ref?1.2:1)*Math.pow(.9,o.ext);o.cost=o.free?0:o.rev*.3*(rdH('u',1)?.9:1)*matMul(false);o.d=Math.round(o.d0*(1+.5*o.ext)*logDl()*(chOn('tight')?.7:1));return o;}
+function calcOffer(o){o.uw=uWork(o.p,o.sc);o.need=o.q*o.uw;o.rev=o.need*price()*KM[o.p]*ordMul()*(o.ref?1.2:1)*Math.pow(.9,o.ext)*(o.pm||1);o.cost=o.free?0:o.rev*.3*(rdH('u',1)?.9:1)*matMul(false);o.d=Math.round(o.d0*(1+.5*o.ext)*logDl()*(chOn('tight')?.7:1));return o;}
 function mkOffer(op){op=op||{};const av=S.prod.map((v,i)=>v?i:-1).filter(i=>i>=0);
   const dealer=op.dealer??(op.p==null&&Math.random()<.4);
   const p=op.p??(dealer?(S.prod[4]&&Math.random()<.4?4:0):(Math.random()<.8?av[Math.random()*av.length|0]:Math.min(6,av[av.length-1]+1)));
@@ -1838,9 +1838,64 @@ function startGame(){fairT=0;gameOn=true;S.fairs++;let left=15,deals=0;const gri
     b.innerHTML='';setTimeout(()=>{if(!live.has(i))b.className='booth';},200);$('gInfo').textContent='Deals: '+deals;};
   const sp=setInterval(spawn,480);spawn();
   const tm=setInterval(()=>{left--;$('gTime').textContent=left;if(left<=0){clearInterval(sp);clearInterval(tm);live.forEach(c=>clearTimeout(c.t));
-    $('game').classList.remove('on');gameOn=false;S.bestFair=Math.max(S.bestFair||0,deals);const g=deals*Math.max(150,income()*10)*(1+.1*S.inv);gain(g);
+    S.bestFair=Math.max(S.bestFair||0,deals);const g=deals*Math.max(150,income()*10)*(1+.1*S.inv);gain(g);
     sfx(deals?'win':'fail',deals?[30,50,30]:0);S.nextFair=180+Math.random()*90;
-    modal(deals+' deals at the fair!','You earned '+fmtM(g)+'. Mr. Erol: "'+(deals>=20?'Legendary! I handed out all my business cards. Twice.':deals>=10?'Great job! I mostly stood near the free coffee.':'Not bad. Next year we bring a bigger banner.')+'"','Collect');save();}},1000);}
+    const fin=w=>{$('game').classList.remove('on');$('negBox').hidden=true;$('grid').style.display='';$('gNote').style.display='';gameOn=false;bSig='';renderBoard&&renderBoard();updateUI();
+      const pt='You earned '+fmtM(g)+'. Mr. Erol: "'+(deals>=20?'Legendary! I handed out all my business cards. Twice.':deals>=10?'Great job! I mostly stood near the free coffee.':'Not bad. Next year we bring a bigger banner.')+'"';modal(deals+' deals at the fair!',pt,'Collect',w?'<span>'+pt+'</span><br><br><b>🤝 '+LL(w+' fair deal'+(w>1?'s are':' is')+' waiting in Orders.',w+' fuar anlaşması Siparişler\'de seni bekliyor.')+'</b>':null);save();};
+    const nn=deals>=12?3:deals>=6?2:deals>=1?1:0;
+    if(nn){$('grid').style.display='none';$('grid').innerHTML='';$('gNote').style.display='none';$('negBox').hidden=false;$('gTime').textContent='🤝';$('gInfo').textContent=LL('Customers want to talk','Müşteriler görüşmek istiyor');negStart(nn,fin);}else fin(0);}},1000);}
+$('negBox').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&neg&&!b.disabled)negAct(b.dataset.n);});
+/* ---- trade fair negotiation table (FIFA transfer style) ---- */
+const NEG=[
+ {k:'muni',n:['Municipal Water Works','Belediye Su İşleri'],f:{s:'#e0b089',h:'#555',t:'short',g:1},pm0:.95,up:.06,pat:2,ext:true,T:[140,200],
+  hi:["Budget is tight this year. We can pay this, no more.","Bütçe bu yıl dar. Bunu öderiz, fazlası yok."],
+  yes:["Fine. Let's sign before the council changes its mind.","Tamam. Meclis fikrini değiştirmeden imzalayalım."],
+  co:["Every lira goes through three committees. I can go to %p, that's it.","Her kuruş üç komisyondan geçiyor. En fazla %p yaparım."],
+  no:["That's not a price, that's a dream.","Bu fiyat değil, hayal."],bye:["We'll put it out to tender instead. Good day.","O zaman ihaleye çıkarız. İyi günler."],
+  xy:["More time? Perfect, our pipes aren't going anywhere.","Daha fazla süre mi? Olur, borularımız bir yere kaçmıyor."],xn:["",""]},
+ {k:'hotel',n:['Hotel chain purchasing','Otel zinciri satın alma'],f:{s:'#f1c6a4',h:'#7a3b1e',t:'long',g:1},pm0:1.12,up:.25,pat:2,ext:false,T:[70,110],
+  hi:["Season opens soon. We need pumps fast, and we pay well for fast.","Sezon açılıyor. Pompaları hızlı istiyoruz, hıza da iyi para veririz."],
+  yes:["Done! I'll tell the GM we got the best supplier in town.","Anlaştık! Genel müdüre şehrin en iyi tedarikçisini bulduğumu söyleyeceğim."],
+  co:["You're good. I can stretch to %p if you keep the date.","İyisiniz. Tarihi tutarsanız %p'e kadar çıkarım."],
+  no:["Ha! Even our presidential suite isn't that pricey.","Ha! Kral dairemiz bile bu kadar pahalı değil."],bye:["Sorry, the season won't wait. Another supplier then.","Kusura bakmayın, sezon beklemez. Başka tedarikçiye gidiyoruz."],
+  xy:["",""],xn:["More time? The guests arrive in spring, not autumn!","Daha fazla süre mi? Misafirler sonbaharda değil, baharda geliyor!"]},
+ {k:'dealer',n:['Our old dealer, Master Hüseyin','Eski bayimiz Hüseyin Usta'],f:{s:'#c98d63',h:'#ddd',t:'short',m:1},pm0:1,up:.12,pat:4,ext:true,T:[120,180],
+  hi:["Son, we've worked together for years. Fair price, as always?","Evladım, yıllardır beraber çalışıyoruz. Her zamanki gibi hakkaniyetli fiyat?"],
+  yes:["Hayırlı olsun! Say hello to Mr. Erol for me.","Hayırlı olsun! Erol Bey'e selamımı söyle."],
+  co:["For you, %p. But don't tell the other dealers.","Sana %p olsun. Ama diğer bayilere söyleme."],
+  no:["Son, at these prices my customers will buy from abroad.","Evladım, bu fiyata müşterim yurt dışından alır."],bye:["Let's talk at the next fair, son. Take care.","Bir sonraki fuarda konuşuruz evladım. Kendine iyi bak."],
+  xy:["Of course, take your time. Quality first.","Tabii, acele etme. Önce kalite."],xn:["",""]},
+ {k:'build',n:['Contractor firm','Müteahhit firma'],f:{s:'#d9a37a',h:'#2a1a10',t:'short'},pm0:1.02,up:.14,pat:3,ext:true,T:[110,170],
+  hi:["Twelve blocks, two basements. Pumps for all of them. Interested?","On iki blok, iki bodrum. Hepsinin pompası. İlgilenir misiniz?"],
+  yes:["Deal. I'll send the site manager's number.","Anlaştık. Şantiye şefinin numarasını gönderiyorum."],
+  co:["Concrete prices went up too. %p is my limit.","Beton fiyatları da arttı. Benim sınırım %p."],
+  no:["At that price I'd rather dig a well myself.","O fiyata kuyuyu kendim kazarım daha iyi."],bye:["We're done here. The cranes won't wait.","Burada bitti. Vinçler beklemez."],
+  xy:["Fine, the foundation isn't poured yet anyway.","Olur, zaten temel daha atılmadı."],xn:["",""]},
+ {k:'osb',n:['Industrial zone plant manager','OSB fabrika müdürü'],f:{s:'#e3a77d',h:'#3b2a20',t:'cap'},pm0:1.05,up:.10,pat:3,ext:true,T:[100,160],
+  hi:["Our cooling line needs reliable pumps. Downtime costs us more than pumps.","Soğutma hattımıza güvenilir pompa lazım. Duruş, pompadan pahalıya patlıyor."],
+  yes:["Good. Send the datasheets, our engineers will love them.","Güzel. Teknik föyleri gönderin, mühendislerimiz bayılacak."],
+  co:["I can justify %p to finance. Not a kuruş more.","Finansa %p'i açıklayabilirim. Bir kuruş fazlası olmaz."],
+  no:["Our accountant would faint. Let's be realistic.","Muhasebecimiz bayılır. Gerçekçi olalım."],bye:["I'll check other suppliers. Thanks for your time.","Diğer tedarikçilere bakacağım. Vaktiniz için teşekkürler."],
+  xy:["Okay, as long as it arrives before the summer shutdown.","Tamam, yaz bakım duruşundan önce gelsin yeter."],xn:["",""]}];
+let neg=null;
+const negPct=m=>{const v=Math.round((m-1)*100),a=Math.abs(v);return v===0?LL('list price','liste fiyatı'):v<0?LL(a+'% discount','%'+a+' indirim'):LL('+'+a+'%','+%'+a);};
+function negStart(n,done){if(n<=0||!S.prod.some(Boolean)){done();return;}const ps=NEG.slice().sort(()=>Math.random()-.5).slice(0,n);neg={L:ps,i:-1,done,won:0};negNext();}
+function negNext(){neg.i++;const P=neg.L[neg.i];if(!P){const w=neg.won,d=neg.done;neg=null;d(w);return;}
+  const f=mkOffer({T:P.T[0]+Math.random()*(P.T[1]-P.T[0])});f.pm=P.pm0;calcOffer(f);neg.f=f;neg.P=P;neg.pat=P.pat;neg.cap=P.pm0+P.up*(.75+Math.random()*.5);neg.ext=false;neg.line=LL(P.hi[0],P.hi[1]);neg.mood='';negUI();}
+function negUI(){const P=neg.P,f=neg.f,b=$('negBox');const pt=Array.from({length:P.pat},(_,i)=>`<i class="${i<neg.pat?'on':''}"></i>`).join('');
+  const pn=LANG==='tr'?(TRD[PRODUCTS[f.p].n]||PRODUCTS[f.p].n):PRODUCTS[f.p].n;
+  b.innerHTML=`<div class="nhd"><span>${LL('Negotiation','Pazarlık masası')} ${neg.i+1}/${neg.L.length}</span><span class="npat" title="${LL('Patience','Sabır')}">${LL('Patience','Sabır')} ${pt}</span></div>
+  <div class="nwho"><div class="nface ${neg.mood}">${face(P.f,64)}</div><div><b>${LL(P.n[0],P.n[1])}</b><p class="nsay">“${neg.line}”</p></div></div>
+  <div class="nreq"><div><small>${LL('Order','Sipariş')}</small><b>${fmt(f.q)} × ${pn}</b></div><div><small>${LL('Price','Fiyat')}</small><b>${fmtM(f.rev)}</b><em class="${f.pm<.995?'neg':''}">${negPct(f.pm)}</em></div><div><small>${LL('Delivery','Teslim')}</small><b>${mmss(f.d)}</b></div></div>
+  <div class="nbtn"><button data-n="ok">${LL('Accept','Kabul et')}</button><button class="ghost" data-n="up">${LL('Ask +10% price','Fiyatı %10 artır')}</button><button class="ghost" data-n="time" ${neg.ext?'disabled':''}>${LL('Ask for more time','Daha uzun süre iste')}</button><button class="ghost" data-n="no">${LL('Decline','Reddet')}</button></div>`;}
+function negAct(a){const P=neg.P,f=neg.f;const say=(x,m)=>{neg.line=x.replace('%p',negPct(f.pm));neg.mood=m||'';};
+  if(a==='ok'){f.c=LL(P.n[0],P.n[1])+' 🤝';f.fair=1;S.offers.unshift(f);neg.won++;sfx('win',[20,40]);say(LL(P.yes[0],P.yes[1]),'happy');negUI();$('negBox').querySelector('.nbtn').innerHTML=`<button data-n="next">${LL('Shake hands','El sıkış')}</button>`;return;}
+  if(a==='next'||a==='no'){if(a==='no')sfx('tap');negNext();return;}
+  if(a==='up'){const t=f.pm+.10;if(t<=neg.cap){f.pm=t;calcOffer(f);sfx('buy');say(LL(['All right, '+negPct(t)+' it is.','Hmm… fine, '+negPct(t)+'.','You drive a hard bargain. '+negPct(t)+'.'][Math.random()*3|0],['Peki, '+negPct(t)+' olsun.','Hmm… tamam, '+negPct(t)+'.','Sıkı pazarlıkçısınız. '+negPct(t)+' olsun.'][Math.random()*3|0]),'happy');}
+    else{neg.pat--;if(neg.pat<=0){sfx('fail');say(LL(P.bye[0],P.bye[1]),'mad');negUI();$('negBox').querySelector('.nbtn').innerHTML=`<button data-n="next">${LL('Next customer','Sıradaki müşteri')}</button>`;return;}
+      const c=Math.max(f.pm,Math.min(neg.cap,(f.pm+neg.cap)/2+.01));if(c>f.pm+.004){f.pm=Math.round(c*100)/100;calcOffer(f);say(LL(P.co[0],P.co[1]),'');}else say(LL(P.no[0],P.no[1]),'mad');sfx('bad',20);}
+    negUI();return;}
+  if(a==='time'){neg.ext=true;if(P.ext){f.d0=Math.round(f.d0*1.3);calcOffer(f);sfx('buy');say(LL(P.xy[0],P.xy[1]),'happy');}else{neg.pat--;sfx('bad',20);if(neg.pat<=0){say(LL(P.bye[0],P.bye[1]),'mad');negUI();$('negBox').querySelector('.nbtn').innerHTML=`<button data-n="next">${LL('Next customer','Sıradaki müşteri')}</button>`;return;}say(LL(P.xn[0],P.xn[1]),'mad');}negUI();}}
 const N='erol';
 const STORY=[
  {t:'A Workshop and a Dream',c:()=>S.lv[0]>0,l:[[N,"Ms. Gülgün and I opened this dusty workshop together. We built one pump a week."],[GU,"You built one, Erol. I did the books, the orders and the paint."],[N,"We will build a hundred! ...A day. Maybe. Let's start with one."],[N,"Rule one at Pumpz: pumps are green. Except fire pumps, those are red. Rule two: there are only two rules."]]},
