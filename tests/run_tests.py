@@ -216,6 +216,22 @@ with sync_playwright() as p:
     E(pg, "S.last=Date.now()-3600e3;save()")
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
+    # 3f — haftalık meydan okuma
+    print('3f. Haftalık meydan okuma')
+    b, pg, errs = open_page(p); pg.wait_for_timeout(4500); E(pg, MID); settle(pg)
+    E(pg, "S.wk=null;wkTick(2)")
+    check('Haftalık kart Siparişler\'de görünüyor', E(pg, "$('wkBox').style.display!=='none'&&$('wkBox').querySelectorAll('.wkt').length===3"))
+    check('Görevler herkese aynı (aynı hafta = aynı görevler)', E(pg, "JSON.stringify(wkTasks())===JSON.stringify(wkTasks())") and E(pg, "wkNo()") > 2900)
+    check('Sandık görevler bitmeden kapalı', E(pg, "$('wkBox').querySelector('[data-wk]').disabled"))
+    E(pg, "[0,1,2].forEach(j=>{const x=wkT(j);S[x.k]=(S.wk.b[x.k]||0)+wkN(x)+1});wkAcc=1;wkTick(1)")
+    check('Görevler tamamlanıyor', E(pg, "S.wk.got.every(Boolean)"))
+    m0 = E(pg, 'S.money'); E(pg, CL + ";$('wkBox').querySelector('[data-wk]').click()")
+    check('Sandık nakit ve süs veriyor', E(pg, 'S.money') > m0 and E(pg, '(S.wdeco||[]).length') == 1 and E(pg, 'S.wk.open') == 1)
+    pg.wait_for_timeout(1500); E(pg, CL + ";$('bubble').classList.remove('on');setSec('o');wkSig='';wkUI();$('wkBox').scrollIntoView({block:'start'})"); pg.wait_for_timeout(400); E(pg, CL); pg.screenshot(path=f'{OUT}/03f_haftalik.png')
+    E(pg, "S.wk.k=1;wkTick(2)")
+    check('Yeni haftada görevler yenileniyor', E(pg, "S.wk.k===wkNo()&&!S.wk.open&&!S.wk.got.some(Boolean)"))
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
     # 4 — yedekleme
     print('4. Yedekleme')
     b, pg, errs = open_page(p); E(pg, MID + "S.life=5e6;S.intro={};S.bkLast=Date.now()-8*864e5;save()")

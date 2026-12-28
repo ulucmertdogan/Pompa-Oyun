@@ -81,3 +81,7 @@ body.hasPill main{padding-bottom:150px}
 .hqd{display:flex;gap:3px;margin:2px 0}.hqd i{width:9px;height:9px;border-radius:3px;background:var(--line);border:1.5px solid var(--ol)}.hqd i.on{background:#ffc23d}
 .hqb>button{flex:none;min-width:92px;display:flex;flex-direction:column;align-items:center;font-size:14px}.hqb>button small{font-size:11px;opacity:.85}
 .hqmax{font-weight:800;color:#2f9e5b;padding:0 10px}
+
+.wkt{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:2px dashed var(--line)}.wkt>div{flex:1;min-width:0}.wkt p{margin:0 0 4px;font-weight:700;font-size:14.5px}.wkt small{font-size:12px;color:var(--mute)}
+.wkl{flex:none;width:58px;text-align:center;font-size:12px;font-weight:800;padding:4px 0;border-radius:10px;background:var(--cream);border:2px solid var(--ol)}.wkt.ok .wkl{background:#2f9e5b;color:#fff}.wkt.ok p{text-decoration:line-through;opacity:.7}
+.wkc{display:flex;gap:10px;align-items:center;margin-top:6px;padding:10px;border-radius:14px;background:var(--cream);border:2px solid var(--ol)}.wkc>div{flex:1;display:flex;flex-direction:column}.wkc small{font-size:12px;color:var(--mute)}.wkd{font-size:30px}.wkc button{min-height:40px;padding:0 16px}
