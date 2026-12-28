@@ -175,6 +175,27 @@ with sync_playwright() as p:
     check('8 Ocak sonrası süs yok', not E(pg, 'nyOn()') and E(pg, "document.querySelectorAll('#list .nyst').length") == 0)
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
+    # 3d — son: Erol Bey fabrikayı devrediyor
+    print('3d. Son: fabrika devri')
+    b, pg, errs = open_page(p); pg.wait_for_timeout(4500); E(pg, MID + "S.mega=5;S.hoDone=0;S.boss=null;S.story.push(STORY.length-1)"); settle(pg)
+    E(pg, CL + ";hoTick()")
+    check('Megaproje bitince ad soruluyor', E(pg, "!!document.querySelector('.hoAsk')"))
+    pg.fill('#hoIn', 'Uluç'); pg.click('[data-g=b]'); pg.screenshot(path=f'{OUT}/03d_ad.png'); pg.click('#hoGo')
+    check('Devir sahnesi adla konuşuyor', E(pg, "$('story').classList.contains('on')") and 'Uluç' in E(pg, "$('sTx').textContent"))
+    for _ in range(4): E(pg, "$('sNext').click()")
+    pg.wait_for_timeout(500); pg.screenshot(path=f'{OUT}/03d_devir.png')
+    for _ in range(8): E(pg, "if(epSc)$('sNext').click()")
+    check('Jenerik akıyor', E(pg, "!!document.querySelector('.crd')"))
+    pg.wait_for_timeout(5000); pg.screenshot(path=f'{OUT}/03d_jenerik.png'); E(pg, "document.querySelector('.crs').click()"); pg.wait_for_timeout(800)
+    check('Jenerik sonrası sahne', E(pg, "$('story').classList.contains('on')") and 'Pazartesi' in E(pg, "$('sT').textContent"))
+    for _ in range(8): E(pg, "if(epSc)$('sNext').click()")
+    check('Patron kaydediliyor ve bir kez oynuyor', E(pg, "S.hoDone===1&&S.boss.n==='Uluç'&&BNAME()==='Uluç Bey'") and (E(pg, "hoTick(),!!document.querySelector('.hoAsk')") is False))
+    check('Devir tekrar izlenebiliyor', E(pg, "megaSig='';megaUI(),!!document.querySelector('[data-mega=ho]')"))
+    check('Albüme anahtar fotoğrafı eklendi', E(pg, "S.alb.some(e=>e.m==='boss')"))
+    E(pg, "S.boss.n='<b>x</b>';megaSig='';megaUI()")
+    check('Ad güvenli gösteriliyor', E(pg, "!$('megaBox').querySelector('b b')"))
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
     # 4 — yedekleme
     print('4. Yedekleme')
     b, pg, errs = open_page(p); E(pg, MID + "S.life=5e6;S.intro={};S.bkLast=Date.now()-8*864e5;save()")
