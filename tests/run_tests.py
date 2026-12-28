@@ -232,6 +232,26 @@ with sync_playwright() as p:
     check('Yeni haftada görevler yenileniyor', E(pg, "S.wk.k===wkNo()&&!S.wk.open&&!S.wk.got.some(Boolean)"))
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
+    # 3g — koleksiyon albümü
+    print('3g. Koleksiyon albümü')
+    b, pg, errs = open_page(p); pg.wait_for_timeout(4500); E(pg, MID + "S.ach=[0,1,2,3];"); settle(pg)
+    E(pg, CL + ";tab='a';aSub='col';renderList()")
+    check('Koleksiyon sekmesi 4 bölüm gösteriyor', E(pg, "document.querySelectorAll('#list .cols').length") == 4)
+    check('Eksik parçada ipucu var', E(pg, "!!document.querySelector('#list .coli:not(.ok) small')"))
+    E(pg, "S.ach=ACH.map((_,i)=>i);renderList()"); m0 = E(pg, 'S.money')
+    E(pg, "document.querySelector('#list [data-colr=ach]').click()")
+    check('Bölüm tamamlanınca ödül alınıyor', E(pg, 'S.money') > m0 and E(pg, 'S.colR.ach') == 1 and E(pg, "!document.querySelector('#list [data-colr=ach]')"))
+    E(pg, "S.colP=0;renderList()")
+    pct = E(pg, 'colPct(colSecs())*100')
+    if pct >= 25:
+        E(pg, "document.querySelector('#list [data-colp]').click()")
+    check('Yüzde ödülü (%25) alınabiliyor', pct < 25 or E(pg, 'S.colP') == 25, f'%{int(pct)}')
+    pg.wait_for_timeout(1200); E(pg, CL + ";$('bubble').classList.remove('on');setSec('m');document.querySelector('.tabs button[data-tab=a]').click();aSub='col';renderList();document.querySelector('#list .colh').scrollIntoView({block:'start'})"); pg.wait_for_timeout(400); E(pg, CL)
+    pg.screenshot(path=f'{OUT}/03g_koleksiyon.png')
+    E(pg, "colSecs=()=>[{k:'x',ic:'',t:'x',it:[{ok:true,n:'a',h:'',ic:''}]}];S.colP=75;renderList();document.querySelector('#list [data-colp]').click()")
+    check('%100 olunca özel sahne ve altın çerçeve', E(pg, "S.colGold===1&&$('story').classList.contains('on')"))
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
     # 4 — yedekleme
     print('4. Yedekleme')
     b, pg, errs = open_page(p); E(pg, MID + "S.life=5e6;S.intro={};S.bkLast=Date.now()-8*864e5;save()")
