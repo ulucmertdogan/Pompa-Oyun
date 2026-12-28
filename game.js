@@ -625,7 +625,7 @@ function abroadUI(){const ok=abEl();$('abroad').style.display=ok?'':'none';if(!o
   $('abP').textContent=LL('Open a factory abroad. Departments, products and cash start over. Badges, staff, costumes, decorations, stocks and won regions come with you. Production ×3 forever.','Yurt dışında fabrika aç. Bölümler, ürünler ve para sıfırdan başlar. Rozetler, ekip, kostümler, süsler, hisseler ve kazanılan bölgeler seninle gelir. Üretim kalıcı ×3.');
   $('abB').textContent=S.order?LL('Finish the current order first','Önce mevcut siparişi bitir'):abArm?LL('Sure? Tap again to move','Emin misin? Taşınmak için tekrar dokun'):LL('Open a factory in ','Şu ülkede fabrika aç: ')+nx;}
 $('abB').addEventListener('click',()=>{if(!abOK())return;if(!abArm){gApprove(LL('New factory: ','Yeni fabrika: ')+ctryN((S.cn||0)+1),LL('A new country? Approved, if Erol can find his passport.','Yeni bir ülke mi? Erol pasaportunu bulursa onaylıyorum.'),()=>{abArm=true;$('abB').click();});return;}abArm=false;
-  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN','gpN','catN','qzOk','qzA','cert','certCur','chDone','mega','megaCur','evSeen','seaSeen','fswD','nyS','boss','hoDone','intro','optCat','optGp','pileTip','ep','bkLast','eq'];
+  const K=['ach','out','deco','inv','story','un','snd','mus','amb','dy','guideDone','emp','hold','basis','px','hist','own','ipo','sent','trades','refs','q','mu','fairs','oseen','earned','taps','nt','done','tdone','mc','ref2','surv','lastTT','skyShown','selinU','mkL','cnMax','acqB','tWon','tLost','gqN','gvN','gq1','rd','trn','sup','offSeen','alb','letTT','letN','gpN','catN','qzOk','qzA','cert','certCur','chDone','mega','megaCur','evSeen','seaSeen','fswD','nyS','boss','hoDone','hq','hqG','hqDel','hqEarn','hqRef','intro','optCat','optGp','pileTip','ep','bkLast','eq'];
   const n=fresh();K.forEach(k=>{if(S[k]!==undefined)n[k]=S[k];});let chWon=null;if(S.ch&&!(S.chDone||[]).includes(S.ch)){n.chDone=(S.chDone||[]).concat(S.ch);chWon=S.ch;}n.ch=S.chNext||null;n.chNext=null;n.cn=(S.cn||0)+1;n.mapTot=(S.mapTot||0)+(S.map||[]).length;n.map=[];n.tenderShown=1;n.nextTender=120;n.money=1000;n.mor=S.mor||80;
   S=n;albMs('ab'+S.cn);if(chWon){albMs('ch_'+chWon);setTimeout(()=>modal(LL('Challenge complete!','Meydan okuma tamam!'),LL(CHL[chWon].n[0],CHL[chWon].n[1])+' · '+LL(CHL[chWon].r[0],CHL[chWon].r[1]),LL('Hooray','Yaşasın')),1200);}chSig='';dlSig='';fillBoard();bSig='';mapSig='';applyUnl();renderTasks();morUI();drawnStage=-1;lastStage=0;lastOpen='';drawScene();renderList();updateUI();save();sfx('fanfare');abroadUI();
   modal(LL('Welcome to '+ctryN(S.cn)+'!',ctryN(S.cn)+"'a hoş geldin!"),LL('Production ×'+3**S.cn+' forever. Your badges, team and stocks came along.','Üretim kalıcı ×'+3**S.cn+'. Rozetlerin, ekibin ve hisselerin de seninle geldi.')+' '+LL('Mr. Erol: "New country, same genius. Metin, does the Wi-Fi work here?"','Erol Bey: "Yeni ülke, aynı deha. Metin, burada Wi-Fi çekiyor mu?"'),'Hooray');});
@@ -683,7 +683,7 @@ function nOf(i){return mult==='max'?Math.max(1,maxN(i)):mult;}
 function buyLab(i){if(mult!=='max')return fmtM(cost(i,mult));const n=maxN(i);return n<1?fmtM(cost(i,1)):'×'+n+' · '+fmtM(cost(i,n));}
 function resUI(){const e=$('resN');if(!e)return;const on=mult==='max'&&tab==='d'&&dSub==='dep';e.style.display=on?'':'none';if(!on)return;const r=matReserve(),t=r>0?LL('Max keeps '+fmtM(r)+' aside for order materials','En fazla: sipariş malzemesi için '+fmtM(r)+' ayrıldı'):LL('Max spends what you have, nothing is needed for orders right now','En fazla: şu an siparişe para gerekmiyor, hepsi kullanılır');if(e.textContent!==t)e.textContent=t;}
 function renderList(){document.body.classList.toggle('tabI',tab==='i');{const sb=$('subBar');if(sb){const h=tab==='d'?subBar('d'):tab==='e'?subBar('e'):tab==='i'?subBar('i'):'';if(sb.innerHTML!==h)sb.innerHTML=h;}}
-  if(tab==='d'){const bi=balInfo();$('list').innerHTML=(dSub!=='dep'?(dSub==='camp'?campHtml():rdHtml()+certHtml()):stHtml());if(0)(DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
+  if(tab==='d'){const bi=balInfo();$('list').innerHTML=(dSub!=='dep'?(dSub==='camp'?campHtml():dSub==='hq'?hqHtml():rdHtml()+certHtml()):stHtml());if(0)(DEPTS.map((d,i)=>{const l=S.lv[i],nm=nextMile(l),prev=[0,25,50,100,200,300].filter(x=>x<=l).pop();
     const lock=i>0&&S.lv[i-1]===0&&l===0;
     return `<div class="item${lock?' locked':''}" data-di="${i}"><div class="badge" style="background:${d.col}">${l}</div>
     <div><h3>${d.n}${bi.w===i?' <span class="tag r">'+LL('Bottleneck','Darboğaz')+'</span>':''}</h3><p>${S.brk&&S.brk.i===i?'<span class="brk">Broken</span> · ':''}${ordBusy()&&!lock?(()=>{const w=S.order.need-S.order.done,r1=rate();const nn=nOf(i);S.lv[i]+=nn;const r2=rate();S.lv[i]-=nn;return '<span class="pv">'+'Finish: '+(r1>.001?secs(w/r1):'—')+' → '+secs(w/r2)+'</span><br>';})():''}${l?fmt(deptRate(i)*effMul('prod')*achMul())+' work/s':d.d}${nm&&l?` · ×2 at level ${nm}`:''}</p>${nm?`<div class="mini"><i style="width:${(l-prev)/(nm-prev)*100}%"></i></div>`:''}</div>
@@ -703,6 +703,7 @@ function updateButtons(){const mx=mult==='max';document.querySelectorAll('[data-
   document.querySelectorAll('[data-deco]').forEach(b=>{b.disabled=S.money<DECO[+b.dataset.deco].c;});
   document.querySelectorAll('[data-prod]').forEach(b=>{b.disabled=!!b.dataset.lock||S.money<PRODUCTS[+b.dataset.prod].c;});}
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.hq!=null){hqAct(b.dataset.hq);return;}
   if(b.dataset.rd){rdStart(b.dataset.rd);return;}
   if(b.dataset.cert){certStart();return;}
   if(b.dataset.camp){campBuy(b.dataset.camp);return;}
@@ -914,7 +915,7 @@ function orderTick(dt){modTick(dt);
   const o=S.order;if(!o)return;const t0=o.t;if(!(o.kind==='hotel'&&o.stage!=='test'&&o.done>=o.need&&o.wait<=0))o.t-=dt;if(t0>=0&&o.t<0)sfx('late',30);
   if(!o.mtried&&S.emp[0]&&!o.free&&(o.paid||0)>0&&!$('bubble').classList.contains('on')&&o.stage!=='test'){const pr=o.done/o.need;if(pr>.15&&pr<.6){o.mtried=1;if(Math.random()<.6)rizaMaint(o);}}
   if(o.kind==='hotel'){if(o.wait>0)o.wait-=dt;if(o.stage==='test'){o.test-=dt;if(o.test<=0)hotelDone();}return;}
-  if(o.done>=o.need){const pen=latePen(o),pay=o.rev*(1-pen);stPay(pay);if(pen===0)S.done++;
+  if(o.done>=o.need){const pen=latePen(o),pay=o.rev*(1-pen);stPay(pay);if(o.hq!=null)S.hqDel=(S.hqDel||0)+1;if(pen===0)S.done++;
     rcpt={id:Date.now(),c:o.c,coll:pay,mat:o.paid||0,pen:o.rev*pen,q:DELQ[Math.random()*DELQ.length|0]};setTimeout(()=>{rcpt=null;bSig='';updBoard();},12000);
     S.order=null;if(bchK==='m')closeB();drawScene();shipFx('deliver',o.p);setExpr('xh',4000);S.boardT=Math.min(S.boardT,4);renderList();save();}}
 function hotelDone(){const o=S.order,pen=latePen(o),pay=o.rev*(1-pen);stPay(pay);if(!pen)S.done++;S.refs=(S.refs||0)+1;S.order=null;if(bchK==='m')closeB();S.nextTender=(360+Math.random()*180)*(evNow()&&evNow().k==='fsw'?.6:1);tPass=true;drawnStage=-1;drawScene();shipFx('fanfare',ttOf(o).p);setExpr('xh',5000);setTimeout(()=>{tPass=false;drawnStage=-1;drawScene();},4500);
@@ -1493,7 +1494,7 @@ function seasUI(){const z=$('seas'),tg=$('evTag');if(!z||!tg)return;const s=seas
   else if(s==='spr')h+=R(12,i=>`<i class="pt" style="left:${(i*29)%100}%;animation-duration:${6+i%4}s;animation-delay:-${(i*1.1)%7}s"></i>`);
   if(e&&e.k==='ny')h+=`<div class="xl">${R(16,i=>`<i style="left:${3+i*6.2}%;background:${['#e0342b','#ffc23d','#2f9e5b','#2b6cb0'][i%4]};animation-delay:-${i%4*.3}s"></i>`)}</div>`;
   z.innerHTML=h;const ev=e?EVN[e.k]:null,sl=SEAS[s];tg.textContent=ev?ev[2]+' '+LL(ev[0],ev[1]):sl[2]+' '+LL(sl[0],sl[1]);tg.classList.toggle('ev',!!ev);}
-function seaTick(dt){nyTick(dt);hoTick();evT-=dt;if(evT>0)return;evT=30;seasUI();if(!has('staff')||!freeScene())return;
+function seaTick(dt){nyTick(dt);hoTick();hqTick(dt);evT-=dt;if(evT>0)return;evT=30;seasUI();if(!has('staff')||!freeScene())return;
   const s=season();if(!S.seaSeen||S.seaSeen!==s){const first=!S.seaSeen;S.seaSeen=s;if(!first){const T={win:['Winter is here: more municipal water tenders.','Kış geldi: belediye su ihaleleri arttı.'],spr:['Spring: hotels are getting ready for the season.','İlkbahar: oteller sezona hazırlanıyor.'],sum:['Summer heat: data centers need cooling, towns need water.','Yaz sıcağı: veri merkezleri soğutma, kasabalar su istiyor.'],aut:['Autumn: construction season for towers and malls.','Sonbahar: kule ve AVM inşaat sezonu.']}[s];toast(SEAS[s][2]+' '+LL(T[0],T[1]));}}
   const e=evNow();if(!e)return;if(!S.evSeen)S.evSeen=[];if(S.evSeen.includes(e.id))return;S.evSeen.push(e.id);
   if(e.k==='fsw'){modal(LL('Fire Safety Week!','Yangından Korunma Haftası!'),'',LL("Let's go",'Başlayalım'),'<div class="rl"><div>'+LL('Until 1 October fire pump tenders come twice as often.','1 Ekim\'e kadar yangın pompası ihaleleri iki kat sık geliyor.')+'</div><div>'+LL('Deliver a fire tender this week for a special badge.','Bu hafta bir yangın ihalesi teslim et, özel rozet kazan.')+'</div><div>'+LL('Mr. Erol: "Our favourite week of the year. Red pumps, red tie, red everything."','Erol Bey: "Yılın en sevdiğimiz haftası. Kırmızı pompa, kırmızı kravat, kırmızı her şey."')+'</div></div>');}
@@ -1522,9 +1523,9 @@ Object.assign(TRD,{'The Grand Opening':'Büyük Açılış',"Ladies and gentleme
 MSI.mega='🏆';MSI.boss='🔑';
 /* ---------- Tidy-up: sub tabs, one-at-a-time scene, toast queue, intros ---------- */
 let dSub='dep',eSub='emp',iSub='pmpz';
-function subOk(kind,k){if(kind==='i'){if(k==='riv'){rivInit();return rivAll().length>0;}return true;}if(kind==='d'){if(k==='camp')return campOn();if(k==='rd')return has('staff')&&(S.emp[4]||S.prod[2]||(S.cert||0)>0);return true;}if(k==='off')return has('staff')&&['hr','log','pur'].some(x=>offOn(x));return true;}
+function subOk(kind,k){if(kind==='i'){if(k==='riv'){rivInit();return rivAll().length>0;}return true;}if(kind==='d'){if(k==='camp')return campOn();if(k==='rd')return has('staff')&&(S.emp[4]||S.prod[2]||(S.cert||0)>0);if(k==='hq')return !!S.hoDone;return true;}if(k==='off')return has('staff')&&['hr','log','pur'].some(x=>offOn(x));return true;}
 function subFix(){if(!subOk('i',iSub))iSub='pmpz';if(!subOk('d',dSub))dSub='dep';if(!subOk('e',eSub))eSub='emp';}
-function subBar(kind){subFix();const L=(kind==='i'?[['pmpz','Pumpz','Pumpz'],['stk','Stocks','Hisseler'],['riv','Rivals','Rakipler']]:kind==='d'?[['dep','Departments','Bölümler'],['camp','Campus','Kampüs'],['rd','R&D','Ar-Ge']]:[['emp','Staff','Çalışanlar'],['off','Offices','Ofisler']]).filter(x=>subOk(kind,x[0]));if(L.length<2)return '';const cur=kind==='i'?iSub:kind==='d'?dSub:eSub;
+function subBar(kind){subFix();const L=(kind==='i'?[['pmpz','Pumpz','Pumpz'],['stk','Stocks','Hisseler'],['riv','Rivals','Rakipler']]:kind==='d'?[['dep','Departments','Bölümler'],['camp','Campus','Kampüs'],['rd','R&D','Ar-Ge'],['hq','Holding','Holding']]:[['emp','Staff','Çalışanlar'],['off','Offices','Ofisler']]).filter(x=>subOk(kind,x[0]));if(L.length<2)return '';const cur=kind==='i'?iSub:kind==='d'?dSub:eSub;
   return `<div class="subt">${L.map(x=>`<button class="${cur===x[0]?'on':''}" data-sub="${kind}:${x[0]}">${LL(x[1],x[2])}${(S.newSub||{})[kind+':'+x[0]]?'<i></i>':''}</button>`).join('')}</div>`;}
 function subClick(v){const [k,x]=v.split(':');if(k==='i')iSub=x;else if(k==='d')dSub=x;else eSub=x;if(S.newSub)S.newSub[v]=0;sfx('tap');renderList();}
 /* one character/event at a time */
@@ -1953,12 +1954,57 @@ function hoCredits(X,done){const nm=k=>LANG==='tr'?(TRD[EMPS[k].n]||EMPS[k].n):E
 function hoPlay(replay){if(hoOn)return;hoOn=true;
   const run=(n,g)=>{S.boss={n,g,at:S.boss&&S.boss.at||Date.now()};save();const X=esc(n),T=esc(BNAME());
     epSc={e:0,L:hoLines(X,T),j:0,ch:LL('Epilogue','Son'),t:LL('The key','Anahtar'),btn:LL('Thank you, Mr. Erol','Teşekkürler Erol Bey'),then:()=>hoCredits(X,()=>{
-      epSc={e:0,L:hoPost(),j:0,ch:LL('After the credits','Jenerikten sonra'),t:LL('Monday morning','Pazartesi sabahı'),btn:LL('Good morning!','Günaydın!'),then:()=>{hoOn=false;if(!replay){S.hoDone=1;albMs&&albMs('boss');toast('👑 '+LL('You are now the boss of Pumpz, '+BNAME()+'!','Artık Pumpz\'ın patronusun, '+BNAME()+'!'));}megaSig='';megaUI();save();}};
+      epSc={e:0,L:hoPost(),j:0,ch:LL('After the credits','Jenerikten sonra'),t:LL('Monday morning','Pazartesi sabahı'),btn:LL('Good morning!','Günaydın!'),then:()=>{hoOn=false;if(!replay){S.hoDone=1;if(!S.newSub)S.newSub={};S.newSub['d:hq']=1;albMs&&albMs('boss');toast('🌍 '+LL('New: Holding! Factory › Holding — appoint branch managers.','Yeni: Holding! Fabrika › Holding — şube müdürlerini ata.'));toast('👑 '+LL('You are now the boss of Pumpz, '+BNAME()+'!','Artık Pumpz\'ın patronusun, '+BNAME()+'!'));}megaSig='';megaUI();save();}};
       epLine();$('story').classList.add('on');sfx('pop');})};
     epLine();$('story').classList.add('on');sfx('win',[30,50,30]);};
   if(replay&&S.boss)run(S.boss.n,S.boss.g);else hoAsk(run);}
 function hoTick(){if(hoOn||S.hoDone||(S.mega||0)<5)return;if(!freeScene()||epSc||ordBusy()||$('story').classList.contains('on')||$('bubble').classList.contains('on'))return;hoPlay(false);}
 const EROL_ADV=[["Advisor's note: more tea, more pumps.","Danışman notu: çay artarsa pompa artar."],["I'm only here for the tea. And to check the foundry. And the tea.","Sadece çay için geldim. Bir de dökümhaneye bakmaya. Bir de çay için."],["Retirement is great. I come to work every day.","Emeklilik harika. Her gün işe geliyorum."],["Boss, may I suggest something? It was my idea, of course.","Patron, bir önerim var. Benim fikrimdi tabii."]];
+/* ---- Boss mode: Holding (branches with managers, branch orders, holding goals) ---- */
+const MGR=[{n:['Master Nuri','Nuri Usta'],f:{s:'#d9a37a',h:'#bbb',t:'cap',m:1},tr:'gel',q:['I know every bolt in this town.','Bu şehirdeki her cıvatayı tanırım.']},
+ {n:['Ms. Leyla','Leyla Hanım'],f:{s:'#c98d63',h:'#2a1a10',t:'long'},tr:'sip',q:['In the desert, water is gold. And so are pumps.','Çölde su altındır. Pompa da öyle.']},
+ {n:['Mr. Ayaz','Ayaz Bey'],f:{s:'#f1d2b8',h:'#e6e2d8',t:'short',g:1},tr:'hiz',q:['Cold hands, warm motors.','Eller soğuk, motorlar sıcak.']},
+ {n:['Mr. Mirza','Mirza Bey'],f:{s:'#c48a5e',h:'#1d1d1d',t:'short',m:1},tr:'sip',q:['A handshake here is a contract.','Burada el sıkışmak sözleşmedir.']},
+ {n:['Ms. Defne','Defne Hanım'],f:{s:'#f1c6a4',h:'#7a3b1e',t:'long',g:1},tr:'gel',q:['Spreadsheets first, then tea.','Önce tablolar, sonra çay.']},
+ {n:['Mr. Bora','Bora Bey'],f:{s:'#e0b089',h:'#3b2a20',t:'cap'},tr:'hiz',q:['Faster than a storm, quieter than a jockey pump.','Fırtınadan hızlı, jokey pompadan sessiz.']}];
+const HQT={gel:['Income +50%','Gelir +%50'],sip:['Branch orders: more often, +20% pay','Şube siparişi: daha sık, +%20 ödeme'],hiz:['Upgrades 25% cheaper','Geliştirme %25 ucuz']};
+const hqMgr=i=>MGR[i%MGR.length];
+const hqList=()=>{const m=Math.max(S.cnMax||0,S.cn||0),r=[];for(let i=0;i<=m;i++)if(i!==(S.cn||0))r.push(i);return r;};
+const hqLv=i=>(S.hq&&S.hq[i])||0;
+const hqRef=()=>Math.max(1,S.hqRef||0,income());
+const hqCost=i=>{const l=hqLv(i);return Math.max(1e6,hqRef()*240)*Math.pow(1.6,l)*(hqMgr(i).tr==='hiz'?.75:1);};
+const hqOne=i=>hqRef()*.06*hqLv(i)*(hqMgr(i).tr==='gel'?1.5:1);
+const hqRate=()=>S.hoDone?hqList().reduce((a,i)=>a+hqOne(i),0):0;
+const hqTot=()=>hqList().reduce((a,i)=>a+hqLv(i),0);
+const hqMgrN=i=>{const m=hqMgr(i);return LL(m.n[0],m.n[1]);};
+const HQG=[{t:['Appoint your first branch manager','İlk şube müdürünü ata'],v:()=>hqList().filter(i=>hqLv(i)>0).length,n:1},
+ {t:['Raise a branch to level 3','Bir şubeyi 3. seviyeye çıkar'],v:()=>Math.max(0,...hqList().map(hqLv)),n:3},
+ {t:['Appoint a manager to every branch','Bütün şubelere müdür ata'],v:()=>hqList().filter(i=>hqLv(i)>0).length,n:()=>hqList().length},
+ {t:['Deliver a branch order','Bir şube siparişi teslim et'],v:()=>S.hqDel||0,n:1},
+ {t:['Total branch levels: 12','Toplam şube seviyesi: 12'],v:hqTot,n:12},
+ {t:['Deliver 3 branch orders','3 şube siparişi teslim et'],v:()=>S.hqDel||0,n:3},
+ {t:['Earn from branches (1 hour of income)','Şubelerden kazan (1 saatlik gelir)'],v:()=>S.hqEarn||0,n:()=>hqRef()*3600,m:1},
+ {t:['Raise a branch to level 10','Bir şubeyi 10. seviyeye çıkar'],v:()=>Math.max(0,...hqList().map(hqLv)),n:10}];
+function hqGoal(){const k=S.hqG||0;if(k<HQG.length)return HQG[k];const r=k-HQG.length;
+  return r%2===0?{t:['Total branch levels: '+(12+5*(r/2+1)),'Toplam şube seviyesi: '+(12+5*(r/2+1))],v:hqTot,n:12+5*(r/2+1),cap:()=>hqList().length*10}:{t:['Deliver '+(3+2*((r+1)/2))+' branch orders','Şube siparişi teslim et: '+(3+2*((r+1)/2))],v:()=>S.hqDel||0,n:3+2*((r+1)/2)};}
+const hqN=g=>typeof g.n==='function'?g.n():g.n;
+const hqRew=()=>hqRef()*400*(1+.25*(S.hqG||0));
+let hqOT=200;
+function hqTick(dt){if(!S.hoDone)return;S.hqRef=Math.max(S.hqRef||0,income());const r=hqRate();if(r>0){const g=r*dt;gain(g);S.hqEarn=(S.hqEarn||0)+g;}
+  if(hqList().some(i=>hqLv(i)>0)){hqOT-=dt;if(hqOT<=0){const sip=hqList().some(i=>hqLv(i)>0&&hqMgr(i).tr==='sip');hqOT=(sip?220:330)+Math.random()*150;if(!S.offers.some(o=>o.hq!=null)&&!gameOn)hqOrder();}}}
+function hqOrder(){if(!S.prod.some(Boolean))return;const L=hqList().filter(i=>hqLv(i)>0);if(!L.length)return;const i=L[Math.random()*L.length|0],m=hqMgr(i);
+  const f=mkOffer({T:180+Math.random()*140});f.pm=1.4+(m.tr==='sip'?.2:0)+.02*hqLv(i);calcOffer(f);f.c='🌍 '+ctryN(i)+' · '+hqMgrN(i);f.hq=i;S.offers.unshift(f);
+  toast('🌍 '+LL(ctryN(i)+' branch sent an order: +'+Math.round((f.pm-1)*100)+'% pay. '+hqMgrN(i)+': "'+m.q[0]+'"',ctryN(i)+' şubesinden sipariş: +%'+Math.round((f.pm-1)*100)+' ödeme. '+hqMgrN(i)+': "'+m.q[1]+'"'));}
+function hqHtml(){const r=hqRate(),g=hqGoal(),gv=g.v(),gn=hqN(g),ok=gv>=gn,pc=Math.min(100,gv/gn*100);
+  let h=`<div class="ipo hqh"><h3 style="margin:0;font-size:17px">👑 ${LL('Holding of ','')}${esc(BNAME())}${LL('',' Holdingi')}</h3><p class="note" style="text-align:left;margin:4px 0 0">${LL('Every country you leave becomes a branch. Appoint a manager: branches earn even while the app is closed.','Ayrıldığın her ülke bir şube olur. Müdür ata: şubeler uygulama kapalıyken de kazanır.')}</p><p style="margin:8px 0 0"><b>${LL('Branch income: ','Şube geliri: ')}${fmtM(r)}/${LL('s','sn')}</b> · ${LL('total earned ','toplam ')}${fmtM(S.hqEarn||0)}</p></div>`;
+  h+=`<div class="ipo hqg"><div class="bh"><b>🎯 ${LL('Holding target','Holding hedefi')} ${(S.hqG||0)+1}</b><span class="sm">${GN()}</span></div><p style="margin:4px 0">${LL(g.t[0],g.t[1])}</p><div class="prog"><i style="width:${pc}%"></i></div><p class="note" style="text-align:left">${g.m?fmtM(gv)+' / '+fmtM(gn):Math.min(gv,gn)+' / '+gn}</p><button data-hq="g" ${ok?'':'disabled'}>${ok?LL('Collect ','Ödülü al · ')+fmtM(hqRew()):LL('Reward: ','Ödül: ')+fmtM(hqRew())}</button></div>`;
+  h+=hqList().map(i=>{const m=hqMgr(i),l=hqLv(i),c=hqCost(i);
+    return `<div class="hqb${l?'':' hqoff'}"><div class="hqf">${face(m.f,56)}</div><div class="hqi"><b>${ctryN(i)} ${LL('branch','şubesi')}</b><small>${hqMgrN(i)} · ${LL(HQT[m.tr][0],HQT[m.tr][1])}</small><div class="hqd">${Array.from({length:10},(_,k)=>`<i class="${k<l?'on':''}"></i>`).join('')}</div><small>${l?fmtM(hqOne(i))+'/'+LL('s','sn'):'“'+LL(m.q[0],m.q[1])+'”'}</small></div>${l>=10?`<span class="hqmax">MAX</span>`:`<button data-hq="${i}" ${S.money<c?'disabled':''}>${l?LL('Upgrade','Geliştir'):LL('Appoint','Ata')}<small>${fmtM(c)}</small></button>`}</div>`;}).join('');
+  return h;}
+function hqAct(v){if(v==='g'){const g=hqGoal();if(g.v()<hqN(g))return;const w=hqRew();gain(w);S.hqG=(S.hqG||0)+1;sfx('win',[20,40]);
+    toastNow('🎯 '+LL('Holding target done: +','Holding hedefi tamam: +')+fmtM(w));if(S.hqG===HQG.length)modal(LL('All holding targets done!','Bütün holding hedefleri tamam!'),'',LL('Thank you','Teşekkürler'),'<div class="rl"><div>'+GN()+': "'+LL('I never set targets this big for Erol. Proud of you, '+esc(BNAME())+'.','Erol\'a hiç bu kadar büyük hedef vermemiştim. Gurur duyuyorum '+esc(BNAME())+'.')+'"</div><div>'+LL('Mr. Erol: "I helped. With tea."','Erol Bey: "Ben de yardım ettim. Çayla."')+'</div><div>'+LL('New targets keep coming.','Yeni hedefler gelmeye devam ediyor.')+'</div></div>','g');save();renderList();return;}
+  const i=+v;if(!hqList().includes(i)||hqLv(i)>=10)return;const c=hqCost(i);if(S.money<c)return;const first=!hqLv(i);S.money-=c;if(!S.hq)S.hq={};S.hq[i]=hqLv(i)+1;sfx(first?'badge':'buy',20);
+  if(first){const m=hqMgr(i);toastNow(hqMgrN(i)+': "'+LL(m.q[0],m.q[1])+'"');}updateUI();save();renderList();}
 const N='erol';
 const STORY=[
  {t:'A Workshop and a Dream',c:()=>S.lv[0]>0,l:[[N,"Ms. Gülgün and I opened this dusty workshop together. We built one pump a week."],[GU,"You built one, Erol. I did the books, the orders and the paint."],[N,"We will build a hundred! ...A day. Maybe. Let's start with one."],[N,"Rule one at Pumpz: pumps are green. Except fire pumps, those are red. Rule two: there are only two rules."]]},
@@ -2045,6 +2091,7 @@ function catchUp(){const sec=Math.min((S.emp[6]?24:8)*3600,(Date.now()-S.last)/1
         if(o.done>=o.need&&o.wait<=0)retAdd(S.emp[1]?'Selin is waiting to run the test.':'The test bench is ready. Start the test.');}}
     else{const wk=Math.min(rem,pt);o.done+=r*wk;o.t-=wk;rem-=wk;retAdd(o.done>=o.need?o.c+': assembly finished':o.c+': assembly '+Math.floor(o.done/o.need*100)+'%');}}
   if(has('ipo')){const dv=divRate()*sec;if(dv>0){gain(dv);retAdd(LL('Stock dividends: +','Hisse temettüleri: +')+fmtM(dv));}}
+  {const hv=hqRate()*Math.min(sec,12*3600);if(hv>0){gain(hv);S.hqEarn=(S.hqEarn||0)+hv;retAdd(LL('Branches while away: +','Şubelerden yokluğunda: +')+fmtM(hv));}}
   const earn=Math.max(0,baseRate()*price()*divMul()-expenses())*rem*offRate();if(S.mor>50)S.mor=Math.max(50,S.mor-sec/90*hrMor());S.last=Date.now();lastT=performance.now();
   if(earn>=1){const p0=stTot();stEarn(earn);S.pumps+=baseRate()*rem*offRate();retAdd('Sales while away: +'+fmtM(earn));if(stTot()-p0>=1)retAdd(LL('Waiting at the stations: ','İstasyonlarda seni bekleyen: ')+fmtM(stTot()));if(!S.emp[3])retAdd('(Hire Accountant Gülten to double offline sales.)');}}
 function showReturn(){if(!RET||!RET.lines.length){RET=null;return;}const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));

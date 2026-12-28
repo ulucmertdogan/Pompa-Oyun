@@ -196,6 +196,26 @@ with sync_playwright() as p:
     check('Ad güvenli gösteriliyor', E(pg, "!$('megaBox').querySelector('b b')"))
     check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
 
+    # 3e — patron modu: holding
+    print('3e. Patron modu: Holding')
+    b, pg, errs = open_page(p); pg.wait_for_timeout(4500); E(pg, MID + "S.mega=5;S.hoDone=1;S.boss={n:'Uluç',g:'b'};S.cnMax=2;S.cn=2;S.story.push(STORY.length-1)"); settle(pg)
+    E(pg, CL + ";setSec('d');dSub='hq';renderList()")
+    check('Holding sekmesi açılıyor', E(pg, "subOk('d','hq')&&document.querySelectorAll('#list .hqb').length===2"))
+    E(pg, "S.money=hqCost(0)*50;renderList()"); m0 = E(pg, 'S.money')
+    E(pg, "document.querySelector('#list [data-hq=\"0\"]').click()")
+    check('Müdür atanınca şube açılıyor', E(pg, 'hqLv(0)') == 1 and E(pg, 'S.money') < m0)
+    r = E(pg, 'hqRate()'); e0 = E(pg, 'S.hqEarn||0'); pg.wait_for_timeout(1500)
+    check('Şube pasif gelir getiriyor', r > 0 and E(pg, 'S.hqEarn') > e0, E(pg, 'fmtM(hqRate())'))
+    E(pg, "renderList()")
+    check('Hedef tamam, ödül alınabiliyor', E(pg, "!document.querySelector('#list [data-hq=g]').disabled"))
+    E(pg, "document.querySelector('#list [data-hq=g]').click()")
+    check('Hedef ilerliyor', E(pg, 'S.hqG') == 1)
+    E(pg, "S.offers=S.offers.filter(o=>o.hq==null);hqOrder()")
+    check('Şube siparişi geliyor', E(pg, "(()=>{const f=S.offers.find(o=>o.hq===0);return !!f&&f.pm>=1.4})()"))
+    pg.wait_for_timeout(1200); E(pg, CL + ";$('bubble').classList.remove('on');setSec('d');dSub='hq';renderList();document.querySelector('#list .hqh').scrollIntoView({block:'start'})"); pg.wait_for_timeout(400); pg.screenshot(path=f'{OUT}/03e_holding.png')
+    E(pg, "S.last=Date.now()-3600e3;save()")
+    check('Sayfa hatası yok', not errs, '; '.join(errs[:2])); b.close()
+
     # 4 — yedekleme
     print('4. Yedekleme')
     b, pg, errs = open_page(p); E(pg, MID + "S.life=5e6;S.intro={};S.bkLast=Date.now()-8*864e5;save()")
