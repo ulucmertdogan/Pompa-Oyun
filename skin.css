@@ -105,3 +105,7 @@ button.gfb.now{background:#ffc23d;box-shadow:0 4px 0 var(--ol);animation:nyBob 1
 .ntip{background:#fff3c9;color:#3b2a10;border:2px dashed var(--ol);border-radius:12px;padding:8px 10px;font-size:13.5px;line-height:1.4}
 .nbtn .nwh{grid-column:1/-1;min-height:40px}
 .gfb,.gfb *{text-shadow:none!important}
+.wkh{width:100%;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:36px;color:var(--ink);text-shadow:none!important;font:inherit;text-align:left;margin:0}.wkh::before,.wkh::after{display:none!important}
+.hqb>button{justify-content:center;gap:2px;line-height:1.15;padding-top:4px;padding-bottom:4px}
+.coli>span{flex:none;min-width:20px;text-align:center}.coli>div{min-width:0}
+.wkb{padding-bottom:12px}

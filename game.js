@@ -734,7 +734,7 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 function orderUI(){updBoard();guideUI();}
 
 /* ---------- modal ---------- */
-const mq=[];function showM(){const m=mq[0];if(!m)return;$('mNec').innerHTML=m[4]==='l'?ENVSVG:m[4]==='g'?GULGUN:m[4]==='k'?face(EMPS[4].f,96).replace('<svg ','<svg x="-48" y="-118" '):erol();$('mT').textContent=m[0];if(m[3])$('mP').innerHTML=m[3];else $('mP').textContent=m[1];$('mB').textContent=m[2]||'Great';$('modal').classList.add('on');}
+const mq=[];let mqT=0;function showM(){const m=mq[0];if(!m)return;if($('story').classList.contains('on')||hoOn||giftOn||gameOn){clearTimeout(mqT);mqT=setTimeout(showM,300);return;}$('mNec').innerHTML=m[4]==='l'?ENVSVG:m[4]==='g'?GULGUN:m[4]==='k'?face(EMPS[4].f,96).replace('<svg ','<svg x="-48" y="-118" '):erol();$('mT').textContent=m[0];if(m[3])$('mP').innerHTML=m[3];else $('mP').textContent=m[1];$('mB').textContent=m[2]||'Great';$('modal').classList.add('on');}
 function modal(t,p,b,html,who){mq.push([t,p,b,html,who]);if(mq.length===1)showM();}
 $('mB').addEventListener('click',()=>{mq.shift();$('modal').classList.remove('on');if(mq.length)setTimeout(showM,150);else if(S.skyIntro)setTimeout(skyIntro,450);});
 const MOR=[{n:'Tea break',v:10,cd:60,c:()=>0},{n:'Team lunch',v:30,cd:180,c:()=>Math.max(500,income()*30)},{n:'Company picnic',v:100,cd:600,c:()=>Math.max(5000,income()*180)}];
@@ -1270,7 +1270,7 @@ function wallPic(W,Hh){if(!(S.alb||[]).some(e=>e.tt==='hotel'))return '';const y
 /* ---------- Golden pump, active skills, factory cat ---------- */
 function boostUp(x,sec){if(S.bt>0&&S.bx>x){S.bt=Math.max(S.bt,sec);return;}boost(x,sec);}
 const GPUMP=PUMP.replace(/fill="#[0-9a-fA-F]{3,6}"/g,'fill="#ffc23d"').replace(/stroke="#[0-9a-fA-F]{3,6}"/g,'stroke="#b8860b"');
-const freeScene=()=>!stOn&&!gameOn&&!giftOn&&!hoOn&&!$('modal').classList.contains('on')&&!$('gm').classList.contains('on');
+const freeScene=()=>!stOn&&!epSc&&!mq.length&&!$('story').classList.contains('on')&&!gameOn&&!giftOn&&!hoOn&&!$('modal').classList.contains('on')&&!$('gm').classList.contains('on');
 let gpWait=200+Math.random()*100,gpT=0;
 function gpTick(dt){if(!S.optGp||stageIdx()<1||(S.done||0)<3)return;const z=$('gp');if(z.classList.contains('on'))return;gpWait-=dt;if(gpWait>0||document.hidden)return;if(!slotFree()){gpWait=20;return;}slotTake();gpWait=180+Math.random()*120;
   z.classList.remove('on');void z.offsetWidth;z.style.top=(18+Math.random()*30)+'%';z.classList.add('on');sfx('pop');clearTimeout(gpT);gpT=setTimeout(()=>z.classList.remove('on'),12000);}
@@ -1960,7 +1960,7 @@ function hoCredits(X,done){const nm=k=>LANG==='tr'?(TRD[EMPS[k].n]||EMPS[k].n):E
 function hoPlay(replay){if(hoOn)return;hoOn=true;
   const run=(n,g)=>{S.boss={n,g,at:S.boss&&S.boss.at||Date.now()};save();const X=esc(n),T=esc(BNAME());
     epSc={e:0,L:hoLines(X,T),j:0,ch:LL('Epilogue','Son'),t:LL('The key','Anahtar'),btn:LL('Thank you, Mr. Erol','Teşekkürler Erol Bey'),then:()=>hoCredits(X,()=>{
-      epSc={e:0,L:hoPost(),j:0,ch:LL('After the credits','Jenerikten sonra'),t:LL('Monday morning','Pazartesi sabahı'),btn:LL('Good morning!','Günaydın!'),then:()=>{hoOn=false;if(!replay){S.hoDone=1;if(!S.newSub)S.newSub={};S.newSub['d:hq']=1;albMs&&albMs('boss');toast('🌍 '+LL('New: Holding! Factory › Holding — appoint branch managers.','Yeni: Holding! Fabrika › Holding — şube müdürlerini ata.'));toast('👑 '+LL('You are now the boss of Pumpz, '+BNAME()+'!','Artık Pumpz\'ın patronusun, '+BNAME()+'!'));}megaSig='';megaUI();save();}};
+      epSc={e:0,L:hoPost(),j:0,ch:LL('After the credits','Jenerikten sonra'),t:LL('Monday morning','Pazartesi sabahı'),btn:LL('Good morning!','Günaydın!'),then:()=>{hoOn=false;if(!replay){S.hoDone=1;if(!S.newSub)S.newSub={};S.newSub['d:hq']=1;albMs&&albMs('boss');toast('🌍 '+LL('New: Holding! Factory › Holding — appoint branch managers.','Yeni: Holding! Fabrika › Holding — şube müdürlerini ata.'));toast('👑 '+LL('You are now the boss of Pumpz, '+BNAME()+'!','Artık Pumpz\'ın patronusun, '+BNAME()+'!'));}megaSig='';megaUI();renderList();save();}};
       epLine();$('story').classList.add('on');sfx('pop');})};
     epLine();$('story').classList.add('on');sfx('win',[30,50,30]);};
   if(replay&&S.boss)run(S.boss.n,S.boss.g);else hoAsk(run);}
@@ -2028,21 +2028,21 @@ const wkT=j=>{const c=S.wk.T[j];return WKT[Math.floor(c/10)][c%10];};
 const wkN=x=>x.e?S.wk.inc*x.e:x.n;
 const wkV=x=>Math.max(0,(S[x.k]||0)-(S.wk.b[x.k]||0));
 const wkChest=()=>Math.max(5000,income()*1500);
-let wkSig='',wkAcc=0;
+let wkSig='',wkAcc=0,wkO=false;
 function wkTick(dt){if(!wkOn())return;wkInit();wkAcc+=dt;if(wkAcc<1)return;wkAcc=0;
   for(let j=0;j<3;j++){if(S.wk.got[j])continue;const x=wkT(j);if(wkV(x)>=wkN(x)){S.wk.got[j]=1;const g=Math.max(300,income()*60*(j+1));gain(g);sfx('badge',20);toast('📅 '+LL('Weekly task done: ','Haftalık görev tamam: ')+LL(x.t[0],x.t[1])+' · +'+fmtM(g)+(S.wk.got.every(Boolean)?' · '+LL('The weekly chest is ready!','Haftalık sandık hazır!'):''));save();}}
   wkUI();}
 function wkUI(){const b=$('wkBox');if(!b)return;if(!wkOn()||!S.wk){b.style.display='none';return;}b.style.display='';
   const T=[0,1,2].map(wkT),V=T.map(wkV),all=S.wk.got.every(Boolean),d=WDECO[S.wk.k%WDECO.length],lh=Math.max(0,wkLeft()/36e5);
-  const sig=[S.wk.k,S.wk.got.join(''),S.wk.open,V.map((v,j)=>Math.floor(Math.min(1,v/wkN(T[j]))*20)).join(','),Math.floor(lh),LANG].join('|');if(sig===wkSig)return;wkSig=sig;
+  const sig=[S.wk.k,S.wk.got.join(''),S.wk.open,V.map((v,j)=>Math.floor(Math.min(1,v/wkN(T[j]))*20)).join(','),Math.floor(lh),LANG,wkO].join('|');if(sig===wkSig)return;wkSig=sig;const op=wkO||(all&&!S.wk.open);
   const lv=[LL('Easy','Kolay'),LL('Medium','Orta'),LL('Hard','Zor')];
-  b.innerHTML=`<div class="bh"><b>📅 ${LL('Weekly challenge','Haftalık meydan okuma')}</b><span class="sm">${lh>=24?Math.floor(lh/24)+LL(' d left',' gün kaldı'):Math.ceil(lh)+LL(' h left',' saat kaldı')}</span></div>`+
+  b.innerHTML=`<button class="bh wkh" data-wkh="1" aria-expanded="${op}"><b>📅 ${LL('Weekly tasks','Haftalık görevler')}</b><span class="sm">${S.wk.got.filter(Boolean).length}/3 · ${lh>=24?Math.floor(lh/24)+LL(' d left',' gün'):Math.ceil(lh)+LL(' h left',' saat')} ${op?'▴':'▾'}</span></button>`;if(!op)return;b.innerHTML+=
    T.map((x,j)=>{const n=wkN(x),v=Math.min(V[j],n);return `<div class="wkt${S.wk.got[j]?' ok':''}"><span class="wkl">${S.wk.got[j]?'✓':lv[j]}</span><div><p>${LL(x.t[0],x.t[1])}</p><div class="prog"><i style="width:${v/n*100}%"></i></div><small>${x.e?fmtM(v)+' / '+fmtM(n):Math.floor(v)+' / '+n}</small></div></div>`;}).join('')+
    `<div class="wkc"><span class="wkd">${S.wk.open?'✓':'🎁'}</span><div><b>${LL('Weekly chest','Haftalık sandık')}</b><small>${S.wk.open?LL('Opened. New tasks next Monday.','Açıldı. Yeni görevler pazartesi.'):LL('Big cash + this week\'s decoration: ','Büyük nakit + bu haftanın süsü: ')+d[0]+' '+LL(d[1],d[2])}</small></div>${S.wk.open?'':`<button data-wk="open" ${all?'':'disabled'}>${LL('Open','Aç')}</button>`}</div>`;}
 function wkOpen(){if(!S.wk||S.wk.open||!S.wk.got.every(Boolean))return;S.wk.open=1;S.wkN=(S.wkN||0)+1;const g=wkChest(),d=WDECO[S.wk.k%WDECO.length],di=S.wk.k%WDECO.length;if(!S.wdeco)S.wdeco=[];const nw=!S.wdeco.includes(di);if(nw)S.wdeco.push(di);gain(g*(nw?1:1.5));sfx('fanfare');wkSig='';wkUI();drawScene();
   modal(LL('Weekly chest!','Haftalık sandık!'),'',LL('Great','Harika'),'<div class="rl"><div><b>+'+fmtM(g*(nw?1:1.5))+'</b></div><div style="font-size:40px;line-height:1.2">'+d[0]+'</div><div>'+(nw?LL('New decoration for the yard: ','Bahçeye yeni süs: ')+LL(d[1],d[2]):LL('You already have this decoration: +50% extra cash instead.','Bu süs sende zaten var: yerine %50 fazla nakit.'))+'</div><div>'+LL('Mr. Erol: "I put it right next to my chair. For the factory, of course."','Erol Bey: "Hemen sandalyemin yanına koydum. Fabrika için tabii."')+'</div></div>');save();}
 function wkDecoSvg(){return (S.wdeco||[]).map((di,k)=>`<text x="${236+(k%8)*15}" y="${192+Math.floor(k/8)*0}" font-size="13" text-anchor="middle">${WDECO[di][0]}</text>`).join('');}
-$('wkBox').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b&&!b.disabled)wkOpen();});
+$('wkBox').addEventListener('click',e=>{if(e.target.closest('[data-wkh]')){wkO=!wkO;sfx('tap');wkUI();return;}const b=e.target.closest('[data-wk]');if(b&&!b.disabled)wkOpen();});
 /* ---- Collection album: badges, outfits, decorations, story + branch managers ---- */
 let aSub='ph';
 const TRx=x=>LANG==='tr'?(TRD[x]||x):x;
