@@ -91,3 +91,6 @@ body.hasPill main{padding-bottom:150px}
 .coli.ok{opacity:1;border-color:var(--ol);background:var(--card)}.coli>span{font-size:18px;line-height:1.2}.coli b{display:block;font-size:13px;line-height:1.25}.coli small{display:block;font-size:11px;color:var(--mute);line-height:1.25}
 .ipo.gold{border-color:#d4a017!important;box-shadow:0 5px 0 #a87d08,0 0 0 3px #ffe08a inset}
 .cols>button,.colh>button{width:100%;margin:6px 0 2px}
+
+.legs{font-size:13px;font-weight:800;color:#c98a00}
+.legc .nbtn{margin-top:8px}
